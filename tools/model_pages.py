@@ -1,7 +1,8 @@
 """Generate Markdown pages of the FRAME model for FRAME Online, directly from the Enterprise Architect model file.
 
 The .qea file of a FRAME release is an SQLite database, so no Enterprise Architect is needed. Every element gets
-a page with a stable address based on its FRAME number or name, e.g. functions/f3-1-1-14/; the pages are found
+a page with a stable address based on its FRAME number or name, e.g. functions/f3/1/1/14/ for F3.1.1.14 (the
+folders follow the hierarchy, user needs likewise: user-needs/7/1/2/1/); the pages are found
 by the website search and link to each other. Diagrams need Enterprise Architect: export them once per release
 as PNG into <out>/diagrams/<diagram GUID>.png and the pages show them
 (tools/diagrams_from_ea_html.py makes these files from an EA Standard HTML Report).
@@ -90,6 +91,34 @@ class Site:
     def numkey(self, name):
         n = self.fnum(name) or ''
         return ([int(x) for x in re.findall(r'\d+', n)], name)
+    def un_num(self, i):
+        m = re.match(r'(\d+(?:\.\d+)*)', self.m.obj[i]['Name'].strip())
+        return tuple(m.group(1).split('.')) if m else None
+    def un_tree(self):
+        """User Need groups and topics by number: prefix tuple -> (title, object id or None). The number is the
+        hierarchy (group 7 > 7.1 > topic 7.1.2 > need 7.1.2.1); a missing level (no group/topic element) is kept
+        with the number only, so that every shortened address is a page."""
+        m = self.m
+        named = {}
+        for i in m.obj:
+            if m.st(i) in ('FRAME_User_Need_Group', 'FRAME_User_Need_Topic') and self.un_num(i):
+                named[self.un_num(i)] = (re.sub(r'\s+', ' ', m.obj[i]['Name']).strip(), i)
+        nodes = {}
+        for u in self.uns:
+            n = self.un_num(u)
+            for k in range(1, len(n)):
+                nodes[n[:k]] = named.get(n[:k], ('.'.join(n[:k]), None))
+        return nodes
+    def node_page(self, n):
+        return 'user-needs/' + '/'.join(n) + '/index'
+    def node_link(self, n, frm):
+        rel = os.path.relpath(self.node_page(n) + '.md', os.path.dirname(frm)).replace(os.sep, '/')
+        return f'[{self.un_nodes[n][0]}]({rel})'
+    def un_children(self, n):
+        """(sub-nodes, user needs) directly below node n."""
+        sub = sorted([k for k in self.un_nodes if len(k) == len(n) + 1 and k[:len(n)] == n], key=lambda k: [int(x) for x in k])
+        uns = sorted([u for u in self.uns if self.un_num(u)[:-1] == n], key=lambda u: [int(x) for x in self.un_num(u)])
+        return sub, uns
     @staticmethod
     def table(head, rows):
         """Markdown table in a <div> that the CSS (frame.css, .frame-model) lays out over the full width."""
@@ -108,7 +137,12 @@ class Site:
             return self.path[i]
         o, st = self.m.obj[i], self.m.st(i)
         if st in ('FRAME_Low_Level_Function', 'FRAME_High_Level_Function', 'FRAME_Functional_Area'):
-            p = 'functions/' + slug(self.num(i) or o['Name'])
+            n = self.num(i)
+            if re.fullmatch(r'F\d+(\.\d+)*', n or ''):   # F3.1.1.14 -> functions/f3/1/1/14
+                parts = n[1:].split('.')
+                p = 'functions/f' + '/'.join(parts)
+            else:
+                p = 'functions/' + slug(o['Name'])
             if self.children(i):   # index page of its section in the left menu (same address functions/f3-1/)
                 p += '/index'
         elif st in ('FRAME_Low_Level_Data_Flow', 'FRAME_High_Level_Data_Flow'):
@@ -117,6 +151,8 @@ class Site:
             p = 'terminators/' + slug(o['Alias'] or o['Name'])
         elif st == 'FRAME_Datastore':
             p = 'data-stores/' + slug(o['Name'])
+        elif st == 'FRAME_User_Need' and self.un_num(i):
+            p = 'user-needs/' + '/'.join(self.un_num(i))      # 7.1.2.1 -> user-needs/7/1/2/1
         else:
             p = 'user-needs/' + slug(o['Name'])
         base, n = p, 2
@@ -156,6 +192,8 @@ class Site:
             ends |= set(m.rel(fl, 'IN', 'in')) | set(m.rel(fl, 'OUT', 'out'))
         uns = {u for f in funcs for u in m.rel(f, 'served by', 'in') if m.st(u) == 'FRAME_User_Need'}
         self.flows = flows
+        self.uns = {u for u in uns if self.un_num(u)}
+        self.un_nodes = self.un_tree()
         nums = {re.search(r'F(\d+)', m.obj[a]['Name']).group(1) for a in fa}
         self.stores = {i for i in m.obj if m.st(i) == 'FRAME_Datastore'
                        and (re.match(r'D(\d+)\.', m.obj[i]['Name']) or [None, None])[1] in nums}
@@ -309,6 +347,20 @@ class Site:
                 out.append(f'{pad}- "Data stores {self.num(a)}":')
                 for x in sorted(st, key=lambda x: self.numkey(self.m.obj[x]['Name'].replace('D', 'F', 1))):
                     out.append(f'{pad}    - {q(self.m.obj[x]["Name"].strip())}: {base}/{self.page_of(x)}.md')
+        def add_un(n, d):
+            pad = ind + '    ' * d
+            out.append(f'{pad}- {q(self.un_nodes[n][0])}:')
+            out.append(f'{pad}    - {base}/{self.node_page(n)}.md')
+            sub, uns = self.un_children(n)
+            for k in sub:
+                add_un(k, d + 1)
+            for u in uns:
+                out.append(f'{pad}    - {q(self.m.obj[u]["Name"].strip())}: {base}/{self.page_of(u)}.md')
+        tops = sorted([n for n in self.un_nodes if len(n) == 1], key=lambda n: int(n[0]))
+        if tops:
+            out.append(f'{ind}    - "User Needs":')
+            for n in tops:
+                add_un(n, 2)
         lines[hit[0]:hit[0] + 1] = out
         open(mkdocs, 'w', encoding='utf-8', newline='\n').write('\n'.join(lines))
     def ends(self, lst):
@@ -343,23 +395,38 @@ class Site:
     def un_page(self, i):
         m, rel = self.m, self.page_of(i)
         L = self.head(i, rel)
-        chain, p = [], i
-        while True:
-            up = [x for x in m.rel(p, 'belongs to', 'out') if m.st(x) in ('FRAME_User_Need_Topic', 'FRAME_User_Need_Group')]
-            if not up or up[0] in chain: break
-            p = up[0]; chain.insert(0, p)
-        if chain:
-            L += ['Topic: ' + ' › '.join(m.obj[x]['Name'].strip() for x in chain), '']
+        n = self.un_num(i)
+        if n:
+            chain = ' › '.join(self.node_link(n[:k], rel) for k in range(1, len(n)))
+            L[-2] = L[-2].replace('</small>', f' · {chain}</small>')
         L += [clean(m.obj[i]['Note']) or '–', '']
         fs = m.rel(i, 'served by', 'out')
         if fs:
             L += ['## Served by', ''] + [f'- {self.link(f, rel)}' for f in sorted(fs, key=lambda f: m.obj[f]['Name'])] + ['']
         self.write(rel, '\n'.join(L))
+    def un_node_page(self, n):
+        """Page of a User Need group or topic: its description, the topics and the user needs below it."""
+        rel = self.node_page(n)
+        title, i = self.un_nodes[n]
+        L = ['---', f'title: "{title}"', '---', '', f'# {title}', '']
+        kind = 'User Need group' if len(n) == 1 else 'User Need topic'
+        up = ' › '.join(self.node_link(n[:k], rel) for k in range(1, len(n)))
+        L += [f'<small>FRAME {self.version} · {kind}' + (f' · {up}' if up else '') + '</small>', '']
+        if i is not None and clean(self.m.obj[i]['Note']):
+            L += [clean(self.m.obj[i]['Note']), '']
+        sub, uns = self.un_children(n)
+        if sub:
+            L += [f'## Topics ({len(sub)})', '']
+            L += self.table(['Topic', 'User Needs'], [[self.node_link(k, rel), str(sum(1 for u in self.uns if self.un_num(u)[:len(k)] == k))] for k in sub])
+        if uns:
+            L += [f'## User Needs ({len(uns)})', '']
+            L += self.table(['User Need', 'Text'], [[self.link(u, rel), first_sentence(clean(self.m.obj[u]['Note']), 200)] for u in uns])
+        self.write(rel, '\n'.join(L))
     def index(self):
         m = self.m
         L = ['---', f'title: "FRAME {self.version} – model"', '---', '', f'# FRAME {self.version} – browse the model', '',
              f'Generated from the model file of FRAME {self.version}. Every page has a stable address, e.g. '
-             f'`functions/f3-1-1-14/`, and the website search finds the elements.', '']
+             f'`functions/f3/1/1/14/` for F3.1.1.14, and the website search finds the elements.', '']
         if self.areas:
             L += ['!!! note "Prototype"', '', f'    Only the Functional Area(s) {", ".join(self.areas)} are generated so far.', '']
         L += ['## Functional Areas', '']
@@ -386,6 +453,8 @@ class Site:
                 self.end_page(i)
             elif st == 'FRAME_User_Need':
                 self.un_page(i)
+        for n in self.un_nodes:
+            self.un_node_page(n)
         self.index()
         return collections.Counter(self.m.st(i) for i in self.selected)
 
