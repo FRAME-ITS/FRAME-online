@@ -1,9 +1,10 @@
 // Model pages (tools/model_pages.py): keep the left menu light. The lowest level of the model
-// (Low-Level Functions, single User Needs) stays in the menu, so that its page has the menu,
+// (Low-Level Functions, single User Needs, sub-terminators) stays in the menu, so that its page has the menu,
 // but is shown only for the page that is open; the others are reached from the tables on the pages.
 (function () {
   function lighten() {
-    var re = /\/model\/[^/]+\/(functions|user-needs)\//;
+    // sub-terminators only (terminators/esp/b/); a terminator without sub-terminators at the top (terminators/ae/) stays
+    var re = /\/model\/[^/]+\/(functions\/|user-needs\/|terminators\/[^/]+\/[^/]+)/;
     document.querySelectorAll('.md-nav--primary .md-nav__item:not(.md-nav__item--nested):not(.md-nav__item--active)')
       .forEach(function (li) {
         var a = li.querySelector(':scope > a.md-nav__link');
