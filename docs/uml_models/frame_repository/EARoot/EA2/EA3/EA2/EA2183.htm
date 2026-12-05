@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -146,7 +172,7 @@
 		</tr>
 		<tr id="adv01" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Appears In:</td>
-			<td class="ObjectDetailsValue">DFD F9 Provide Support for Cooperative Systems, <a href="../../EA1/EA9/EA1518.htm">DFD F9 Provide Support for Cooperative Systems</a>, <a href="../../EA1/EA9/EA1524.htm">DFD F9.2 Provide Flexible Lane Allocation</a></td>
+			<td class="ObjectDetailsValue"><a href="../../EA1/EA9/EA1518.htm">DFD F9 Provide Support for Cooperative Systems</a>, <a href="../../EA1/EA9/EA1524.htm">DFD F9.2 Provide Flexible Lane Allocation</a>, DFD F9 Provide Support for Cooperative Systems</td>
 		</tr>
 	</table>
 	<div class="ObjectDetailsNotes">It consists of inputs from the Location Data Source containing data objects from which the current location of a non-PT vehicle can be determined to enable its use of one or more unoccupied bus lane segments along the route to its destination and are for use by the functionality in the Provide Support for Co-operative Systems Functional Area.&lt;br/&gt;</div>
@@ -166,29 +192,6 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../EA1/EA1623.htm">«FRAME_High_Level_Data_Flow» flds-pscs_inputs </a><br />
-						FRAME_High_Level_Data_Flow «Componentof» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink16690" /></button>Details:
-							<div id="detailsDIVLink16690" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
 						<a href="../../EA1/EA9/EA1537.htm">«FRAME_Low_Level_Function» F9.2.2 Manage Vehicles using Bus Lanes</a><br />
 						FRAME_Low_Level_Function «OUT» 
 					</td>
@@ -203,8 +206,31 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink16691" /></button>Details:
-							<div id="detailsDIVLink16691" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink16728" /></button>Details:
+							<div id="detailsDIVLink16728" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../EA1/EA1623.htm">«FRAME_High_Level_Data_Flow» flds-pscs_inputs </a><br />
+						FRAME_High_Level_Data_Flow «Componentof» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink16729" /></button>Details:
+							<div id="detailsDIVLink16729" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -236,8 +262,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink16692" /></button>Details:
-							<div id="detailsDIVLink16692" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink16730" /></button>Details:
+							<div id="detailsDIVLink16730" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -259,8 +285,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink16693" /></button>Details:
-							<div id="detailsDIVLink16693" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink16731" /></button>Details:
+							<div id="detailsDIVLink16731" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>

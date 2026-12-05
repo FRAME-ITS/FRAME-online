@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -91,26 +117,26 @@
 					</td>
 					<td class="contentcell"><div class="PageBody">
 	<div class="diagram_image"> 
-<img src="EA1456.png" usemap="#EA1456" border="0" />
+<img src="EA1456.png" usemap="#EA1456" width="774" height="586" border="0" />
 
 <MAP NAME="EA1456">
-<area shape="rect" coords="1011,242,1146,347" href="EA1471.htm" target="_self">
-<area shape="rect" coords="609,674,744,752" href="EA1480.htm" target="_self">
-<area shape="rect" coords="876,512,1011,593" href="EA1477.htm" target="_self">
-<area shape="rect" coords="870,405,1005,482" href="EA1476.htm" target="_self">
-<area shape="rect" coords="126,408,261,497" href="EA1474.htm" target="_self">
-<area shape="rect" coords="366,512,501,593" href="EA1473.htm" target="_self">
-<area shape="rect" coords="756,242,891,347" href="EA1470.htm" target="_self">
-<area shape="rect" coords="126,527,261,605" href="EA1475.htm" target="_self">
-<area shape="rect" coords="609,536,744,641" href="EA1479.htm" target="_self">
-<area shape="rect" coords="606,782,741,864" href="EA1481.htm" target="_self">
-<area shape="rect" coords="15,245,150,350" href="EA1467.htm" target="_self">
-<area shape="rect" coords="261,242,396,347" href="EA1468.htm" target="_self">
-<area shape="rect" coords="501,242,636,347" href="EA1469.htm" target="_self">
-<area shape="rect" coords="381,692,516,797" href="EA1482.htm" target="_self">
-<area shape="rect" coords="449,15,584,120" href="EA1453.htm" target="_self">
-<area shape="rect" coords="609,405,744,510" href="EA1478.htm" target="_self">
-<area shape="rect" coords="363,405,498,482" href="EA1472.htm" target="_self">
+<area shape="rect" coords="2022,483,2292,693" href="EA1471.htm" target="_self">
+<area shape="rect" coords="1218,1347,1488,1503" href="EA1480.htm" target="_self">
+<area shape="rect" coords="1752,1023,2022,1185" href="EA1477.htm" target="_self">
+<area shape="rect" coords="1740,810,2010,963" href="EA1476.htm" target="_self">
+<area shape="rect" coords="252,816,522,993" href="EA1474.htm" target="_self">
+<area shape="rect" coords="732,1023,1002,1185" href="EA1473.htm" target="_self">
+<area shape="rect" coords="1512,483,1782,693" href="EA1470.htm" target="_self">
+<area shape="rect" coords="252,1053,522,1209" href="EA1475.htm" target="_self">
+<area shape="rect" coords="1218,1071,1488,1281" href="EA1479.htm" target="_self">
+<area shape="rect" coords="1212,1563,1482,1728" href="EA1481.htm" target="_self">
+<area shape="rect" coords="30,489,300,699" href="EA1467.htm" target="_self">
+<area shape="rect" coords="522,483,792,693" href="EA1468.htm" target="_self">
+<area shape="rect" coords="1002,483,1272,693" href="EA1469.htm" target="_self">
+<area shape="rect" coords="762,1383,1032,1593" href="EA1482.htm" target="_self">
+<area shape="rect" coords="897,30,1167,240" href="EA1453.htm" target="_self">
+<area shape="rect" coords="1218,810,1488,1020" href="EA1478.htm" target="_self">
+<area shape="rect" coords="726,810,996,963" href="EA1472.htm" target="_self">
 </MAP>
  </div>
 	<div class="ObjectTitle">Functional Tree of Area F7 Provide Support for Law Enforcement : Logical diagram</div>

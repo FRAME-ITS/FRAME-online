@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-<title>7.4.6.1</title>
+<title>2.1.2.3</title>
 <link href="../../css/ea.css" rel="stylesheet" type="text/css" />
 <script language="JavaScript" src="../../js/displayToc.js" type="text/javascript"></script>
 <script>
@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -64,12 +90,12 @@
 <div class="section group" >
 
 		<div class="col span_2_of_2 header_frame">
-			<h1> 7.4.6.1 </h1>
+			<h1> 2.1.2.3 </h1>
 			<!-- <img class="header_image" src="../../images/ea-banner.png" align="right" alt="Header Image" />-->
 			<img class="header_image" src="../../images/ea-banner.png" align="right" alt="Header Image" />
 		</div>
 		<div class="col span_2_of_2 breadcrumb_frame">
-			<p><a href="../EA3.htm">Frame Repository</a> / <a href="EA58.htm">FRAME User Needs</a> / <a href="EA65.htm">7 Traffic Management</a> / <a href="EA601.htm">7.4 Cooperative Systems - Traffic Safety  </a> / <a href="EA254.htm">7.4.6 Collision Warning</a> / <a href="EA662.htm">7.4.6.1</a></p>
+			<p><a href="../EA3.htm">Frame Repository</a> / <a href="EA58.htm">FRAME User Needs</a> / <a href="EA60.htm">2 Management Activities</a> / <a href="EA435.htm">2.1 Transportation Planning Support</a> / <a href="EA130.htm">2.1.2 Planning</a> / <a href="EA662.htm">2.1.2.3</a></p>
 		</div>
 			
 		<table class="contentmaintable">
@@ -84,20 +110,20 @@
 					<td class="indexcell">
 						<div class="projectBrowserTitle">Project: </div>
 						<ul>
-<a href="EA254.htm">7.4.6 Collision Warning</a></ul>
+<a href="EA130.htm">2.1.2 Planning</a></ul>
 
 					</td>
 					<td class="contentcell"><div class="pageHeader"></div>
 <div class="PageBody">
-	<span class="ObjectTitle">7.4.6.1  : Public  &lt;&lt;FRAME_User_Need&gt;&gt; FRAME_User_Need</span>
+	<span class="ObjectTitle">2.1.2.3  : Public  &lt;&lt;FRAME_User_Need&gt;&gt; FRAME_User_Need</span>
 	<table border="0" class="ObjectDetails">
 		<tr>
 			<td width="15%" class="ObjectDetailsTopic">Created:</td>
-			<td width="85%" class="ObjectDetailsValue">24.10.2019 12:47:15</td>
+			<td width="85%" class="ObjectDetailsValue">24.10.2019 12:47:08</td>
 		</tr>
 		<tr>
 			<td class="ObjectDetailsTopic">Modified:</td>
-			<td class="ObjectDetailsValue">08.09.2021 10:55:53</td>
+			<td class="ObjectDetailsValue">08.09.2021 10:55:34</td>
 		</tr>
 		<tr style="height: 10px"><td colspan="2"></td></tr>
 		<tr>
@@ -110,7 +136,7 @@
 		</tr>
 		<tr id="proj01" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
-			<td class="ObjectDetailsValue">7.0.7</td>
+			<td class="ObjectDetailsValue">Unknow</td>
 		</tr>
 		<tr id="proj02" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Phase:</td>
@@ -142,14 +168,14 @@
 		</tr>
 		<tr id="adv00" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">UUID:</td>
-			<td class="ObjectDetailsValue">{F19815FA-0EF3-4502-9EC3-E317883D26D6}</td>
+			<td class="ObjectDetailsValue">{509EAF26-FF5A-472a-B974-B7087EEBDFD2}</td>
 		</tr>
 		<tr id="adv01" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Appears In:</td>
-			<td class="ObjectDetailsValue"><a href="EA52.htm">User Need Group 7 Traffic Management - 7.4 C-ITS Traffic Safety</a></td>
+			<td class="ObjectDetailsValue"><a href="EA20.htm">User Need Group 2 Management Activities</a></td>
 		</tr>
 	</table>
-	<div class="ObjectDetailsNotes"> The system shall be able to determine the type and current position of other vehicle(s) in the vicinity of the host vehicle, and to predict their future path(s).&lt;br/&gt;&lt;br/&gt;&lt;br/&gt;</div>
+	<div class="ObjectDetailsNotes">The system shall be able to assist in the planning of (inter-modal) routes.&lt;br/&gt;</div>
 
 	<div class="TableGroup" id="TableGroup">
 		<ul class="ItemTitle">
@@ -165,7 +191,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../EA2/EA1/EA5/EA1356.htm">«FRAME_Low_Level_Function» F5.15.1.1 Detect Other Vehicles near to Host Vehicle</a><br />
+						<a href="../EA2/EA1/EA3/EA1183.htm">«FRAME_Low_Level_Function» F3.1.6.5 Provide Traffic Predictions Operator Interface</a><br />
 						FRAME_Low_Level_Function «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -179,8 +205,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink2266" /></button>Details:
-							<div id="detailsDIVLink2266" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink2648" /></button>Details:
+							<div id="detailsDIVLink2648" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -188,7 +214,30 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA254.htm">«FRAME_User_Need_Topic» 7.4.6 Collision Warning</a><br />
+						<a href="../EA2/EA1/EA3/EA1250.htm">«FRAME_Low_Level_Function» F3.1.1.14 Manage Urban Traffic Data</a><br />
+						FRAME_Low_Level_Function «Servedby» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink2649" /></button>Details:
+							<div id="detailsDIVLink2649" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="EA130.htm">«FRAME_User_Need_Topic» 2.1.2 Planning</a><br />
 						FRAME_User_Need_Topic «belongsto» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -202,8 +251,77 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink2267" /></button>Details:
-							<div id="detailsDIVLink2267" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink2650" /></button>Details:
+							<div id="detailsDIVLink2650" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../EA2/EA1/EA3/EA1182.htm">«FRAME_Low_Level_Function» F3.1.6.4 Manage Traffic Prediction Data Store</a><br />
+						FRAME_Low_Level_Function «Servedby» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink2651" /></button>Details:
+							<div id="detailsDIVLink2651" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../EA2/EA1/EA3/EA1170.htm">«FRAME_Low_Level_Function» F3.1.2.16 Manage Inter-urban Traffic Data</a><br />
+						FRAME_Low_Level_Function «Servedby» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink2652" /></button>Details:
+							<div id="detailsDIVLink2652" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../EA2/EA1/EA3/EA1181.htm">«FRAME_Low_Level_Function» F3.1.6.3 Create Traffic Predictions with Simulation Methods</a><br />
+						FRAME_Low_Level_Function «Servedby» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink2653" /></button>Details:
+							<div id="detailsDIVLink2653" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>

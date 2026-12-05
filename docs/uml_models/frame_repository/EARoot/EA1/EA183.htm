@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-<title>9.5.6 Hazardous Goods Vehicle Management  </title>
+<title>6.2.3.2</title>
 <link href="../../css/ea.css" rel="stylesheet" type="text/css" />
 <script language="JavaScript" src="../../js/displayToc.js" type="text/javascript"></script>
 <script>
@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -64,12 +90,12 @@
 <div class="section group" >
 
 		<div class="col span_2_of_2 header_frame">
-			<h1> 9.5.6 Hazardous Goods Vehicle Management   </h1>
+			<h1> 6.2.3.2 </h1>
 			<!-- <img class="header_image" src="../../images/ea-banner.png" align="right" alt="Header Image" />-->
 			<img class="header_image" src="../../images/ea-banner.png" align="right" alt="Header Image" />
 		</div>
 		<div class="col span_2_of_2 breadcrumb_frame">
-			<p><a href="../EA3.htm">Frame Repository</a> / <a href="EA58.htm">FRAME User Needs</a> / <a href="EA67.htm">9 Freight and Fleet Operations</a> / <a href="EA658.htm">9.5 Commercial Fleet Management</a> / <a href="EA183.htm">9.5.6 Hazardous Goods Vehicle Management  </a></p>
+			<p><a href="../EA3.htm">Frame Repository</a> / <a href="EA58.htm">FRAME User Needs</a> / <a href="EA64.htm">6 Travel Information</a> / <a href="EA148.htm">6.2 On-trip Information  </a> / <a href="EA339.htm">6.2.3 Traveller Interaction</a> / <a href="EA183.htm">6.2.3.2</a></p>
 		</div>
 			
 		<table class="contentmaintable">
@@ -84,27 +110,20 @@
 					<td class="indexcell">
 						<div class="projectBrowserTitle">Project: </div>
 						<ul>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA325.htm">9.5.6.3</a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA327.htm">9.5.6.5</a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA326.htm">9.5.6.4</a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA328.htm">9.5.6.7</a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA323.htm">9.5.6.1</a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA324.htm">9.5.6.2</a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA329.htm">9.5.6.8</a></li>
-</ul>
+<a href="EA339.htm">6.2.3 Traveller Interaction</a></ul>
 
 					</td>
 					<td class="contentcell"><div class="pageHeader"></div>
 <div class="PageBody">
-	<span class="ObjectTitle">9.5.6 Hazardous Goods Vehicle Management   9.5.6 : Public  &lt;&lt;FRAME_User_Need_Topic&gt;&gt; FRAME_User_Need_Topic</span>
+	<span class="ObjectTitle">6.2.3.2  : Public  &lt;&lt;FRAME_User_Need&gt;&gt; FRAME_User_Need</span>
 	<table border="0" class="ObjectDetails">
 		<tr>
 			<td width="15%" class="ObjectDetailsTopic">Created:</td>
-			<td width="85%" class="ObjectDetailsValue">24.10.2019 12:47:19</td>
+			<td width="85%" class="ObjectDetailsValue">24.10.2019 12:47:11</td>
 		</tr>
 		<tr>
 			<td class="ObjectDetailsTopic">Modified:</td>
-			<td class="ObjectDetailsValue">08.09.2021 10:54:04</td>
+			<td class="ObjectDetailsValue">08.09.2021 10:55:41</td>
 		</tr>
 		<tr style="height: 10px"><td colspan="2"></td></tr>
 		<tr>
@@ -117,7 +136,7 @@
 		</tr>
 		<tr id="proj01" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
-			<td class="ObjectDetailsValue">7.0.7</td>
+			<td class="ObjectDetailsValue">Unknow</td>
 		</tr>
 		<tr id="proj02" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Phase:</td>
@@ -149,19 +168,18 @@
 		</tr>
 		<tr id="adv00" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">UUID:</td>
-			<td class="ObjectDetailsValue">{433859FB-AAB9-4946-8EDD-86ED44C12072}</td>
+			<td class="ObjectDetailsValue">{1A11D55F-D54A-487e-84FC-6664A8BED821}</td>
 		</tr>
 		<tr id="adv01" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Appears In:</td>
-			<td class="ObjectDetailsValue"><a href="EA30.htm">User Need Group 9 Freight and Fleet Operations</a></td>
+			<td class="ObjectDetailsValue"><a href="EA28.htm">User Need Group 6 Travel Information</a></td>
 		</tr>
 	</table>
-	<div class="ObjectDetailsNotes">The activities associated with managing the transit of hazard goods through an area.&lt;br/&gt;</div>
+	<div class="ObjectDetailsNotes">The system shall normally provide messages from a finite set of well-defined messages.&lt;br/&gt;</div>
 
 	<div class="TableGroup" id="TableGroup">
 		<ul class="ItemTitle">
 			<li onClick="parent != null ? parent.toggleItem('AssociationsTo') : toggleItem('AssociationsTo');" id="AssociationsToTitle">Associations To</li>
-			<li onClick="parent != null ? parent.toggleItem('AssociationsFrom') : toggleItem('AssociationsFrom');" id="AssociationsFromTitle">Associations From</li>
 			<li onClick="parent != null ? parent.toggleItem('CustomProperties') : toggleItem('CustomProperties');" id="CustomPropertiesTitle">Advanced</li>
 		</ul>
 		<div class="ItemBody" id="AssociationsToTable">
@@ -173,8 +191,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA658.htm">«FRAME_User_Need_Service» 9.5 Commercial Fleet Management</a><br />
-						FRAME_User_Need_Service «belongsto» 
+						<a href="../EA2/EA1/EA6/EA1432.htm">«FRAME_Low_Level_Function» F6.5.3.11 Provide Green Wave Routes</a><br />
+						FRAME_Low_Level_Function «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -187,41 +205,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink83" /></button>Details:
-							<div id="detailsDIVLink83" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-
-			</table>
-		</div>
-		<div class="ItemBody" id="AssociationsFromTable">
-			<table class="Table ea_table">
-				<tr>
-					<td width="40%" class="TableHeading">Element</td>
-					<td width="30%" class="TableHeading">Source Role</td>
-					<td width="30%" class="TableHeading">Target Role</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="EA325.htm">«FRAME_User_Need» 9.5.6.3</a><br />
-						FRAME_User_Need «belongsto» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink84" /></button>Details:
-							<div id="detailsDIVLink84" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink560" /></button>Details:
+							<div id="detailsDIVLink560" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -229,8 +214,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA323.htm">«FRAME_User_Need» 9.5.6.1</a><br />
-						FRAME_User_Need «belongsto» 
+						<a href="../EA2/EA1/EA6/EA1447.htm">«FRAME_Low_Level_Function» F6.5.10 Provide Traveller Trip Planning Interface</a><br />
+						FRAME_Low_Level_Function «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -243,8 +228,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink85" /></button>Details:
-							<div id="detailsDIVLink85" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink561" /></button>Details:
+							<div id="detailsDIVLink561" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -252,8 +237,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA326.htm">«FRAME_User_Need» 9.5.6.4</a><br />
-						FRAME_User_Need «belongsto» 
+						<a href="../EA2/EA1/EA6/EA1436.htm">«FRAME_Low_Level_Function» F6.5.3.16 Provide Routes to Hazardous Goods Vehicle Drivers</a><br />
+						FRAME_Low_Level_Function «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -266,8 +251,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink86" /></button>Details:
-							<div id="detailsDIVLink86" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink562" /></button>Details:
+							<div id="detailsDIVLink562" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -275,8 +260,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA324.htm">«FRAME_User_Need» 9.5.6.2</a><br />
-						FRAME_User_Need «belongsto» 
+						<a href="../EA2/EA1/EA6/EA1446.htm">«FRAME_Low_Level_Function» F6.5.9 Make Trip Bookings and Payments</a><br />
+						FRAME_Low_Level_Function «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -289,8 +274,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink87" /></button>Details:
-							<div id="detailsDIVLink87" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink563" /></button>Details:
+							<div id="detailsDIVLink563" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -298,8 +283,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA329.htm">«FRAME_User_Need» 9.5.6.8</a><br />
-						FRAME_User_Need «belongsto» 
+						<a href="../EA2/EA1/EA6/EA1419.htm">«FRAME_Low_Level_Function» F6.7.1 Define Traveller's General Trip Preferences</a><br />
+						FRAME_Low_Level_Function «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -312,8 +297,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink88" /></button>Details:
-							<div id="detailsDIVLink88" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink564" /></button>Details:
+							<div id="detailsDIVLink564" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -321,8 +306,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA328.htm">«FRAME_User_Need» 9.5.6.7</a><br />
-						FRAME_User_Need «belongsto» 
+						<a href="EA339.htm">«FRAME_User_Need_Topic» 6.2.3 Traveller Interaction</a><br />
+						FRAME_User_Need_Topic «belongsto» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -335,8 +320,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink89" /></button>Details:
-							<div id="detailsDIVLink89" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink565" /></button>Details:
+							<div id="detailsDIVLink565" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -344,8 +329,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA327.htm">«FRAME_User_Need» 9.5.6.5</a><br />
-						FRAME_User_Need «belongsto» 
+						<a href="../EA2/EA1/EA6/EA1426.htm">«FRAME_Low_Level_Function» F6.3.13 Provide Traveller Trip Interface</a><br />
+						FRAME_Low_Level_Function «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -358,8 +343,31 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink90" /></button>Details:
-							<div id="detailsDIVLink90" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink566" /></button>Details:
+							<div id="detailsDIVLink566" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../EA2/EA1/EA6/EA1430.htm">«FRAME_Low_Level_Function» F6.5.3.9 Plan Trip Details</a><br />
+						FRAME_Low_Level_Function «Servedby» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink567" /></button>Details:
+							<div id="detailsDIVLink567" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>

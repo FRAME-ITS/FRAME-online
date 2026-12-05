@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -181,29 +207,6 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink5528" /></button>Details:
-							<div id="detailsDIVLink5528" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2912.htm">«FRAME_Low_Level_Data_Flow» mt_confirm_equipment_maintenance </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
 						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink5529" /></button>Details:
 							<div id="detailsDIVLink5529" class="DetailsDiv" >
 							&nbsp;
@@ -213,7 +216,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3987.htm">«FRAME_Low_Level_Data_Flow» tmo.rmo-equipment_tasks </a><br />
+						<a href="../../EA3/EA2/EA2920.htm">«FRAME_Low_Level_Data_Flow» mt_confirmed_equipment_maintenance_activity </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -236,8 +239,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1240.htm">«FRAME_High_Level_Function» F3.5 Manage Road Maintenance</a><br />
-						FRAME_High_Level_Function «componentof» 
+						<a href="../../EA3/EA2/EA2912.htm">«FRAME_Low_Level_Data_Flow» mt_confirm_equipment_maintenance </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -259,8 +262,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2920.htm">«FRAME_Low_Level_Data_Flow» mt_confirmed_equipment_maintenance_activity </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="EA1240.htm">«FRAME_High_Level_Function» F3.5 Manage Road Maintenance</a><br />
+						FRAME_High_Level_Function «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -280,20 +283,10 @@
 						</div>
 					</td>
 				</tr>
-
-			</table>
-		</div>
-		<div class="ItemBody" id="AssociationsFromTable">
-			<table class="Table ea_table">
-				<tr>
-					<td width="40%" class="TableHeading">Element</td>
-					<td width="30%" class="TableHeading">Source Role</td>
-					<td width="30%" class="TableHeading">Target Role</td>
-				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2954.htm">«FRAME_Low_Level_Data_Flow» mt_equipment_maintenance_confirmed </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../EA3/EA2/EA3987.htm">«FRAME_Low_Level_Data_Flow» tmo.rmo-equipment_tasks </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -313,9 +306,19 @@
 						</div>
 					</td>
 				</tr>
+
+			</table>
+		</div>
+		<div class="ItemBody" id="AssociationsFromTable">
+			<table class="Table ea_table">
+				<tr>
+					<td width="40%" class="TableHeading">Element</td>
+					<td width="30%" class="TableHeading">Source Role</td>
+					<td width="30%" class="TableHeading">Target Role</td>
+				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3177.htm">«FRAME_Low_Level_Data_Flow» mt_urban_c&i_equipment_fault </a><br />
+						<a href="../../EA3/EA2/EA2985.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_equipment_status_l&s </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -338,7 +341,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3661.htm">«FRAME_Low_Level_Data_Flow» psle.mt_inter-urban_enforcement_device_status </a><br />
+						<a href="../../EA3/EA2/EA3107.htm">«FRAME_Low_Level_Data_Flow» mt_request_current_roadside_equipment_faults</a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -361,8 +364,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA895.htm">«FRAME_User_Need» 2.2.2.1</a><br />
-						FRAME_User_Need «Servedby» 
+						<a href="../../EA3/EA2/EA3184.htm">«FRAME_Low_Level_Data_Flow» mt_urban_equipment_information </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -384,7 +387,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2983.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_equipment_information </a><br />
+						<a href="../../EA3/EA2/EA3661.htm">«FRAME_Low_Level_Data_Flow» psle.mt_inter-urban_enforcement_device_status </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -407,7 +410,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3205.htm">«FRAME_Low_Level_Data_Flow» mt_urban_s&g_equipment_fault </a><br />
+						<a href="../../EA3/EA2/EA2885.htm">«FRAME_Low_Level_Data_Flow» mt_bridge_equipment_status </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -430,7 +433,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2050.htm">«FRAME_Low_Level_Data_Flow» fbti-current_status</a><br />
+						<a href="../../EA3/EA2/EA3000.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_response_fault </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -453,7 +456,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3107.htm">«FRAME_Low_Level_Data_Flow» mt_request_current_roadside_equipment_faults</a><br />
+						<a href="../../EA3/EA2/EA3662.htm">«FRAME_Low_Level_Data_Flow» psle.mt_urban_enforcement_device_status </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -476,7 +479,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3184.htm">«FRAME_Low_Level_Data_Flow» mt_urban_equipment_information </a><br />
+						<a href="../../EA3/EA2/EA3205.htm">«FRAME_Low_Level_Data_Flow» mt_urban_s&g_equipment_fault </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -499,7 +502,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3198.htm">«FRAME_Low_Level_Data_Flow» mt_urban_response_fault </a><br />
+						<a href="../../EA3/EA2/EA3177.htm">«FRAME_Low_Level_Data_Flow» mt_urban_c&i_equipment_fault </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -522,7 +525,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3018.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_strategy_command_output_failure </a><br />
+						<a href="../../EA3/EA2/EA2228.htm">«FRAME_Low_Level_Data_Flow» fmo.rmo-equipment_maintenance_activity_update </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -545,7 +548,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2985.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_equipment_status_l&s </a><br />
+						<a href="../../EA3/EA2/EA3018.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_strategy_command_output_failure </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -568,7 +571,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA896.htm">«FRAME_User_Need» 2.2.2.2</a><br />
+						<a href="../../../EA1/EA568.htm">«FRAME_User_Need» 2.2.2.2</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -591,7 +594,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3662.htm">«FRAME_Low_Level_Data_Flow» psle.mt_urban_enforcement_device_status </a><br />
+						<a href="../../EA3/EA2/EA3163.htm">«FRAME_Low_Level_Data_Flow» mt_tunnel_equipment_status </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -614,7 +617,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3163.htm">«FRAME_Low_Level_Data_Flow» mt_tunnel_equipment_status </a><br />
+						<a href="../../EA3/EA2/EA2984.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_equipment_status_c&i </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -637,8 +640,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2228.htm">«FRAME_Low_Level_Data_Flow» fmo.rmo-equipment_maintenance_activity_update </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../../EA1/EA567.htm">«FRAME_User_Need» 2.2.2.1</a><br />
+						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -660,7 +663,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3000.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_response_fault </a><br />
+						<a href="../../EA3/EA2/EA2983.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_equipment_information </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -683,7 +686,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2984.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_equipment_status_c&i </a><br />
+						<a href="../../EA3/EA2/EA3198.htm">«FRAME_Low_Level_Data_Flow» mt_urban_response_fault </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -706,7 +709,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2885.htm">«FRAME_Low_Level_Data_Flow» mt_bridge_equipment_status </a><br />
+						<a href="../../EA3/EA2/EA2954.htm">«FRAME_Low_Level_Data_Flow» mt_equipment_maintenance_confirmed </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -722,6 +725,29 @@
 					<td class="TableRowBottomDashed"  colspan="3">
 						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink5551" /></button>Details:
 							<div id="detailsDIVLink5551" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA3/EA2/EA2050.htm">«FRAME_Low_Level_Data_Flow» fbti-current_status</a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink5552" /></button>Details:
+							<div id="detailsDIVLink5552" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -750,8 +776,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="6">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement5552" /></button>Details:
-							<div id="detailsDIVRequirement5552" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement5553" /></button>Details:
+							<div id="detailsDIVRequirement5553" class="DetailsDiv" >
 							<div class="ObjectDetailsNotes">(a) continuously monitor for receipt of the various status and fault data flows from inter-urban and urban equipment;&lt;br/&gt;(b) when any of the data flows in (a) is received, determine from its contents the nature of any fault;&lt;br/&gt;(c) use the data from the inter-urban and urban equipment information data flows to determine where the faulty equipment is located and the organisation responsible for its maintenance and store this information locally;&lt;br/&gt;(d) as a result of (c) send the confirm equipment maintenance data flow to the Provide Road Maintenance Operator Interface function;&lt;br/&gt;(e) as a result of (d) continuously monitor for receipt of the equipment maintenance confirmed data flow;&lt;br/&gt;(f) when the data flow in (e) is received, send instructions for the maintenance work to be carried out to the appropriate maintenance organisation in the equipment tasks data flow and send information about the work to the Provide Maintenance Data Store Management function in the confirmed equipment maintenance activity data flow;&lt;br/&gt;(g) as a result of (f) continuously monitor for receipt of the equipment maintenance activity update data flow from the maintenance organisation(s);&lt;br/&gt;(h) when the data flow in (g) is received, update the data in the store of Maintenance Data by sending the confirmed equipment maintenance activity data flow with the updated information;&lt;br/&gt;(i) repeat (g) and (h) until all equipment maintenance tasks have been completed;&lt;br/&gt;(j) continuously monitor for receipt of either of the equipment information data flows;&lt;br/&gt;(k) when either of the data flows in (j) is received, store the information it contains locally for use in (c) above;&lt;br/&gt;(l) continuously monitor for receipt of the request current roadside equipment faults data flow;&lt;br/&gt;(m) when the data flow in (l) is received, extract the required data from that stored locally in (c) above and send it to the Provide Road Maintenance Operator function in the current roadside equipment faults data flow.&lt;br/&gt;</div>
 
 							</div>

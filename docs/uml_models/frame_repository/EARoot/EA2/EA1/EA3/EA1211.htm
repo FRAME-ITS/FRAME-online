@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -167,29 +193,6 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1237.htm">«FRAME_High_Level_Function» F3.2 Manage Incidents</a><br />
-						FRAME_High_Level_Function «componentof» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink6563" /></button>Details:
-							<div id="detailsDIVLink6563" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
 						<a href="../../EA3/EA2/EA2822.htm">«FRAME_Low_Level_Data_Flow» mt.pshvs_local_incident_related_warnings </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
@@ -211,20 +214,10 @@
 						</div>
 					</td>
 				</tr>
-
-			</table>
-		</div>
-		<div class="ItemBody" id="AssociationsFromTable">
-			<table class="Table ea_table">
-				<tr>
-					<td width="40%" class="TableHeading">Element</td>
-					<td width="30%" class="TableHeading">Source Role</td>
-					<td width="30%" class="TableHeading">Target Role</td>
-				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA401.htm">«FRAME_User_Need» 7.5.1.20</a><br />
-						FRAME_User_Need «Servedby» 
+						<a href="EA1237.htm">«FRAME_High_Level_Function» F3.2 Manage Incidents</a><br />
+						FRAME_High_Level_Function «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -244,9 +237,19 @@
 						</div>
 					</td>
 				</tr>
+
+			</table>
+		</div>
+		<div class="ItemBody" id="AssociationsFromTable">
+			<table class="Table ea_table">
+				<tr>
+					<td width="40%" class="TableHeading">Element</td>
+					<td width="30%" class="TableHeading">Source Role</td>
+					<td width="30%" class="TableHeading">Target Role</td>
+				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA766.htm">«FRAME_User_Need» 7.4.1.17</a><br />
+						<a href="../../../EA1/EA319.htm">«FRAME_User_Need» 7.5.1.8</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -269,7 +272,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA786.htm">«FRAME_User_Need» 7.4.1.35</a><br />
+						<a href="../../../EA1/EA713.htm">«FRAME_User_Need» 7.4.1.36</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -292,8 +295,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2969.htm">«FRAME_Low_Level_Data_Flow» mt_incident_strategy_for_vehicles</a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../../EA1/EA304.htm">«FRAME_User_Need» 7.5.1.20</a><br />
+						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -315,8 +318,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2185.htm">«FRAME_Low_Level_Data_Flow» flds-location_data_for_incident_warnings </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../../EA1/EA692.htm">«FRAME_User_Need» 7.4.1.17</a><br />
+						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -338,7 +341,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA787.htm">«FRAME_User_Need» 7.4.1.36</a><br />
+						<a href="../../../EA1/EA722.htm">«FRAME_User_Need» 7.4.1.44</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -361,8 +364,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA796.htm">«FRAME_User_Need» 7.4.1.44</a><br />
-						FRAME_User_Need «Servedby» 
+						<a href="../../EA3/EA2/EA2969.htm">«FRAME_Low_Level_Data_Flow» mt_incident_strategy_for_vehicles</a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -384,8 +387,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA416.htm">«FRAME_User_Need» 7.5.1.8</a><br />
-						FRAME_User_Need «Servedby» 
+						<a href="../../EA3/EA2/EA2185.htm">«FRAME_Low_Level_Data_Flow» flds-location_data_for_incident_warnings </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -400,6 +403,29 @@
 					<td class="TableRowBottomDashed"  colspan="3">
 						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink6572" /></button>Details:
 							<div id="detailsDIVLink6572" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../../EA1/EA712.htm">«FRAME_User_Need» 7.4.1.35</a><br />
+						FRAME_User_Need «Servedby» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink6573" /></button>Details:
+							<div id="detailsDIVLink6573" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -428,8 +454,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="6">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement6573" /></button>Details:
-							<div id="detailsDIVRequirement6573" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement6574" /></button>Details:
+							<div id="detailsDIVRequirement6574" class="DetailsDiv" >
 							<div class="ObjectDetailsNotes">(a) continuously monitor for the receipt of the input data flows;&lt;br/&gt;(b) when the location data flow is received in (a) store it locally and use it to determine the location;&lt;br/&gt;(c) when the incident details data flow is received in (a) check to see if it contains new information about an existing or new incident that does not indicate that the incident is now closed;&lt;br/&gt;(d) if the check in (b) is positive, check that the data is relevant to the location;&lt;br/&gt;(e) if the check in (d) is positive (the data is relevant) put the data into the output data flow and send it to the appropriate functionality in the vehicle;&lt;br/&gt;(f) in addition to the requirement in (b), store the data locally;&lt;br/&gt;(g) if the check in (b) shows that a previous incident is now closed, repeat (c) and delete all data about the incident from the local store.&lt;br/&gt;</div>
 
 							</div>

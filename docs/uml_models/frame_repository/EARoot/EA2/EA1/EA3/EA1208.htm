@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -167,30 +193,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA4037.htm">«FRAME_Low_Level_Data_Flow» to.rno-confirm_incident_strategy_implementation </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink6487" /></button>Details:
-							<div id="detailsDIVLink6487" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2957.htm">«FRAME_Low_Level_Data_Flow» mt_implement_requested_strategy</a><br />
+						<a href="../../EA3/EA2/EA3065.htm">«FRAME_Low_Level_Data_Flow» mt_operator_incident_data </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -213,7 +216,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3117.htm">«FRAME_Low_Level_Data_Flow» mt_request_incident_strategy_creation</a><br />
+						<a href="../../EA3/EA2/EA4045.htm">«FRAME_Low_Level_Data_Flow» to.rno-incident_strategies_removed </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -236,7 +239,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2958.htm">«FRAME_Low_Level_Data_Flow» mt_incident_command_request </a><br />
+						<a href="../../EA3/EA2/EA2962.htm">«FRAME_Low_Level_Data_Flow» mt_incident_statistics_request </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -259,8 +262,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2962.htm">«FRAME_Low_Level_Data_Flow» mt_incident_statistics_request </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="EA1237.htm">«FRAME_High_Level_Function» F3.2 Manage Incidents</a><br />
+						FRAME_High_Level_Function «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -282,7 +285,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA4052.htm">«FRAME_Low_Level_Data_Flow» to.rno-requested_incident_data_analysis </a><br />
+						<a href="../../EA3/EA2/EA4053.htm">«FRAME_Low_Level_Data_Flow» to.rno-requested_incident_statistics </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -305,8 +308,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1237.htm">«FRAME_High_Level_Function» F3.2 Manage Incidents</a><br />
-						FRAME_High_Level_Function «componentof» 
+						<a href="../../EA3/EA2/EA4037.htm">«FRAME_Low_Level_Data_Flow» to.rno-confirm_incident_strategy_implementation </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -328,7 +331,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2970.htm">«FRAME_Low_Level_Data_Flow» mt_incident_strategy_implementation_confirmed</a><br />
+						<a href="../../EA3/EA2/EA4046.htm">«FRAME_Low_Level_Data_Flow» to.rno-incident_strategy_details </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -351,7 +354,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA4045.htm">«FRAME_Low_Level_Data_Flow» to.rno-incident_strategies_removed </a><br />
+						<a href="../../EA3/EA2/EA3117.htm">«FRAME_Low_Level_Data_Flow» mt_request_incident_strategy_creation</a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -374,7 +377,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA4053.htm">«FRAME_Low_Level_Data_Flow» to.rno-requested_incident_statistics </a><br />
+						<a href="../../EA3/EA2/EA2957.htm">«FRAME_Low_Level_Data_Flow» mt_implement_requested_strategy</a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -397,7 +400,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3065.htm">«FRAME_Low_Level_Data_Flow» mt_operator_incident_data </a><br />
+						<a href="../../EA3/EA2/EA2958.htm">«FRAME_Low_Level_Data_Flow» mt_incident_command_request </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -420,7 +423,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA4046.htm">«FRAME_Low_Level_Data_Flow» to.rno-incident_strategy_details </a><br />
+						<a href="../../EA3/EA2/EA4052.htm">«FRAME_Low_Level_Data_Flow» to.rno-requested_incident_data_analysis </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -441,20 +444,10 @@
 						</div>
 					</td>
 				</tr>
-
-			</table>
-		</div>
-		<div class="ItemBody" id="AssociationsFromTable">
-			<table class="Table ea_table">
-				<tr>
-					<td width="40%" class="TableHeading">Element</td>
-					<td width="30%" class="TableHeading">Source Role</td>
-					<td width="30%" class="TableHeading">Target Role</td>
-				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2913.htm">«FRAME_Low_Level_Data_Flow» mt_confirm_incident_strategy_implementation</a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../EA3/EA2/EA2970.htm">«FRAME_Low_Level_Data_Flow» mt_incident_strategy_implementation_confirmed</a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -474,9 +467,19 @@
 						</div>
 					</td>
 				</tr>
+
+			</table>
+		</div>
+		<div class="ItemBody" id="AssociationsFromTable">
+			<table class="Table ea_table">
+				<tr>
+					<td width="40%" class="TableHeading">Element</td>
+					<td width="30%" class="TableHeading">Source Role</td>
+					<td width="30%" class="TableHeading">Target Role</td>
+				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2305.htm">«FRAME_Low_Level_Data_Flow» fo.rno-request_incident_statistics </a><br />
+						<a href="../../EA3/EA2/EA2971.htm">«FRAME_Low_Level_Data_Flow» mt_incident_strategy_implemented</a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -499,8 +502,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA948.htm">«FRAME_User_Need» 6.1.2.4</a><br />
-						FRAME_User_Need «Servedby» 
+						<a href="../../EA3/EA2/EA2965.htm">«FRAME_Low_Level_Data_Flow» mt_incident_strategy_created</a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -545,7 +548,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2304.htm">«FRAME_Low_Level_Data_Flow» fo.rno-request_incident_data_analysis </a><br />
+						<a href="../../EA3/EA2/EA2913.htm">«FRAME_Low_Level_Data_Flow» mt_confirm_incident_strategy_implementation</a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -568,7 +571,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2971.htm">«FRAME_Low_Level_Data_Flow» mt_incident_strategy_implemented</a><br />
+						<a href="../../EA3/EA2/EA2959.htm">«FRAME_Low_Level_Data_Flow» mt_incident_command_response </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -591,7 +594,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2965.htm">«FRAME_Low_Level_Data_Flow» mt_incident_strategy_created</a><br />
+						<a href="../../EA3/EA2/EA2964.htm">«FRAME_Low_Level_Data_Flow» mt_incident_strategies_removed</a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -614,7 +617,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2964.htm">«FRAME_Low_Level_Data_Flow» mt_incident_strategies_removed</a><br />
+						<a href="../../EA3/EA2/EA2305.htm">«FRAME_Low_Level_Data_Flow» fo.rno-request_incident_statistics </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -637,8 +640,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2297.htm">«FRAME_Low_Level_Data_Flow» fo.rno-implement_incident_strategy </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../../EA1/EA658.htm">«FRAME_User_Need» 7.2.3.1</a><br />
+						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -660,7 +663,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2959.htm">«FRAME_Low_Level_Data_Flow» mt_incident_command_response </a><br />
+						<a href="../../EA3/EA2/EA2297.htm">«FRAME_Low_Level_Data_Flow» fo.rno-implement_incident_strategy </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -683,7 +686,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2963.htm">«FRAME_Low_Level_Data_Flow» mt_incident_statistics_response </a><br />
+						<a href="../../EA3/EA2/EA2304.htm">«FRAME_Low_Level_Data_Flow» fo.rno-request_incident_data_analysis </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -706,8 +709,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA732.htm">«FRAME_User_Need» 7.2.3.1</a><br />
-						FRAME_User_Need «Servedby» 
+						<a href="../../EA3/EA2/EA2963.htm">«FRAME_Low_Level_Data_Flow» mt_incident_statistics_response </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -722,6 +725,29 @@
 					<td class="TableRowBottomDashed"  colspan="3">
 						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink6510" /></button>Details:
 							<div id="detailsDIVLink6510" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../../EA1/EA851.htm">«FRAME_User_Need» 6.1.2.4</a><br />
+						FRAME_User_Need «Servedby» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink6511" /></button>Details:
+							<div id="detailsDIVLink6511" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -750,8 +776,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="6">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement6511" /></button>Details:
-							<div id="detailsDIVRequirement6511" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement6512" /></button>Details:
+							<div id="detailsDIVRequirement6512" class="DetailsDiv" >
 							<div class="ObjectDetailsNotes">(a) when the first trigger input data flow is received, the command shall be checked for syntax and consistency;&lt;br/&gt;(b) when (a) is complete, the action needed shall be determined;&lt;br/&gt;(c) if the result of (b) is that the action needed is to output incident data or produce a statistical report, the request for the retrieval of the data and preparation of the report shall be sent to the Manage Store of Incident Data function using the first trigger output data flow;&lt;br/&gt;(d) when the result of (c) is received through the third trigger input data flow, the contents shall be output directly to the Operator;&lt;br/&gt;(e) if the result of (b) is that implementation of an incident management strategy is to be confirmed, or a new strategy is being provided, the data shall be sent to the incident assessment Function using the second trigger output data flow;&lt;br/&gt;(f) if the result of (b) is that new incident data or assessment &quot;rules&quot; are being provided then the data shall be sent to the Identification and Classification function using the third trigger output data flow;&lt;br/&gt;(g) when the third trigger input data flow is received, the contents shall be output to the operator using the other output data flow.&lt;br/&gt;</div>
 
 							</div>

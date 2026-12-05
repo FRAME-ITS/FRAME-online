@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -146,7 +172,7 @@
 		</tr>
 		<tr id="adv01" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Appears In:</td>
-			<td class="ObjectDetailsValue">DFD F9 Provide Support for Cooperative Systems, <a href="../../EA1/EA9/EA1518.htm">DFD F9 Provide Support for Cooperative Systems</a></td>
+			<td class="ObjectDetailsValue"><a href="../../EA1/EA9/EA1518.htm">DFD F9 Provide Support for Cooperative Systems</a>, DFD F9 Provide Support for Cooperative Systems</td>
 		</tr>
 	</table>
 	<div class="ObjectDetailsNotes">It contains data objects that provide the identity of the Vehicle for which access to either an inter-urban or urban &quot;sensitive area&quot; has not been granted and is to be used for enforcement purposes.&lt;br/&gt;</div>
@@ -180,8 +206,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink14733" /></button>Details:
-							<div id="detailsDIVLink14733" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink14761" /></button>Details:
+							<div id="detailsDIVLink14761" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -199,8 +225,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA1/EA9/EA1557.htm">«FRAME_High_Level_Function» F9.3 Manage Vehicle Access to Sensitive Areas</a><br />
-						FRAME_High_Level_Function «IN» 
+						<a href="../EA2/EA3314.htm">«FRAME_Low_Level_Data_Flow» pscs.mt_inter-urban_sensitive_area_access_refused </a><br />
+						FRAME_Low_Level_Data_Flow «Componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -213,8 +239,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink14734" /></button>Details:
-							<div id="detailsDIVLink14734" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink14762" /></button>Details:
+							<div id="detailsDIVLink14762" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -236,8 +262,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink14735" /></button>Details:
-							<div id="detailsDIVLink14735" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink14763" /></button>Details:
+							<div id="detailsDIVLink14763" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -245,8 +271,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../EA2/EA3314.htm">«FRAME_Low_Level_Data_Flow» pscs.mt_inter-urban_sensitive_area_access_refused </a><br />
-						FRAME_Low_Level_Data_Flow «Componentof» 
+						<a href="../../EA1/EA9/EA1557.htm">«FRAME_High_Level_Function» F9.3 Manage Vehicle Access to Sensitive Areas</a><br />
+						FRAME_High_Level_Function «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -259,8 +285,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink14736" /></button>Details:
-							<div id="detailsDIVLink14736" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink14764" /></button>Details:
+							<div id="detailsDIVLink14764" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>

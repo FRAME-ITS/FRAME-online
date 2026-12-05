@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -85,9 +111,9 @@
 						<div class="projectBrowserTitle">Project: </div>
 						<ul>
 <li><img src="../../images/188.png" alt="Diagram"/> <a href="EA26.htm">User Need Group 5 Emergency Services</a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA824.htm">5.1 Emergency Notification and Personal Security</a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA825.htm">5.2 Emergency Vehicle Management</a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA826.htm">5.3 Hazardous Materials & Incident Notification</a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA750.htm">5.1 Emergency Notification and Personal Security</a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA751.htm">5.2 Emergency Vehicle Management</a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA752.htm">5.3 Hazardous Materials & Incident Notification</a></li>
 </ul>
 
 					</td>
@@ -169,7 +195,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA826.htm">«FRAME_User_Need_Service» 5.3 Hazardous Materials & Incident Notification</a><br />
+						<a href="EA750.htm">«FRAME_User_Need_Service» 5.1 Emergency Notification and Personal Security</a><br />
 						FRAME_User_Need_Service «belongsto» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -192,7 +218,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA824.htm">«FRAME_User_Need_Service» 5.1 Emergency Notification and Personal Security</a><br />
+						<a href="EA752.htm">«FRAME_User_Need_Service» 5.3 Hazardous Materials & Incident Notification</a><br />
 						FRAME_User_Need_Service «belongsto» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -215,7 +241,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA825.htm">«FRAME_User_Need_Service» 5.2 Emergency Vehicle Management</a><br />
+						<a href="EA751.htm">«FRAME_User_Need_Service» 5.2 Emergency Vehicle Management</a><br />
 						FRAME_User_Need_Service «belongsto» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">

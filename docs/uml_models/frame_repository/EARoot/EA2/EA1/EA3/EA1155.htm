@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -167,30 +193,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3107.htm">«FRAME_Low_Level_Data_Flow» mt_request_current_roadside_equipment_faults</a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink5425" /></button>Details:
-							<div id="detailsDIVLink5425" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3053.htm">«FRAME_Low_Level_Data_Flow» mt_long_term_maintenance_confirmed </a><br />
+						<a href="../../EA3/EA2/EA4034.htm">«FRAME_Low_Level_Data_Flow» to.rmo-maintenance_activities_required </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -213,7 +216,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA4030.htm">«FRAME_Low_Level_Data_Flow» to.rmo-activity_status_update_confirmed </a><br />
+						<a href="../../EA3/EA2/EA4033.htm">«FRAME_Low_Level_Data_Flow» to.rmo-current_static_data </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -236,7 +239,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA4034.htm">«FRAME_Low_Level_Data_Flow» to.rmo-maintenance_activities_required </a><br />
+						<a href="../../EA3/EA2/EA4031.htm">«FRAME_Low_Level_Data_Flow» to.rmo-current_activity_status </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -259,7 +262,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2917.htm">«FRAME_Low_Level_Data_Flow» mt_confirmed_de-icing_activities</a><br />
+						<a href="../../EA3/EA2/EA3053.htm">«FRAME_Low_Level_Data_Flow» mt_long_term_maintenance_confirmed </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -282,7 +285,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA4033.htm">«FRAME_Low_Level_Data_Flow» to.rmo-current_static_data </a><br />
+						<a href="../../EA3/EA2/EA4030.htm">«FRAME_Low_Level_Data_Flow» to.rmo-activity_status_update_confirmed </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -305,7 +308,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2954.htm">«FRAME_Low_Level_Data_Flow» mt_equipment_maintenance_confirmed </a><br />
+						<a href="../../EA3/EA2/EA3155.htm">«FRAME_Low_Level_Data_Flow» mt_short_term_maintenance_confirmed </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -328,7 +331,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3054.htm">«FRAME_Low_Level_Data_Flow» mt_maintenance_data_updates </a><br />
+						<a href="../../EA3/EA2/EA4032.htm">«FRAME_Low_Level_Data_Flow» to.rmo-current_equipment_faults </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -351,8 +354,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA4031.htm">«FRAME_Low_Level_Data_Flow» to.rmo-current_activity_status </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="EA1240.htm">«FRAME_High_Level_Function» F3.5 Manage Road Maintenance</a><br />
+						FRAME_High_Level_Function «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -397,7 +400,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA4032.htm">«FRAME_Low_Level_Data_Flow» to.rmo-current_equipment_faults </a><br />
+						<a href="../../EA3/EA2/EA2954.htm">«FRAME_Low_Level_Data_Flow» mt_equipment_maintenance_confirmed </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -420,7 +423,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA4035.htm">«FRAME_Low_Level_Data_Flow» to.rmo-proposed_de-icing_activities </a><br />
+						<a href="../../EA3/EA2/EA3054.htm">«FRAME_Low_Level_Data_Flow» mt_maintenance_data_updates </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -443,8 +446,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1240.htm">«FRAME_High_Level_Function» F3.5 Manage Road Maintenance</a><br />
-						FRAME_High_Level_Function «componentof» 
+						<a href="../../EA3/EA2/EA2917.htm">«FRAME_Low_Level_Data_Flow» mt_confirmed_de-icing_activities</a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -466,7 +469,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3155.htm">«FRAME_Low_Level_Data_Flow» mt_short_term_maintenance_confirmed </a><br />
+						<a href="../../EA3/EA2/EA4035.htm">«FRAME_Low_Level_Data_Flow» to.rmo-proposed_de-icing_activities </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -487,20 +490,10 @@
 						</div>
 					</td>
 				</tr>
-
-			</table>
-		</div>
-		<div class="ItemBody" id="AssociationsFromTable">
-			<table class="Table ea_table">
-				<tr>
-					<td width="40%" class="TableHeading">Element</td>
-					<td width="30%" class="TableHeading">Source Role</td>
-					<td width="30%" class="TableHeading">Target Role</td>
-				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2916.htm">«FRAME_Low_Level_Data_Flow» mt_confirm_short_term_maintenance </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../EA3/EA2/EA3107.htm">«FRAME_Low_Level_Data_Flow» mt_request_current_roadside_equipment_faults</a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -519,6 +512,16 @@
 							</div>
 						</div>
 					</td>
+				</tr>
+
+			</table>
+		</div>
+		<div class="ItemBody" id="AssociationsFromTable">
+			<table class="Table ea_table">
+				<tr>
+					<td width="40%" class="TableHeading">Element</td>
+					<td width="30%" class="TableHeading">Source Role</td>
+					<td width="30%" class="TableHeading">Target Role</td>
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
@@ -545,7 +548,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2284.htm">«FRAME_Low_Level_Data_Flow» fo.rmo-confirmed_de-icing_activities </a><br />
+						<a href="../../EA3/EA2/EA2914.htm">«FRAME_Low_Level_Data_Flow» mt_confirm_long_term_maintenance </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -568,7 +571,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2288.htm">«FRAME_Low_Level_Data_Flow» fo.rmo-update_static data </a><br />
+						<a href="../../EA3/EA2/EA2284.htm">«FRAME_Low_Level_Data_Flow» fo.rmo-confirmed_de-icing_activities </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -637,7 +640,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2914.htm">«FRAME_Low_Level_Data_Flow» mt_confirm_long_term_maintenance </a><br />
+						<a href="../../EA3/EA2/EA2283.htm">«FRAME_Low_Level_Data_Flow» fo.rmo-confirm_maintenance_activities </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -683,7 +686,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2283.htm">«FRAME_Low_Level_Data_Flow» fo.rmo-confirm_maintenance_activities </a><br />
+						<a href="../../EA3/EA2/EA2288.htm">«FRAME_Low_Level_Data_Flow» fo.rmo-update_static data </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -706,7 +709,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3055.htm">«FRAME_Low_Level_Data_Flow» mt_maintenance_updates_response </a><br />
+						<a href="../../EA3/EA2/EA2286.htm">«FRAME_Low_Level_Data_Flow» fo.rmo-request_activity_status </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -729,7 +732,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2286.htm">«FRAME_Low_Level_Data_Flow» fo.rmo-request_activity_status </a><br />
+						<a href="../../EA3/EA2/EA3055.htm">«FRAME_Low_Level_Data_Flow» mt_maintenance_updates_response </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -773,6 +776,29 @@
 						</div>
 					</td>
 				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA3/EA2/EA2916.htm">«FRAME_Low_Level_Data_Flow» mt_confirm_short_term_maintenance </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink5451" /></button>Details:
+							<div id="detailsDIVLink5451" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
 
 			</table>
 		</div>
@@ -796,8 +822,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="6">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement5451" /></button>Details:
-							<div id="detailsDIVRequirement5451" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement5452" /></button>Details:
+							<div id="detailsDIVRequirement5452" class="DetailsDiv" >
 							<div class="ObjectDetailsNotes">(a) continuously monitor for receipt of any of the input data flows from other functionality in the system;&lt;br/&gt;(b) when the confirm long term maintenance data flow is received in (a), put the data it contains into the maintenance activities required data flow and send it to the Road Maintenance Operator;&lt;br/&gt;(c) as a result of (b) continuously monitor for receipt of the confirm maintenance activities data flow from the Road Maintenance Operator;&lt;br/&gt;(d) when the data flow in (c) is received, put its contents into the long term maintenance confirmed data flow and send it to the Evaluate Need for Long Term Maintenance function;&lt;br/&gt;(e) when the confirm short term maintenance data flow is received in (a), put the data it contains into the maintenance activities required data flow and send it to the Road Maintenance Operator;&lt;br/&gt;(f) as a result of (e) continuously monitor for receipt of the confirm maintenance activities data flow from the Road Maintenance Operator;&lt;br/&gt;(g) when the data flow in (f) is received, put its contents into the short term maintenance confirmed data flow and send it to the Evaluate Need for Short Term Maintenance function;&lt;br/&gt;(h) when the confirm equipment maintenance data flow is received in (a), put the data it contains into the maintenance activities required data flow and send it to the Road Maintenance Operator;&lt;br/&gt;(i) as a result of (h) continuously monitor for receipt of the confirm maintenance activities data flow from the Road Maintenance Operator;&lt;br/&gt;(j) when the data flow in (i) is received, put its contents into the equipment maintenance confirmed data flow and send it to the Evaluate Need for Equipment Maintenance function;&lt;br/&gt;(k) when the proposed de-icing activities data flow is received in (a), put the data it contains into the proposed de-icing activities data flow and send it to the Road Maintenance Operator;&lt;br/&gt;(l) as a result of (k) continuously monitor for receipt of the confirmed de-icing activities data flow from the Road Maintenance Operator;&lt;br/&gt;(m) when the data flow in (l) is received, put its contents into the confirmed de-icing activities data flow and send it to the Evaluate Need for de-icing function;&lt;br/&gt;(n) when the request activity status data flow is received from the Road Maintenance Operator, put a request for the current activity status in the maintenance data updates data flow and send it to the Provide Maintenance Data Store Management function;&lt;br/&gt;(o) as a result of (n) continuously monitor for receipt of the maintenance updates response data flow and when it is received, produce a report on current maintenance activities and send it to the Road Maintenance Operator in the current activity status data flow;&lt;br/&gt;(p) when the output current equipment faults data flow is received from the Road Maintenance Operator, send the request current roadside equipment faults data flow to the Evaluate Need for Equipment Maintenance function;&lt;br/&gt;(q) as a result of (p) continuously monitor for receipt of the current roadside equipment faults data flow and when it is received include it in the current equipment faults data flow and send it to the Road Maintenance Operator;&lt;br/&gt;(r) when either the request static data output data flow or the&#160;&#160;data flow update static data are received from the Road Maintenance Operator, put the request or the data update in the maintenance data updates data flow and send it to the Provide Maintenance Data Store Management function;&lt;br/&gt;(s) as a result of (r) continuously monitor for receipt of the maintenance updates response data flow and when it is received, either put the actual static data in the data flow containing current static data, or the result of the update in the static data update completed data flow and send them to the Road Maintenance Operator.&lt;br/&gt;</div>
 
 							</div>

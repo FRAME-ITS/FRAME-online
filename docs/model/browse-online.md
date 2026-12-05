@@ -12,7 +12,7 @@ You can look at the FRAME model in your web browser, without installing Enterpri
 
     ---
 
-    All User Needs and the Functional View: Functional Areas, functions, data flows, data stores and terminators.
+    All User Needs and the Functional View: Functional Areas, functions, data flows, data stores and terminators (release 5.2, Enterprise Architect HTML report).
 
     [:octicons-arrow-right-24: Open the Repository browser](../uml_models/frame_repository/index.htm)
 
@@ -20,7 +20,7 @@ You can look at the FRAME model in your web browser, without installing Enterpri
 
     ---
 
-    The building blocks of a FRAME architecture and the relationships allowed between them.
+    The building blocks of a FRAME architecture and the relationships allowed between them (release 5.1.1).
 
     [:octicons-arrow-right-24: Open the Meta-model explorer](../uml_models/frame_metamodel/index.htm)
 
@@ -36,7 +36,7 @@ You can look at the FRAME model in your web browser, without installing Enterpri
 
 !!! warning "Version"
 
-    The online Repository and Meta-model show **release 5.1.1**. The current download is release 5.2 (see [Release history](../releases.md)); an online version of release 5.3 will be published with that release. The eCall, Safe and Secure Truck Parking and C-ITS reference architectures are available only in the [FRAME Architecture Tool](frame-architecture-5.md).
+    The online Repository shows **release 5.2**, the current download (see [Release history](../releases.md)); the Meta-model explorer still shows release 5.1.1. Release 5.3 can already be browsed as [website pages](5.3/index.md) (preview). The eCall, Safe and Secure Truck Parking and C-ITS reference architectures are available only in the [FRAME Architecture Tool](frame-architecture-5.md).
 
 ## How to find your way
 

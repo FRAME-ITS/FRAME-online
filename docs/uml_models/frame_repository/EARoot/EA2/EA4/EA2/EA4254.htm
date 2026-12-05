@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-<title>Other Navigation Device</title>
+<title>General Information Provider</title>
 <link href="../../../../css/ea.css" rel="stylesheet" type="text/css" />
 <script language="JavaScript" src="../../../../js/displayToc.js" type="text/javascript"></script>
 <script>
@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -64,12 +90,12 @@
 <div class="section group" >
 
 		<div class="col span_2_of_2 header_frame">
-			<h1> Other Navigation Device </h1>
+			<h1> General Information Provider </h1>
 			<!-- <img class="header_image" src="../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
 			<img class="header_image" src="../../../../images/ea-banner.png" align="right" alt="Header Image" />
 		</div>
 		<div class="col span_2_of_2 breadcrumb_frame">
-			<p><a href="../../../EA3.htm">Frame Repository</a> / <a href="../../EA976.htm">Frame Functional View</a> / <a href="../EA4167.htm">Terminators & Terminator Diagrams</a> / <a href="EA4195.htm">Terminators</a> / <a href="EA4209.htm">Other Related System</a> / <a href="EA4254.htm">Other Navigation Device</a></p>
+			<p><a href="../../../EA3.htm">Frame Repository</a> / <a href="../../EA976.htm">Frame Functional View</a> / <a href="../EA4167.htm">Terminators & Terminator Diagrams</a> / <a href="EA4195.htm">Terminators</a> / <a href="EA4201.htm">External Service Provider</a> / <a href="EA4254.htm">General Information Provider</a></p>
 		</div>
 			
 		<table class="contentmaintable">
@@ -84,20 +110,20 @@
 					<td class="indexcell">
 						<div class="projectBrowserTitle">Project: </div>
 						<ul>
-<a href="EA4209.htm">Other Related System</a></ul>
+<a href="EA4201.htm">External Service Provider</a></ul>
 
 					</td>
 					<td class="contentcell"><div class="pageHeader"></div>
 <div class="PageBody">
-	<span class="ObjectTitle">Other Navigation Device  : Public  &lt;&lt;FRAME_Terminator&gt;&gt; FRAME_Terminator</span>
+	<span class="ObjectTitle">General Information Provider  : Public  &lt;&lt;FRAME_Terminator&gt;&gt; FRAME_Terminator</span>
 	<table border="0" class="ObjectDetails">
 		<tr>
 			<td width="15%" class="ObjectDetailsTopic">Created:</td>
-			<td width="85%" class="ObjectDetailsValue">31.07.2021 11:54:45</td>
+			<td width="85%" class="ObjectDetailsValue">29.07.2021 20:41:56</td>
 		</tr>
 		<tr>
 			<td class="ObjectDetailsTopic">Modified:</td>
-			<td class="ObjectDetailsValue">08.09.2021 15:03:48</td>
+			<td class="ObjectDetailsValue">08.09.2021 15:03:45</td>
 		</tr>
 		<tr style="height: 10px"><td colspan="2"></td></tr>
 		<tr>
@@ -142,14 +168,14 @@
 		</tr>
 		<tr id="adv00" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">UUID:</td>
-			<td class="ObjectDetailsValue">{17537713-F8DB-4887-A365-01FB61FCE772}</td>
+			<td class="ObjectDetailsValue">{A03C343B-86AC-4554-A264-552D9900AA56}</td>
 		</tr>
 		<tr id="adv01" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Appears In:</td>
-			<td class="ObjectDetailsValue"><a href="../EA1/EA4184.htm">Other Related System</a></td>
+			<td class="ObjectDetailsValue"><a href="../EA1/EA4174.htm">External Service Provider</a></td>
 		</tr>
 	</table>
-	<div class="ObjectDetailsNotes">This Terminator within the Other Related System Terminator and shall represent another instance of the functionality in the system that provides navigation for trip implementation.&#160;&#160;It shall enable the same data objects to be sent to and received from other instances of the navigation functionality.&#160;&#160;These other instances may belong to another Traveller in the same geographic area, or to a Traveller navigating through a trip plan in a different geographic area.&#160;&#160;It shall be possible for the data objects to be sent and received on request, at regular intervals, or because the sending functionality has made changes.&lt;br/&gt;&lt;br/&gt;Mnemonic: ors.ond&lt;br/&gt;</div>
+	<div class="ObjectDetailsNotes">This Terminator is part of the External Service Provider Terminator and shall represent an organisation that provides information about places that offer Personal Services (PS) such as garages, shops, banks, post offices, etc. and Places of Interest (POI), such as tourist sites, town and city plans, etc.&#160;&#160;It shall be possible for functionality in the system to send this Terminator data objects containing requests for details of PS or POI. The Terminator shall be expected to respond with data objects that contain the requested details for use by the functionality that made the request.&lt;br/&gt;&lt;br/&gt;Mnemonic: esp.gip&lt;br/&gt;</div>
 
 	<div class="TableGroup" id="TableGroup">
 		<ul class="ItemTitle">
@@ -166,7 +192,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA4209.htm">«FRAME_Terminator» Other Related System</a><br />
+						<a href="EA4201.htm">«FRAME_Terminator» External Service Provider</a><br />
 						FRAME_Terminator «component of» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -180,8 +206,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink24569" /></button>Details:
-							<div id="detailsDIVLink24569" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink24754" /></button>Details:
+							<div id="detailsDIVLink24754" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -189,7 +215,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2335.htm">«FRAME_Low_Level_Data_Flow» fors.ond-traffic_data </a><br />
+						<a href="../../EA3/EA2/EA2125.htm">«FRAME_Low_Level_Data_Flow» fesp.gip-ps_information </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -203,8 +229,31 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink24570" /></button>Details:
-							<div id="detailsDIVLink24570" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink24755" /></button>Details:
+							<div id="detailsDIVLink24755" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA3/EA2/EA2124.htm">«FRAME_Low_Level_Data_Flow» fesp.gip-poi_information </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink24756" /></button>Details:
+							<div id="detailsDIVLink24756" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -222,7 +271,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA4077.htm">«FRAME_Low_Level_Data_Flow» tors.ond-traffic_data </a><br />
+						<a href="../../EA3/EA2/EA3917.htm">«FRAME_Low_Level_Data_Flow» tesp.gip-request_poi_information </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -236,8 +285,31 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink24571" /></button>Details:
-							<div id="detailsDIVLink24571" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink24757" /></button>Details:
+							<div id="detailsDIVLink24757" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA3/EA2/EA3918.htm">«FRAME_Low_Level_Data_Flow» tesp.gip-request_ps_information </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink24758" /></button>Details:
+							<div id="detailsDIVLink24758" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>

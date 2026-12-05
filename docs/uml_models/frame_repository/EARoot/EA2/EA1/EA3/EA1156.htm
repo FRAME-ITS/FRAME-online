@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -167,30 +193,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3055.htm">«FRAME_Low_Level_Data_Flow» mt_maintenance_updates_response </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink5452" /></button>Details:
-							<div id="detailsDIVLink5452" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2830.htm">«FRAME_Low_Level_Data_Flow» mt.pshvs_roadworks_data_to_monitor_vehicle_trips </a><br />
+						<a href="../../EA3/EA2/EA2870.htm">«FRAME_Low_Level_Data_Flow» mt.ptja_roadworks_information_for_trip_monitoring </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -213,7 +216,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2870.htm">«FRAME_Low_Level_Data_Flow» mt.ptja_roadworks_information_for_trip_monitoring </a><br />
+						<a href="../../EA3/EA2/EA3137.htm">«FRAME_Low_Level_Data_Flow» mt_roadworks_information_for_incident_management </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -236,7 +239,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3046.htm">«FRAME_Low_Level_Data_Flow» mt_load_maintenance_data </a><br />
+						<a href="../../EA3/EA2/EA2830.htm">«FRAME_Low_Level_Data_Flow» mt.pshvs_roadworks_data_to_monitor_vehicle_trips </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -259,7 +262,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3137.htm">«FRAME_Low_Level_Data_Flow» mt_roadworks_information_for_incident_management </a><br />
+						<a href="../../EA3/EA2/EA3055.htm">«FRAME_Low_Level_Data_Flow» mt_maintenance_updates_response </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -303,20 +306,10 @@
 						</div>
 					</td>
 				</tr>
-
-			</table>
-		</div>
-		<div class="ItemBody" id="AssociationsFromTable">
-			<table class="Table ea_table">
-				<tr>
-					<td width="40%" class="TableHeading">Element</td>
-					<td width="30%" class="TableHeading">Source Role</td>
-					<td width="30%" class="TableHeading">Target Role</td>
-				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2922.htm">«FRAME_Low_Level_Data_Flow» mt_confirmed_short_term_maintenance_activity </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../EA3/EA2/EA3046.htm">«FRAME_Low_Level_Data_Flow» mt_load_maintenance_data </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -336,10 +329,20 @@
 						</div>
 					</td>
 				</tr>
+
+			</table>
+		</div>
+		<div class="ItemBody" id="AssociationsFromTable">
+			<table class="Table ea_table">
+				<tr>
+					<td width="40%" class="TableHeading">Element</td>
+					<td width="30%" class="TableHeading">Source Role</td>
+					<td width="30%" class="TableHeading">Target Role</td>
+				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA897.htm">«FRAME_User_Need» 2.2.2.3</a><br />
-						FRAME_User_Need «Servedby» 
+						<a href="../../EA3/EA2/EA3169.htm">«FRAME_Low_Level_Data_Flow» mt_update_short_term_maintenance_activity</a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -361,8 +364,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3169.htm">«FRAME_Low_Level_Data_Flow» mt_update_short_term_maintenance_activity</a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../../EA1/EA569.htm">«FRAME_User_Need» 2.2.2.3</a><br />
+						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -407,7 +410,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA731.htm">«FRAME_User_Need» 2.2.0.6</a><br />
+						<a href="../../../EA1/EA655.htm">«FRAME_User_Need» 2.2.0.4</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -430,7 +433,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2918.htm">«FRAME_Low_Level_Data_Flow» mt_confirmed_de-icing_activity </a><br />
+						<a href="../../EA3/EA2/EA2922.htm">«FRAME_Low_Level_Data_Flow» mt_confirmed_short_term_maintenance_activity </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -453,7 +456,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3168.htm">«FRAME_Low_Level_Data_Flow» mt_update_long_term_maintenance_activity</a><br />
+						<a href="../../EA3/EA2/EA2921.htm">«FRAME_Low_Level_Data_Flow» mt_confirmed_long_term_maintenance_activity </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -476,8 +479,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA729.htm">«FRAME_User_Need» 2.2.0.4</a><br />
-						FRAME_User_Need «Servedby» 
+						<a href="../../EA3/EA2/EA3054.htm">«FRAME_Low_Level_Data_Flow» mt_maintenance_data_updates </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -499,7 +502,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2920.htm">«FRAME_Low_Level_Data_Flow» mt_confirmed_equipment_maintenance_activity </a><br />
+						<a href="../../EA3/EA2/EA3168.htm">«FRAME_Low_Level_Data_Flow» mt_update_long_term_maintenance_activity</a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -522,7 +525,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2921.htm">«FRAME_Low_Level_Data_Flow» mt_confirmed_long_term_maintenance_activity </a><br />
+						<a href="../../EA3/EA2/EA2920.htm">«FRAME_Low_Level_Data_Flow» mt_confirmed_equipment_maintenance_activity </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -545,7 +548,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3054.htm">«FRAME_Low_Level_Data_Flow» mt_maintenance_data_updates </a><br />
+						<a href="../../EA3/EA2/EA2918.htm">«FRAME_Low_Level_Data_Flow» mt_confirmed_de-icing_activity </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -561,6 +564,29 @@
 					<td class="TableRowBottomDashed"  colspan="3">
 						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink5468" /></button>Details:
 							<div id="detailsDIVLink5468" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../../EA1/EA657.htm">«FRAME_User_Need» 2.2.0.6</a><br />
+						FRAME_User_Need «Servedby» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink5469" /></button>Details:
+							<div id="detailsDIVLink5469" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -589,8 +615,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="6">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement5469" /></button>Details:
-							<div id="detailsDIVRequirement5469" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement5470" /></button>Details:
+							<div id="detailsDIVRequirement5470" class="DetailsDiv" >
 							<div class="ObjectDetailsNotes">(a) continuously monitor for the receipt of the two long term and two short term maintenance activity data flows plus the equipment maintenance activity data flow;&lt;br/&gt;(b) when any of the data flows in (a) is received, update the contents of the store of Maintenance Data with their contents and determine the extent of any roadworks that will be required to complete the maintenance activities;&lt;br/&gt;(c) as a result of (b) send information about the road works to other functionality that is responsible for incident management, trip planning and the management of the vehicle, in the road works data flows;&lt;br/&gt;(d) continuously monitor for receipt of the maintenance data updates data flow;&lt;br/&gt;(e) when the data flow in (d) is received, update the contents of the store of Maintenance Data, or if it contains a request, send the contents of the Store to the Provide Maintenance Operator Interface function;&lt;br/&gt;(f) continuously monitor for receipt of the confirmed de-icing activity data flow(g) when the data flow in (f) is received, update the store of Maintenance Data with its contents.&lt;br/&gt;</div>
 
 							</div>

@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -167,30 +193,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3602.htm">«FRAME_Low_Level_Data_Flow» pshvs_stolen_vehicle_data_for_emergency_operator</a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink4081" /></button>Details:
-							<div id="detailsDIVLink4081" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3603.htm">«FRAME_Low_Level_Data_Flow» pshvs_stolen_vehicle_data_for_emergency_services</a><br />
+						<a href="../../EA3/EA2/EA3396.htm">«FRAME_Low_Level_Data_Flow» psef.pshvs_stolen_vehicle_stop_message </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -213,8 +216,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1056.htm">«FRAME_High_Level_Function» F2.2 Manage Stolen Vehicle Notification</a><br />
-						FRAME_High_Level_Function «componentof» 
+						<a href="../../EA3/EA2/EA3602.htm">«FRAME_Low_Level_Data_Flow» pshvs_stolen_vehicle_data_for_emergency_operator</a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -236,7 +239,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3396.htm">«FRAME_Low_Level_Data_Flow» psef.pshvs_stolen_vehicle_stop_message </a><br />
+						<a href="../../EA3/EA2/EA3603.htm">«FRAME_Low_Level_Data_Flow» pshvs_stolen_vehicle_data_for_emergency_services</a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -257,20 +260,10 @@
 						</div>
 					</td>
 				</tr>
-
-			</table>
-		</div>
-		<div class="ItemBody" id="AssociationsFromTable">
-			<table class="Table ea_table">
-				<tr>
-					<td width="40%" class="TableHeading">Element</td>
-					<td width="30%" class="TableHeading">Source Role</td>
-					<td width="30%" class="TableHeading">Target Role</td>
-				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3503.htm">«FRAME_Low_Level_Data_Flow» pshvs.psef_stolen_vehicle_notification </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="EA1056.htm">«FRAME_High_Level_Function» F2.2 Manage Stolen Vehicle Notification</a><br />
+						FRAME_High_Level_Function «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -290,10 +283,20 @@
 						</div>
 					</td>
 				</tr>
+
+			</table>
+		</div>
+		<div class="ItemBody" id="AssociationsFromTable">
+			<table class="Table ea_table">
+				<tr>
+					<td width="40%" class="TableHeading">Element</td>
+					<td width="30%" class="TableHeading">Source Role</td>
+					<td width="30%" class="TableHeading">Target Role</td>
+				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA194.htm">«FRAME_User_Need» 5.1.1.4</a><br />
-						FRAME_User_Need «Servedby» 
+						<a href="../../EA3/EA2/EA3448.htm">«FRAME_Low_Level_Data_Flow» psef_send_stop_stolen_vehicle_message</a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -315,7 +318,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA193.htm">«FRAME_User_Need» 5.1.1.3</a><br />
+						<a href="../../../EA1/EA112.htm">«FRAME_User_Need» 5.1.1.3</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -338,8 +341,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3448.htm">«FRAME_Low_Level_Data_Flow» psef_send_stop_stolen_vehicle_message</a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../../EA1/EA113.htm">«FRAME_User_Need» 5.1.1.4</a><br />
+						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -354,6 +357,29 @@
 					<td class="TableRowBottomDashed"  colspan="3">
 						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink4088" /></button>Details:
 							<div id="detailsDIVLink4088" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA3/EA2/EA3503.htm">«FRAME_Low_Level_Data_Flow» pshvs.psef_stolen_vehicle_notification </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink4089" /></button>Details:
+							<div id="detailsDIVLink4089" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -382,8 +408,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="6">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement4089" /></button>Details:
-							<div id="detailsDIVRequirement4089" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement4090" /></button>Details:
+							<div id="detailsDIVRequirement4090" class="DetailsDiv" >
 							<div class="ObjectDetailsNotes">(a) continuously monitor for the receipt of either of the input data flows;&lt;br/&gt;(b) when the stolen vehicle notification data flow is received in (a) is received, re-format the data it contains as required;&lt;br/&gt;(c) immediately (b) has been completed send notification to the functionality serving the emergency services in the stolen vehicle data for emergency services data flow and to the emergency operator in the stolen vehicle data for emergency operator data flow;&lt;br/&gt;(d) keep an internal record of the stolen vehicle;&lt;br/&gt;(e) when the data flow in (b) is received again but with a different location, repeat (b) and (c);&lt;br/&gt;(f) when the data flow in (b) is received again but with a notification that the vehicle is no longer stolen, repeat (b) and (c) and remove the internal record that was set up in (d);&lt;br/&gt;(g) when the send stop stolen vehicle message data flow is received, immediately send the stolen vehicle stop message to functionality in the Provide Advanced Driving Assistance Functional Area.&lt;br/&gt;</div>
 
 							</div>

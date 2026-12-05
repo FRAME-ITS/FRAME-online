@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -184,29 +210,6 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink3729" /></button>Details:
-							<div id="detailsDIVLink3729" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3283.htm">«FRAME_Low_Level_Data_Flow» pepf_overdraft_notification</a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
 						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink3730" /></button>Details:
 							<div id="detailsDIVLink3730" class="DetailsDiv" >
 							&nbsp;
@@ -216,7 +219,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1948.htm">«FRAME_High_Level_Data_Flow» tfc-pepf_account_commands </a><br />
+						<a href="../../EA3/EA1/EA2022.htm">«FRAME_High_Level_Data_Flow» tt-pepf_payment_data </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -239,8 +242,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA2022.htm">«FRAME_High_Level_Data_Flow» tt-pepf_payment_data </a><br />
-						FRAME_High_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA2/EA3283.htm">«FRAME_Low_Level_Data_Flow» pepf_overdraft_notification</a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -262,8 +265,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1012.htm">«FRAME_Functional_Area» F1. Provide Electronic Payment Facilities</a><br />
-						FRAME_Functional_Area «componentof» 
+						<a href="../../EA3/EA1/EA1855.htm">«FRAME_High_Level_Data_Flow» pepf_credit_operator_transaction_order </a><br />
+						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -285,8 +288,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1855.htm">«FRAME_High_Level_Data_Flow» pepf_credit_operator_transaction_order </a><br />
-						FRAME_High_Level_Data_Flow «IN» 
+						<a href="EA1012.htm">«FRAME_Functional_Area» F1. Provide Electronic Payment Facilities</a><br />
+						FRAME_Functional_Area «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -306,20 +309,10 @@
 						</div>
 					</td>
 				</tr>
-
-			</table>
-		</div>
-		<div class="ItemBody" id="AssociationsFromTable">
-			<table class="Table ea_table">
-				<tr>
-					<td width="40%" class="TableHeading">Element</td>
-					<td width="30%" class="TableHeading">Source Role</td>
-					<td width="30%" class="TableHeading">Target Role</td>
-				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2152.htm">«FRAME_Low_Level_Data_Flow» ffc-pepf_account_status </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../EA3/EA1/EA1948.htm">«FRAME_High_Level_Data_Flow» tfc-pepf_account_commands </a><br />
+						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -339,10 +332,20 @@
 						</div>
 					</td>
 				</tr>
+
+			</table>
+		</div>
+		<div class="ItemBody" id="AssociationsFromTable">
+			<table class="Table ea_table">
+				<tr>
+					<td width="40%" class="TableHeading">Element</td>
+					<td width="30%" class="TableHeading">Source Role</td>
+					<td width="30%" class="TableHeading">Target Role</td>
+				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1854.htm">«FRAME_High_Level_Data_Flow» pepf_account_status </a><br />
-						FRAME_High_Level_Data_Flow «OUT» 
+						<a href="EA1031.htm">«FRAME_Low_Level_Function» F1.2.2 Debit User's Account</a><br />
+						FRAME_Low_Level_Function «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -364,7 +367,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1705.htm">«FRAME_High_Level_Data_Flow» ft-pepf_account_input </a><br />
+						<a href="../../EA3/EA1/EA1854.htm">«FRAME_High_Level_Data_Flow» pepf_account_status </a><br />
 						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -410,7 +413,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3308.htm">«FRAME_Low_Level_Data_Flow» pepf_user_transaction_history</a><br />
+						<a href="../../EA3/EA2/EA3299.htm">«FRAME_Low_Level_Data_Flow» pepf_transaction_details_debit_account </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -433,8 +436,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1032.htm">«FRAME_Low_Level_Function» F1.2.3 Inform Users on Transactions</a><br />
-						FRAME_Low_Level_Function «componentof» 
+						<a href="../../EA3/EA2/EA3308.htm">«FRAME_Low_Level_Data_Flow» pepf_user_transaction_history</a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -456,8 +459,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1031.htm">«FRAME_Low_Level_Function» F1.2.2 Debit User's Account</a><br />
-						FRAME_Low_Level_Function «componentof» 
+						<a href="../../EA3/EA1/EA1705.htm">«FRAME_High_Level_Data_Flow» ft-pepf_account_input </a><br />
+						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -479,8 +482,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3299.htm">«FRAME_Low_Level_Data_Flow» pepf_transaction_details_debit_account </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="EA1032.htm">«FRAME_Low_Level_Function» F1.2.3 Inform Users on Transactions</a><br />
+						FRAME_Low_Level_Function «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -495,6 +498,29 @@
 					<td class="TableRowBottomDashed"  colspan="3">
 						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink3742" /></button>Details:
 							<div id="detailsDIVLink3742" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA3/EA2/EA2152.htm">«FRAME_Low_Level_Data_Flow» ffc-pepf_account_status </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink3743" /></button>Details:
+							<div id="detailsDIVLink3743" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>

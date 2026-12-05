@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -146,7 +172,7 @@
 		</tr>
 		<tr id="adv01" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Appears In:</td>
-			<td class="ObjectDetailsValue"><a href="../../EA974.htm">FRAME Context Diagram</a>, High Level Function Information Service, 04 SSTPIS Physical View</td>
+			<td class="ObjectDetailsValue">High Level Function Information Service, 04 SSTPIS Physical View, <a href="../../EA974.htm">FRAME Context Diagram</a></td>
 		</tr>
 	</table>
 	<div class="ObjectDetailsNotes">This Terminator shall represent external entities that provide data objects to functionality in various parts of the system from which they can determine their location.&#160;&#160;Typically these data objects shall be provided continuously without requests being made by any of the functionality and be used to determine the location of any type pf Vehicle and Travellers.&#160;&#160;The actual identity of the source of the data is not important, but it could for example be a Global Navigation Satellite Systems (GNSS) such as the European Galileo System or the American Global Positioning System (GPS), or it could be a ground based unit such as a beacon of the type that is used to enable Public Transport Vehicles to determine their location as they follow a proscribed route.&lt;br/&gt;&lt;br/&gt;Mnemonic: lds&lt;br/&gt;</div>
@@ -166,31 +192,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2195.htm">«FRAME_Low_Level_Data_Flow» flds-vehicle_location_for_attitude</a><br />
+						<a href="../../EA3/EA2/EA2197.htm">«FRAME_Low_Level_Data_Flow» flds-vehicle_location_for_trip_monitoring </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink24018" /></button>Details:
-							<div id="detailsDIVLink24018" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1620.htm">«FRAME_High_Level_Data_Flow» flds-monitor_PT_fleet_inputs </a><br />
-						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -212,7 +215,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2193.htm">«FRAME_Low_Level_Data_Flow» flds-ptja_location_for_information </a><br />
+						<a href="../../EA3/EA2/EA2199.htm">«FRAME_Low_Level_Data_Flow» flds-vehicle_position_for_eCall </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -235,7 +238,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2190.htm">«FRAME_Low_Level_Data_Flow» flds-mpto_vehicle_position </a><br />
+						<a href="../../EA3/EA2/EA2191.htm">«FRAME_Low_Level_Data_Flow» flds-on-demand_service_vehicle_location </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -258,7 +261,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2183.htm">«FRAME_Low_Level_Data_Flow» flds-location_data_for_bus_lane_use </a><br />
+						<a href="../../EA3/EA2/EA2194.htm">«FRAME_Low_Level_Data_Flow» flds-ptja_traveller_location </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -281,7 +284,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2199.htm">«FRAME_Low_Level_Data_Flow» flds-vehicle_position_for_eCall </a><br />
+						<a href="../../EA3/EA2/EA2193.htm">«FRAME_Low_Level_Data_Flow» flds-ptja_location_for_information </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -304,7 +307,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2182.htm">«FRAME_Low_Level_Data_Flow» flds-hazardous_goods_vehicle_location </a><br />
+						<a href="../../EA3/EA2/EA2188.htm">«FRAME_Low_Level_Data_Flow» flds-mpto_passenger_location </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -327,7 +330,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2187.htm">«FRAME_Low_Level_Data_Flow» flds-location_for_priority </a><br />
+						<a href="../../EA3/EA2/EA2192.htm">«FRAME_Low_Level_Data_Flow» flds-psef_location_data</a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -350,8 +353,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2196.htm">«FRAME_Low_Level_Data_Flow» flds-vehicle_location_for_road_information </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA1/EA1625.htm">«FRAME_High_Level_Data_Flow» flds-ptja_inputs </a><br />
+						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -373,7 +376,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2186.htm">«FRAME_Low_Level_Data_Flow» flds-location_data_for_vehicle_sensor_data </a><br />
+						<a href="../../EA3/EA2/EA2184.htm">«FRAME_Low_Level_Data_Flow» flds-location_data_for_command_&_warning_outputs </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -396,8 +399,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1623.htm">«FRAME_High_Level_Data_Flow» flds-pscs_inputs </a><br />
-						FRAME_High_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA2/EA2182.htm">«FRAME_Low_Level_Data_Flow» flds-hazardous_goods_vehicle_location </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -419,7 +422,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2185.htm">«FRAME_Low_Level_Data_Flow» flds-location_data_for_incident_warnings </a><br />
+						<a href="../../EA3/EA2/EA2183.htm">«FRAME_Low_Level_Data_Flow» flds-location_data_for_bus_lane_use </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -442,7 +445,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1686.htm">«FRAME_High_Level_Data_Flow» From Location Data Source </a><br />
+						<a href="../../EA3/EA1/EA1620.htm">«FRAME_High_Level_Data_Flow» flds-monitor_PT_fleet_inputs </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -465,7 +468,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1624.htm">«FRAME_High_Level_Data_Flow» flds-pshvs_inputs </a><br />
+						<a href="../../EA3/EA1/EA1686.htm">«FRAME_High_Level_Data_Flow» From Location Data Source </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -488,7 +491,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2192.htm">«FRAME_Low_Level_Data_Flow» flds-psef_location_data</a><br />
+						<a href="../../EA3/EA2/EA2187.htm">«FRAME_Low_Level_Data_Flow» flds-location_for_priority </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -511,8 +514,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2184.htm">«FRAME_Low_Level_Data_Flow» flds-location_data_for_command_&_warning_outputs </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA1/EA1622.htm">«FRAME_High_Level_Data_Flow» flds-mt_inputs </a><br />
+						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -534,8 +537,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1625.htm">«FRAME_High_Level_Data_Flow» flds-ptja_inputs </a><br />
-						FRAME_High_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA2/EA2200.htm">«FRAME_Low_Level_Data_Flow» flds-vehicle_sharer_location </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -557,7 +560,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2200.htm">«FRAME_Low_Level_Data_Flow» flds-vehicle_sharer_location </a><br />
+						<a href="../../EA3/EA2/EA2201.htm">«FRAME_Low_Level_Data_Flow» flds_vehicle_location_for_sensitive_area_access </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -580,8 +583,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1621.htm">«FRAME_High_Level_Data_Flow» flds-mpto_inputs </a><br />
-						FRAME_High_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA2/EA2195.htm">«FRAME_Low_Level_Data_Flow» flds-vehicle_location_for_attitude</a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -603,7 +606,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2194.htm">«FRAME_Low_Level_Data_Flow» flds-ptja_traveller_location </a><br />
+						<a href="../../EA3/EA2/EA2198.htm">«FRAME_Low_Level_Data_Flow» flds-vehicle_location_for_trip_planning </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -626,8 +629,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2188.htm">«FRAME_Low_Level_Data_Flow» flds-mpto_passenger_location </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA1/EA1623.htm">«FRAME_High_Level_Data_Flow» flds-pscs_inputs </a><br />
+						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -649,8 +652,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1622.htm">«FRAME_High_Level_Data_Flow» flds-mt_inputs </a><br />
-						FRAME_High_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA2/EA2189.htm">«FRAME_Low_Level_Data_Flow» flds-mpto_traveller_location </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -672,8 +675,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2197.htm">«FRAME_Low_Level_Data_Flow» flds-vehicle_location_for_trip_monitoring </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA1/EA1621.htm">«FRAME_High_Level_Data_Flow» flds-mpto_inputs </a><br />
+						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -695,7 +698,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2201.htm">«FRAME_Low_Level_Data_Flow» flds_vehicle_location_for_sensitive_area_access </a><br />
+						<a href="../../EA3/EA2/EA2196.htm">«FRAME_Low_Level_Data_Flow» flds-vehicle_location_for_road_information </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -718,7 +721,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2189.htm">«FRAME_Low_Level_Data_Flow» flds-mpto_traveller_location </a><br />
+						<a href="../../EA3/EA2/EA2190.htm">«FRAME_Low_Level_Data_Flow» flds-mpto_vehicle_position </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -741,8 +744,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2198.htm">«FRAME_Low_Level_Data_Flow» flds-vehicle_location_for_trip_planning </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA1/EA1624.htm">«FRAME_High_Level_Data_Flow» flds-pshvs_inputs </a><br />
+						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -764,7 +767,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2191.htm">«FRAME_Low_Level_Data_Flow» flds-on-demand_service_vehicle_location </a><br />
+						<a href="../../EA3/EA2/EA2186.htm">«FRAME_Low_Level_Data_Flow» flds-location_data_for_vehicle_sensor_data </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -780,6 +783,29 @@
 					<td class="TableRowBottomDashed"  colspan="3">
 						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink24044" /></button>Details:
 							<div id="detailsDIVLink24044" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA3/EA2/EA2185.htm">«FRAME_Low_Level_Data_Flow» flds-location_data_for_incident_warnings </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink24045" /></button>Details:
+							<div id="detailsDIVLink24045" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>

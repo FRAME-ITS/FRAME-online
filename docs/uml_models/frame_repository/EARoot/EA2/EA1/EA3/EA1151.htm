@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -175,31 +201,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3151.htm">«FRAME_Low_Level_Data_Flow» mt_service_area_status_for_output </a><br />
+						<a href="../../EA3/EA2/EA3150.htm">«FRAME_Low_Level_Data_Flow» mt_service_area_status </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink5257" /></button>Details:
-							<div id="detailsDIVLink5257" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2834.htm">«FRAME_Low_Level_Data_Flow» mt.pshvs_service_area_information </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -221,7 +224,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2259.htm">«FRAME_Low_Level_Data_Flow» fo.po-rest_area_booking_response </a><br />
+						<a href="../../EA3/EA2/EA3149.htm">«FRAME_Low_Level_Data_Flow» mt_service_area_static_data </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -244,7 +247,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA4015.htm">«FRAME_Low_Level_Data_Flow» to.po-service_area_status_overrride_response </a><br />
+						<a href="../../EA3/EA2/EA2772.htm">«FRAME_Low_Level_Data_Flow» mt.mpto_requested_service_area_details </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -267,7 +270,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3133.htm">«FRAME_Low_Level_Data_Flow» mt_rest_area_request_confirmation_response </a><br />
+						<a href="../../EA3/EA2/EA3147.htm">«FRAME_Low_Level_Data_Flow» mt_service_area_occupancy_information_for_output </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -290,7 +293,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2828.htm">«FRAME_Low_Level_Data_Flow» mt.pshvs_rest_area_unavailable_for_new_eta</a><br />
+						<a href="../../EA3/EA2/EA4013.htm">«FRAME_Low_Level_Data_Flow» to.po-service_area_current_data </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -313,8 +316,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1236.htm">«FRAME_High_Level_Function» F3.1 Provide Traffic Control</a><br />
-						FRAME_High_Level_Function «componentof» 
+						<a href="../../EA3/EA2/EA2260.htm">«FRAME_Low_Level_Data_Flow» fo.po-service_area_current_data_request </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -336,7 +339,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2928.htm">«FRAME_Low_Level_Data_Flow» mt_current_service_area_status_and_occupancy </a><br />
+						<a href="../../EA3/EA2/EA4012.htm">«FRAME_Low_Level_Data_Flow» to.po-confirm_rest_area_booking </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -359,7 +362,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3152.htm">«FRAME_Low_Level_Data_Flow» mt_service_area_status_for_store </a><br />
+						<a href="../../EA3/EA2/EA3082.htm">«FRAME_Low_Level_Data_Flow» mt_override_service_area_status </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -382,7 +385,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3051.htm">«FRAME_Low_Level_Data_Flow» mt_load_service_area_static_data </a><br />
+						<a href="../../EA3/EA2/EA3133.htm">«FRAME_Low_Level_Data_Flow» mt_rest_area_request_confirmation_response </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -405,7 +408,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3142.htm">«FRAME_Low_Level_Data_Flow» mt_service_area_entrance_exit_vehicle_detection </a><br />
+						<a href="../../EA3/EA2/EA2955.htm">«FRAME_Low_Level_Data_Flow» mt_freight_vehicle_identity_for_rest_area</a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -428,8 +431,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2915.htm">«FRAME_Low_Level_Data_Flow» mt_confirm_rest_area_request </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA2/EA2834.htm">«FRAME_Low_Level_Data_Flow» mt.pshvs_service_area_information </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -451,7 +454,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2795.htm">«FRAME_Low_Level_Data_Flow» mt.pscs_rest_area_space_response</a><br />
+						<a href="../../EA3/EA2/EA3142.htm">«FRAME_Low_Level_Data_Flow» mt_service_area_entrance_exit_vehicle_detection </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -474,7 +477,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA4013.htm">«FRAME_Low_Level_Data_Flow» to.po-service_area_current_data </a><br />
+						<a href="../../EA3/EA2/EA3859.htm">«FRAME_Low_Level_Data_Flow» td-service_area_occupancy </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -497,7 +500,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2260.htm">«FRAME_Low_Level_Data_Flow» fo.po-service_area_current_data_request </a><br />
+						<a href="../../EA3/EA2/EA3151.htm">«FRAME_Low_Level_Data_Flow» mt_service_area_status_for_output </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -520,7 +523,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2262.htm">«FRAME_Low_Level_Data_Flow» fo.po-service_area_static_data_inputs </a><br />
+						<a href="../../EA3/EA2/EA3146.htm">«FRAME_Low_Level_Data_Flow» mt_service_area_occupancy_for_urban </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -543,8 +546,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3143.htm">«FRAME_Low_Level_Data_Flow» mt_service_area_occupancies_for_demand_management </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA1/EA1926.htm">«FRAME_High_Level_Data_Flow» td-service_area_messages </a><br />
+						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -589,7 +592,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA4014.htm">«FRAME_Low_Level_Data_Flow» to.po-service_area_static_data </a><br />
+						<a href="../../EA3/EA2/EA2264.htm">«FRAME_Low_Level_Data_Flow» fo.po-service_area_status_override </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -612,7 +615,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2772.htm">«FRAME_Low_Level_Data_Flow» mt.mpto_requested_service_area_details </a><br />
+						<a href="../../EA3/EA2/EA3148.htm">«FRAME_Low_Level_Data_Flow» mt_service_area_output_settings </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -635,7 +638,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3149.htm">«FRAME_Low_Level_Data_Flow» mt_service_area_static_data </a><br />
+						<a href="../../EA3/EA2/EA3110.htm">«FRAME_Low_Level_Data_Flow» mt_request_data_for_service_area </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -658,7 +661,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2263.htm">«FRAME_Low_Level_Data_Flow» fo.po-service_area_static_data_request </a><br />
+						<a href="../../EA3/EA2/EA3860.htm">«FRAME_Low_Level_Data_Flow» td-service_area_status </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -681,8 +684,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1126.htm">«FRAME_Functional_Area» F3. Manage Traffic</a><br />
-						FRAME_Functional_Area «componentof» 
+						<a href="../../EA3/EA2/EA3101.htm">«FRAME_Low_Level_Data_Flow» mt_read_service_area_data </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -704,8 +707,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1792.htm">«FRAME_High_Level_Data_Flow» mt.pshvs_data_for_rest_area_use </a><br />
-						FRAME_High_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA2/EA3124.htm">«FRAME_Low_Level_Data_Flow» mt_requested_data_for_service_area </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -727,7 +730,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2264.htm">«FRAME_Low_Level_Data_Flow» fo.po-service_area_status_override </a><br />
+						<a href="../../EA3/EA2/EA4014.htm">«FRAME_Low_Level_Data_Flow» to.po-service_area_static_data </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -750,7 +753,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3146.htm">«FRAME_Low_Level_Data_Flow» mt_service_area_occupancy_for_urban </a><br />
+						<a href="../../EA3/EA2/EA2825.htm">«FRAME_Low_Level_Data_Flow» mt.pshvs_rest_area_booking_confirmed_&_information</a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -773,8 +776,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA4012.htm">«FRAME_Low_Level_Data_Flow» to.po-confirm_rest_area_booking </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA1/EA1792.htm">«FRAME_High_Level_Data_Flow» mt.pshvs_data_for_rest_area_use </a><br />
+						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -796,7 +799,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3150.htm">«FRAME_Low_Level_Data_Flow» mt_service_area_status </a><br />
+						<a href="../../EA3/EA2/EA3051.htm">«FRAME_Low_Level_Data_Flow» mt_load_service_area_static_data </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -819,8 +822,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1991.htm">«FRAME_High_Level_Data_Flow» to.po-inter-urban_outputs </a><br />
-						FRAME_High_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA2/EA3050.htm">«FRAME_Low_Level_Data_Flow» mt_load_service_area_data </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -842,8 +845,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2825.htm">«FRAME_Low_Level_Data_Flow» mt.pshvs_rest_area_booking_confirmed_&_information</a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA1/EA1991.htm">«FRAME_High_Level_Data_Flow» to.po-inter-urban_outputs </a><br />
+						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -865,7 +868,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3124.htm">«FRAME_Low_Level_Data_Flow» mt_requested_data_for_service_area </a><br />
+						<a href="../../EA3/EA2/EA2928.htm">«FRAME_Low_Level_Data_Flow» mt_current_service_area_status_and_occupancy </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -888,7 +891,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3110.htm">«FRAME_Low_Level_Data_Flow» mt_request_data_for_service_area </a><br />
+						<a href="../../EA3/EA2/EA4015.htm">«FRAME_Low_Level_Data_Flow» to.po-service_area_status_overrride_response </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -911,8 +914,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3101.htm">«FRAME_Low_Level_Data_Flow» mt_read_service_area_data </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="EA1126.htm">«FRAME_Functional_Area» F3. Manage Traffic</a><br />
+						FRAME_Functional_Area «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -934,7 +937,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3860.htm">«FRAME_Low_Level_Data_Flow» td-service_area_status </a><br />
+						<a href="../../EA3/EA2/EA3152.htm">«FRAME_Low_Level_Data_Flow» mt_service_area_status_for_store </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -957,7 +960,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3859.htm">«FRAME_Low_Level_Data_Flow» td-service_area_occupancy </a><br />
+						<a href="../../EA3/EA2/EA2263.htm">«FRAME_Low_Level_Data_Flow» fo.po-service_area_static_data_request </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -980,7 +983,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3147.htm">«FRAME_Low_Level_Data_Flow» mt_service_area_occupancy_information_for_output </a><br />
+						<a href="../../EA3/EA2/EA2261.htm">«FRAME_Low_Level_Data_Flow» fo.po-service_area_driver_output_settings </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -1003,7 +1006,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1926.htm">«FRAME_High_Level_Data_Flow» td-service_area_messages </a><br />
+						<a href="../../EA3/EA1/EA1834.htm">«FRAME_High_Level_Data_Flow» mt_service_area_inputs_for_store </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -1026,7 +1029,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3144.htm">«FRAME_Low_Level_Data_Flow» mt_service_area_occupancy </a><br />
+						<a href="../../EA3/EA2/EA2795.htm">«FRAME_Low_Level_Data_Flow» mt.pscs_rest_area_space_response</a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -1049,7 +1052,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3148.htm">«FRAME_Low_Level_Data_Flow» mt_service_area_output_settings </a><br />
+						<a href="../../EA3/EA2/EA2871.htm">«FRAME_Low_Level_Data_Flow» mt.ptja_service_area_occupancy</a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -1072,7 +1075,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2955.htm">«FRAME_Low_Level_Data_Flow» mt_freight_vehicle_identity_for_rest_area</a><br />
+						<a href="../../EA3/EA2/EA2259.htm">«FRAME_Low_Level_Data_Flow» fo.po-rest_area_booking_response </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -1095,8 +1098,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1834.htm">«FRAME_High_Level_Data_Flow» mt_service_area_inputs_for_store </a><br />
-						FRAME_High_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA2/EA2828.htm">«FRAME_Low_Level_Data_Flow» mt.pshvs_rest_area_unavailable_for_new_eta</a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1118,7 +1121,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3050.htm">«FRAME_Low_Level_Data_Flow» mt_load_service_area_data </a><br />
+						<a href="../../EA3/EA2/EA3144.htm">«FRAME_Low_Level_Data_Flow» mt_service_area_occupancy </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -1141,7 +1144,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2871.htm">«FRAME_Low_Level_Data_Flow» mt.ptja_service_area_occupancy</a><br />
+						<a href="../../EA3/EA2/EA2262.htm">«FRAME_Low_Level_Data_Flow» fo.po-service_area_static_data_inputs </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -1164,8 +1167,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3082.htm">«FRAME_Low_Level_Data_Flow» mt_override_service_area_status </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="EA1236.htm">«FRAME_High_Level_Function» F3.1 Provide Traffic Control</a><br />
+						FRAME_High_Level_Function «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1187,7 +1190,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2261.htm">«FRAME_Low_Level_Data_Flow» fo.po-service_area_driver_output_settings </a><br />
+						<a href="../../EA3/EA2/EA2915.htm">«FRAME_Low_Level_Data_Flow» mt_confirm_rest_area_request </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -1208,20 +1211,10 @@
 						</div>
 					</td>
 				</tr>
-
-			</table>
-		</div>
-		<div class="ItemBody" id="AssociationsFromTable">
-			<table class="Table ea_table">
-				<tr>
-					<td width="40%" class="TableHeading">Element</td>
-					<td width="30%" class="TableHeading">Source Role</td>
-					<td width="30%" class="TableHeading">Target Role</td>
-				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1221.htm">«FRAME_Low_Level_Function» F3.1.5.7 Detect Vehicle Approaching Rest Area</a><br />
-						FRAME_Low_Level_Function «componentof» 
+						<a href="../../EA3/EA2/EA3143.htm">«FRAME_Low_Level_Data_Flow» mt_service_area_occupancies_for_demand_management </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1241,10 +1234,20 @@
 						</div>
 					</td>
 				</tr>
+
+			</table>
+		</div>
+		<div class="ItemBody" id="AssociationsFromTable">
+			<table class="Table ea_table">
+				<tr>
+					<td width="40%" class="TableHeading">Element</td>
+					<td width="30%" class="TableHeading">Source Role</td>
+					<td width="30%" class="TableHeading">Target Role</td>
+				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1220.htm">«FRAME_Low_Level_Function» F3.1.5.5 Manage Inter-Urban Service Area Data Store</a><br />
-						FRAME_Low_Level_Function «componentof» 
+						<a href="../../EA3/EA2/EA3316.htm">«FRAME_Low_Level_Data_Flow» pscs.mt_rest_area_spaces_request</a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1266,8 +1269,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2411.htm">«FRAME_Low_Level_Data_Flow» ftrfc-freight_vehicle_identity_for_rest_area </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="EA1223.htm">«FRAME_Low_Level_Function» F3.1.5.10 Manage Rest Area Usage</a><br />
+						FRAME_Low_Level_Function «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1289,8 +1292,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1219.htm">«FRAME_Low_Level_Function» F3.1.5.3 Output Service Area Messages</a><br />
-						FRAME_Low_Level_Function «componentof» 
+						<a href="../../EA3/EA2/EA2411.htm">«FRAME_Low_Level_Data_Flow» ftrfc-freight_vehicle_identity_for_rest_area </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1312,8 +1315,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2439.htm">«FRAME_Low_Level_Data_Flow» fv.fv-freight_vehicle_identity_for_rest_area </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="EA1218.htm">«FRAME_Low_Level_Function» F3.1.5.2 Calculate Service Area Occupancy and Status</a><br />
+						FRAME_Low_Level_Function «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1335,8 +1338,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1224.htm">«FRAME_Low_Level_Function» F3.1.5.11 Manage Rest Area Booking</a><br />
-						FRAME_Low_Level_Function «componentof» 
+						<a href="../../EA3/EA2/EA2439.htm">«FRAME_Low_Level_Data_Flow» fv.fv-freight_vehicle_identity_for_rest_area </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1358,8 +1361,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3316.htm">«FRAME_Low_Level_Data_Flow» pscs.mt_rest_area_spaces_request</a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../EA3/EA1/EA1881.htm">«FRAME_High_Level_Data_Flow» pshvs.mt_rest_zone_use_data </a><br />
+						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1381,8 +1384,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1881.htm">«FRAME_High_Level_Data_Flow» pshvs.mt_rest_zone_use_data </a><br />
-						FRAME_High_Level_Data_Flow «OUT» 
+						<a href="EA1221.htm">«FRAME_Low_Level_Function» F3.1.5.7 Detect Vehicle Approaching Rest Area</a><br />
+						FRAME_Low_Level_Function «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1404,8 +1407,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1217.htm">«FRAME_Low_Level_Function» F3.1.5.1 Monitor Service Area Vehicle Occupation</a><br />
-						FRAME_Low_Level_Function «componentof» 
+						<a href="../../EA3/EA2/EA2894.htm">«FRAME_Low_Level_Data_Flow» mt_carpark_occupancy_for_inter-urban </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1427,7 +1430,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1218.htm">«FRAME_Low_Level_Function» F3.1.5.2 Calculate Service Area Occupancy and Status</a><br />
+						<a href="EA1217.htm">«FRAME_Low_Level_Function» F3.1.5.1 Monitor Service Area Vehicle Occupation</a><br />
 						FRAME_Low_Level_Function «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -1450,8 +1453,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2894.htm">«FRAME_Low_Level_Data_Flow» mt_carpark_occupancy_for_inter-urban </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="EA1222.htm">«FRAME_Low_Level_Function» F3.1.5.4 Provide Operator Interface to Manage Service Areas</a><br />
+						FRAME_Low_Level_Function «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1473,8 +1476,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2587.htm">«FRAME_Low_Level_Data_Flow» mpto.mt_request_service_area_details</a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="EA1220.htm">«FRAME_Low_Level_Function» F3.1.5.5 Manage Inter-Urban Service Area Data Store</a><br />
+						FRAME_Low_Level_Function «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1496,8 +1499,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1650.htm">«FRAME_High_Level_Data_Flow» fo.po-inter-urban_inputs </a><br />
-						FRAME_High_Level_Data_Flow «OUT» 
+						<a href="../../EA3/EA2/EA2587.htm">«FRAME_Low_Level_Data_Flow» mpto.mt_request_service_area_details</a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1519,7 +1522,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1223.htm">«FRAME_Low_Level_Function» F3.1.5.10 Manage Rest Area Usage</a><br />
+						<a href="EA1224.htm">«FRAME_Low_Level_Function» F3.1.5.11 Manage Rest Area Booking</a><br />
 						FRAME_Low_Level_Function «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -1542,7 +1545,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1222.htm">«FRAME_Low_Level_Function» F3.1.5.4 Provide Operator Interface to Manage Service Areas</a><br />
+						<a href="EA1219.htm">«FRAME_Low_Level_Function» F3.1.5.3 Output Service Area Messages</a><br />
 						FRAME_Low_Level_Function «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -1558,6 +1561,29 @@
 					<td class="TableRowBottomDashed"  colspan="3">
 						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink5316" /></button>Details:
 							<div id="detailsDIVLink5316" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA3/EA1/EA1650.htm">«FRAME_High_Level_Data_Flow» fo.po-inter-urban_inputs </a><br />
+						FRAME_High_Level_Data_Flow «OUT» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink5317" /></button>Details:
+							<div id="detailsDIVLink5317" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>

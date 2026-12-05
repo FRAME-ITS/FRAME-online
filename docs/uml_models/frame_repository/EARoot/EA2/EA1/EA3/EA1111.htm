@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -101,26 +127,26 @@
 					</td>
 					<td class="contentcell"><div class="PageBody">
 	<div class="diagram_image"> 
-<img src="EA1112.png" usemap="#EA1112" border="0" />
+<img src="EA1112.png" usemap="#EA1112" width="745" height="431" border="0" />
 
 <MAP NAME="EA1112">
-<area shape="rect" coords="446,15,603,93" href="EA1073.htm" target="_self">
-<area shape="rect" coords="945,189,1103,275" href="EA1241.htm" target="_self">
-<area shape="rect" coords="753,189,911,275" href="EA1240.htm" target="_self">
-<area shape="rect" coords="560,189,717,275" href="EA1239.htm" target="_self">
-<area shape="rect" coords="191,189,348,264" href="EA1237.htm" target="_self">
-<area shape="rect" coords="15,189,150,275" href="EA1236.htm" target="_self">
-<area shape="rect" coords="386,189,521,264" href="EA1238.htm" target="_self">
-<area shape="rect" coords="30,368,165,473" href="EA1185.htm" target="_self">
-<area shape="rect" coords="471,368,606,473" href="EA1189.htm" target="_self">
-<area shape="rect" coords="564,527,699,632" href="EA1190.htm" target="_self">
-<area shape="rect" coords="134,527,269,632" href="EA1186.htm" target="_self">
-<area shape="rect" coords="965,527,1100,632" href="EA1194.htm" target="_self">
-<area shape="rect" coords="251,368,369,486" href="EA1187.htm" target="_self">
-<area shape="rect" coords="666,366,801,473" href="EA1191.htm" target="_self">
-<area shape="rect" coords="344,527,479,632" href="EA1188.htm" target="_self">
-<area shape="rect" coords="872,365,1007,483" href="EA1193.htm" target="_self">
-<area shape="rect" coords="759,527,894,632" href="EA1192.htm" target="_self">
+<area shape="rect" coords="891,30,1206,186" href="EA1073.htm" target="_self">
+<area shape="rect" coords="1890,378,2205,549" href="EA1241.htm" target="_self">
+<area shape="rect" coords="1506,378,1821,549" href="EA1240.htm" target="_self">
+<area shape="rect" coords="1119,378,1434,549" href="EA1239.htm" target="_self">
+<area shape="rect" coords="381,378,696,528" href="EA1237.htm" target="_self">
+<area shape="rect" coords="30,378,300,549" href="EA1236.htm" target="_self">
+<area shape="rect" coords="771,378,1041,528" href="EA1238.htm" target="_self">
+<area shape="rect" coords="60,735,330,945" href="EA1185.htm" target="_self">
+<area shape="rect" coords="942,735,1212,945" href="EA1189.htm" target="_self">
+<area shape="rect" coords="1128,1053,1398,1263" href="EA1190.htm" target="_self">
+<area shape="rect" coords="267,1053,537,1263" href="EA1186.htm" target="_self">
+<area shape="rect" coords="1929,1053,2199,1263" href="EA1194.htm" target="_self">
+<area shape="rect" coords="501,735,738,972" href="EA1187.htm" target="_self">
+<area shape="rect" coords="1332,732,1602,945" href="EA1191.htm" target="_self">
+<area shape="rect" coords="687,1053,957,1263" href="EA1188.htm" target="_self">
+<area shape="rect" coords="1743,729,2013,966" href="EA1193.htm" target="_self">
+<area shape="rect" coords="1518,1053,1788,1263" href="EA1192.htm" target="_self">
 </MAP>
  </div>
 	<div class="ObjectTitle">Functional Tree of F3.3 Manage Demand : Logical diagram</div>

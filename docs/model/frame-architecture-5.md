@@ -65,7 +65,7 @@ The following sections contain the versions of the FRAME Tool for download. The 
 <div class="grid cards" markdown>
 
 - :fontawesome-brands-markdown: Explore the __FRAME Meta-model__ of release 5.1.1 online [:octicons-arrow-right-24:]({{page.meta.metamodel_url}})
-- :material-format-font: Browse the __FRAME Repository__ of release 5.1.1 online [:octicons-arrow-right-24:]({{page.meta.repository_url}})
+- :material-format-font: Browse the __FRAME Repository__ of release 5.2 online [:octicons-arrow-right-24:]({{page.meta.repository_url}})
 
 </div>
 

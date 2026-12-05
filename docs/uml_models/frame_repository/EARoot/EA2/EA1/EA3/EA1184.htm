@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -167,31 +193,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2824.htm">«FRAME_Low_Level_Data_Flow» mt.pshvs_predicted_traffic_conditions_for_driver </a><br />
+						<a href="../../EA3/EA2/EA3931.htm">«FRAME_Low_Level_Data_Flow» tesp.ttip_forecast_traffic_conditions_data </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink6085" /></button>Details:
-							<div id="detailsDIVLink6085" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA615.htm">«FRAME_User_Need» 9.11.1.6</a><br />
-						FRAME_User_Need «belongsto» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -213,7 +216,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2996.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_network_long-term_prediction_data </a><br />
+						<a href="../../EA3/EA2/EA2869.htm">«FRAME_Low_Level_Data_Flow» mt.ptja_road_network_traffic_predictions </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -236,7 +239,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3224.htm">«FRAME_Low_Level_Data_Flow» mt_urban_traffic_long-term_prediction_data </a><br />
+						<a href="../../EA3/EA2/EA2759.htm">«FRAME_Low_Level_Data_Flow» mt.mffo_predicted_road_netwrk_data</a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -259,8 +262,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2759.htm">«FRAME_Low_Level_Data_Flow» mt.mffo_predicted_road_netwrk_data</a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="EA1152.htm">«FRAME_High_Level_Function» F3.1.6 Provide Traffic Predictions</a><br />
+						FRAME_High_Level_Function «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -282,7 +285,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3215.htm">«FRAME_Low_Level_Data_Flow» mt_urban_strategies_for_long-term </a><br />
+						<a href="../../EA3/EA2/EA2774.htm">«FRAME_Low_Level_Data_Flow» mt.mpto_traffic_management_strategies </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -305,7 +308,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2869.htm">«FRAME_Low_Level_Data_Flow» mt.ptja_road_network_traffic_predictions </a><br />
+						<a href="../../EA3/EA2/EA3195.htm">«FRAME_Low_Level_Data_Flow» mt_urban_network_long-term_prediction_data </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -328,7 +331,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2774.htm">«FRAME_Low_Level_Data_Flow» mt.mpto_traffic_management_strategies </a><br />
+						<a href="../../EA3/EA2/EA3089.htm">«FRAME_Low_Level_Data_Flow» mt_predicted_road_network_traffic_data </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -351,7 +354,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2773.htm">«FRAME_Low_Level_Data_Flow» mt.mpto_road_network_traffic_predictions </a><br />
+						<a href="../../EA3/EA2/EA2996.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_network_long-term_prediction_data </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -374,7 +377,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2808.htm">«FRAME_Low_Level_Data_Flow» mt.pshvs_forecast_traffic_to_monitor_vehicle_trip </a><br />
+						<a href="../../EA3/EA2/EA3215.htm">«FRAME_Low_Level_Data_Flow» mt_urban_strategies_for_long-term </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -397,7 +400,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2861.htm">«FRAME_Low_Level_Data_Flow» mt.ptja_forecast_traffic_to_monitor_trip </a><br />
+						<a href="../../EA3/EA2/EA2767.htm">«FRAME_Low_Level_Data_Flow» mt.mpto_predicted_road_conditions_for_demand </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -420,8 +423,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3931.htm">«FRAME_Low_Level_Data_Flow» tesp.ttip_forecast_traffic_conditions_data </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="../../../EA1/EA518.htm">«FRAME_User_Need» 9.11.1.6</a><br />
+						FRAME_User_Need «belongsto» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -443,7 +446,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2767.htm">«FRAME_Low_Level_Data_Flow» mt.mpto_predicted_road_conditions_for_demand </a><br />
+						<a href="../../EA3/EA2/EA2861.htm">«FRAME_Low_Level_Data_Flow» mt.ptja_forecast_traffic_to_monitor_trip </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -466,7 +469,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3195.htm">«FRAME_Low_Level_Data_Flow» mt_urban_network_long-term_prediction_data </a><br />
+						<a href="../../EA3/EA2/EA2773.htm">«FRAME_Low_Level_Data_Flow» mt.mpto_road_network_traffic_predictions </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -489,7 +492,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3089.htm">«FRAME_Low_Level_Data_Flow» mt_predicted_road_network_traffic_data </a><br />
+						<a href="../../EA3/EA2/EA2824.htm">«FRAME_Low_Level_Data_Flow» mt.pshvs_predicted_traffic_conditions_for_driver </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -512,8 +515,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1152.htm">«FRAME_High_Level_Function» F3.1.6 Provide Traffic Predictions</a><br />
-						FRAME_High_Level_Function «componentof» 
+						<a href="../../EA3/EA2/EA3029.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_traffic_long-term_prediction_data </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -535,7 +538,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3016.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_strategies_for_long-term </a><br />
+						<a href="../../EA3/EA2/EA3224.htm">«FRAME_Low_Level_Data_Flow» mt_urban_traffic_long-term_prediction_data </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -558,7 +561,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3029.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_traffic_long-term_prediction_data </a><br />
+						<a href="../../EA3/EA2/EA3016.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_strategies_for_long-term </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -579,20 +582,10 @@
 						</div>
 					</td>
 				</tr>
-
-			</table>
-		</div>
-		<div class="ItemBody" id="AssociationsFromTable">
-			<table class="Table ea_table">
-				<tr>
-					<td width="40%" class="TableHeading">Element</td>
-					<td width="30%" class="TableHeading">Source Role</td>
-					<td width="30%" class="TableHeading">Target Role</td>
-				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3160.htm">«FRAME_Low_Level_Data_Flow» mt_traffic_prediction_results_for_processing </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../EA3/EA2/EA2808.htm">«FRAME_Low_Level_Data_Flow» mt.pshvs_forecast_traffic_to_monitor_vehicle_trip </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -612,9 +605,19 @@
 						</div>
 					</td>
 				</tr>
+
+			</table>
+		</div>
+		<div class="ItemBody" id="AssociationsFromTable">
+			<table class="Table ea_table">
+				<tr>
+					<td width="40%" class="TableHeading">Element</td>
+					<td width="30%" class="TableHeading">Source Role</td>
+					<td width="30%" class="TableHeading">Target Role</td>
+				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA391.htm">«FRAME_User_Need» 7.5.1.11</a><br />
+						<a href="../../../EA1/EA308.htm">«FRAME_User_Need» 7.5.1.24</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -637,7 +640,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA405.htm">«FRAME_User_Need» 7.5.1.24</a><br />
+						<a href="../../../EA1/EA294.htm">«FRAME_User_Need» 7.5.1.11</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -660,8 +663,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA177.htm">«FRAME_User_Need» 7.1.2.8</a><br />
-						FRAME_User_Need «Servedby» 
+						<a href="../../EA3/EA2/EA3160.htm">«FRAME_Low_Level_Data_Flow» mt_traffic_prediction_results_for_processing </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -683,7 +686,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA885.htm">«FRAME_User_Need» 7.6.2.5</a><br />
+						<a href="../../../EA1/EA557.htm">«FRAME_User_Need» 7.6.2.5</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -699,6 +702,29 @@
 					<td class="TableRowBottomDashed"  colspan="3">
 						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink6107" /></button>Details:
 							<div id="detailsDIVLink6107" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../../EA1/EA96.htm">«FRAME_User_Need» 7.1.2.8</a><br />
+						FRAME_User_Need «Servedby» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink6108" /></button>Details:
+							<div id="detailsDIVLink6108" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -727,8 +753,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="6">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement6108" /></button>Details:
-							<div id="detailsDIVRequirement6108" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement6109" /></button>Details:
+							<div id="detailsDIVRequirement6109" class="DetailsDiv" >
 							<div class="ObjectDetailsNotes">(a) monitor for the receipt of the traffic simulation results for processing data flow;&lt;br/&gt;(b) when the data flow in (b) is received, process the data it contains to produce and send each of the output data flows;&lt;br/&gt;(c) include in the forecast traffic conditions data sent to the traffic and travel information provider data from which a traffic model can be produced.&lt;br/&gt;</div>
 
 							</div>

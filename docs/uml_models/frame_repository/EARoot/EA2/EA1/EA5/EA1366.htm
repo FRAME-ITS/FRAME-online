@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -167,29 +193,6 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3614.htm">«FRAME_Low_Level_Data_Flow» pshvs_trip_plan_with_rest_area_bookings</a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9073" /></button>Details:
-							<div id="detailsDIVLink9073" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
 						<a href="../../EA3/EA2/EA3595.htm">«FRAME_Low_Level_Data_Flow» pshvs_select_new_rest_areas</a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
@@ -204,8 +207,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9074" /></button>Details:
-							<div id="detailsDIVLink9074" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9093" /></button>Details:
+							<div id="detailsDIVLink9093" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -213,7 +216,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3879.htm">«FRAME_Low_Level_Data_Flow» td.fvd-rest_area_booking_response</a><br />
+						<a href="../../EA3/EA2/EA3614.htm">«FRAME_Low_Level_Data_Flow» pshvs_trip_plan_with_rest_area_bookings</a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -227,31 +230,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9075" /></button>Details:
-							<div id="detailsDIVLink9075" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1371.htm">«FRAME_High_Level_Function» F5.14.12 Manage Use of Rest Areas</a><br />
-						FRAME_High_Level_Function «componentof» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9076" /></button>Details:
-							<div id="detailsDIVLink9076" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9094" /></button>Details:
+							<div id="detailsDIVLink9094" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -273,8 +253,31 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9077" /></button>Details:
-							<div id="detailsDIVLink9077" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9095" /></button>Details:
+							<div id="detailsDIVLink9095" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="EA1371.htm">«FRAME_High_Level_Function» F5.14.12 Manage Use of Rest Areas</a><br />
+						FRAME_High_Level_Function «componentof» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9096" /></button>Details:
+							<div id="detailsDIVLink9096" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -296,8 +299,31 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9078" /></button>Details:
-							<div id="detailsDIVLink9078" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9097" /></button>Details:
+							<div id="detailsDIVLink9097" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA3/EA2/EA3879.htm">«FRAME_Low_Level_Data_Flow» td.fvd-rest_area_booking_response</a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9098" /></button>Details:
+							<div id="detailsDIVLink9098" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -315,75 +341,6 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3562.htm">«FRAME_Low_Level_Data_Flow» pshvs_make_rest_area_booking</a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9079" /></button>Details:
-							<div id="detailsDIVLink9079" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA852.htm">«FRAME_User_Need» 9.5.7.8</a><br />
-						FRAME_User_Need «Servedby» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9080" /></button>Details:
-							<div id="detailsDIVLink9080" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2826.htm">«FRAME_Low_Level_Data_Flow» mt.pshvs_rest_area_booking_response</a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9081" /></button>Details:
-							<div id="detailsDIVLink9081" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
 						<a href="../../EA3/EA2/EA2828.htm">«FRAME_Low_Level_Data_Flow» mt.pshvs_rest_area_unavailable_for_new_eta</a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
@@ -398,8 +355,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9082" /></button>Details:
-							<div id="detailsDIVLink9082" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9099" /></button>Details:
+							<div id="detailsDIVLink9099" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -421,8 +378,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9083" /></button>Details:
-							<div id="detailsDIVLink9083" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9100" /></button>Details:
+							<div id="detailsDIVLink9100" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -444,8 +401,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9084" /></button>Details:
-							<div id="detailsDIVLink9084" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9101" /></button>Details:
+							<div id="detailsDIVLink9101" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -453,7 +410,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA848.htm">«FRAME_User_Need» 9.5.7.4</a><br />
+						<a href="../../../EA1/EA779.htm">«FRAME_User_Need» 9.5.7.9</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -467,8 +424,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9085" /></button>Details:
-							<div id="detailsDIVLink9085" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9102" /></button>Details:
+							<div id="detailsDIVLink9102" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -476,7 +433,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA853.htm">«FRAME_User_Need» 9.5.7.9</a><br />
+						<a href="../../../EA1/EA778.htm">«FRAME_User_Need» 9.5.7.8</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -490,8 +447,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9086" /></button>Details:
-							<div id="detailsDIVLink9086" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9103" /></button>Details:
+							<div id="detailsDIVLink9103" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -499,7 +456,30 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA851.htm">«FRAME_User_Need» 9.5.7.7</a><br />
+						<a href="../../EA3/EA2/EA2826.htm">«FRAME_Low_Level_Data_Flow» mt.pshvs_rest_area_booking_response</a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9104" /></button>Details:
+							<div id="detailsDIVLink9104" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../../EA1/EA774.htm">«FRAME_User_Need» 9.5.7.4</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -513,8 +493,54 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9087" /></button>Details:
-							<div id="detailsDIVLink9087" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9105" /></button>Details:
+							<div id="detailsDIVLink9105" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA3/EA2/EA3562.htm">«FRAME_Low_Level_Data_Flow» pshvs_make_rest_area_booking</a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9106" /></button>Details:
+							<div id="detailsDIVLink9106" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../../EA1/EA777.htm">«FRAME_User_Need» 9.5.7.7</a><br />
+						FRAME_User_Need «Servedby» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9107" /></button>Details:
+							<div id="detailsDIVLink9107" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -543,8 +569,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="6">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement9088" /></button>Details:
-							<div id="detailsDIVRequirement9088" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement9108" /></button>Details:
+							<div id="detailsDIVRequirement9108" class="DetailsDiv" >
 							<div class="ObjectDetailsNotes">(a) continuously monitor for receipt of the make rest area booking data flow from the Find Suitable Rest Areas function and the rest area unavailable for new eta data flow from the Manage Rest Area Booking function;&lt;br/&gt;(b) when the data flow in (a) is received, send its contents together with details of the planned route, estimated times of arrival at each rest area from the data flow in (a) to the Manage Rest Area Usage function in the rest area booking request data flow;&lt;br/&gt;(c) as a result of (b) continuously monitor for receipt of the rest area booking response data flow from the Manage Rest Area Usage function;&lt;br/&gt;(d) when the data flow in (c) is received, output its contents to the Freight Vehicle Driver in the rest area booking response data flow;&lt;br/&gt;(e) as a result of (d) continuously monitor for receipt of the rest area parking response data flow from the Freight Vehicle Driver;&lt;br/&gt;(f) if the data flow in (e), shows any of the bookings have failed, send the select new rest area data flow to the Find Suitable Rest Areas function to repeat the rest area identification process;&lt;br/&gt;(g) if the data flow in (e), shows the all the bookings have been successful, update the vehicle trip plan data included in the data flow received in (a), check in the trip plan to see if any un/loading parking needs to be booked&lt;br/&gt;(h) if the result of the check in (g) is that no un/loading parking is needed, send all of the vehicle trip plan data to the Prepare and Revise Trip Plans function in the vehicle trip plan with rest area bookings data flow;&lt;br/&gt;(i) if the result of the check in (g) is that un/loading parking bookings are needed, then send all of the vehicle trip plan to the Manage Freight Vehicle Parking Reservations function in the vehicle trip plan with parking needed data flow;&lt;br/&gt;(j) if the second data flow in (a) is received, send the details of the unavailable parking space and suggested alternatives to the Freight Vehicle Driver in the rest area unavailable for new eta data flow;&lt;br/&gt;(k) as a result of (j) continuously monitor for receipt of the find new rest area booking data flow from the Freight Vehicle Driver;&lt;br/&gt;(l) when the data flow in (k) is received, send the contents to theselect new rest area data flow to the Find Suitable Rest Areas function to repeat the rest area identification process.&lt;br/&gt;</div>
 
 							</div>

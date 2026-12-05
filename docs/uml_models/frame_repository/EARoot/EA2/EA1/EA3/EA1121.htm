@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -86,46 +112,46 @@
 						<ul>
 <li><img src="../../../../images/175.png" alt="Diagram"/> <a href="EA1121.htm">DFD F3.6 Operate National Access Point</a></li>
 <li><img src="../../../../images/175.png" alt="Diagram"/> <a href="EA1123.htm">Functional Tree of F3.6 Operate National Access Point</a></li>
-<li><img src="../../../../images/21.png" alt="Activity"/> <a href="EA1212.htm">F3.6.1 Manage NAP Meta-Data Repository</a></li>
-<li><img src="../../../../images/21.png" alt="Activity"/> <a href="EA1213.htm">F3.6.2 Manage Content Provider Registrations</a></li>
-<li><img src="../../../../images/21.png" alt="Activity"/> <a href="EA1214.htm">F3.6.3 Provide Interface for Content Providers</a></li>
-<li><img src="../../../../images/21.png" alt="Activity"/> <a href="EA1215.htm">F3.6.4 Provide Access for NAP Meta-Data Retrieval</a></li>
+<li><img src="../../../../images/21.png" alt="Activity"/> <a href="EA1212.htm">F3.6.1 Manage NAP Metadata Repository</a></li>
+<li><img src="../../../../images/21.png" alt="Activity"/> <a href="EA1213.htm">F3.6.2 Manage Registrations and Provide Authorisation Service</a></li>
+<li><img src="../../../../images/21.png" alt="Activity"/> <a href="EA1214.htm">F3.6.3 Manage Content Providers Metadata</a></li>
+<li><img src="../../../../images/21.png" alt="Activity"/> <a href="EA1215.htm">F3.6.4 Manage Metadata Retrieval</a></li>
 <li><img src="../../../../images/21.png" alt="Activity"/> <a href="EA1216.htm">F3.6.5 Provide NAP User Support</a></li>
 </ul>
 
 					</td>
 					<td class="contentcell"><div class="PageBody">
 	<div class="diagram_image"> 
-<img src="EA1122.png" usemap="#EA1122" border="0" />
+<img src="EA1122.png" usemap="#EA1122" width="888" height="537" border="0" />
 
 <MAP NAME="EA1122">
-<area shape="rect" coords="1151,221,1166,236" href="../../EA3/EA2/EA3990.htm" target="_self">
-<area shape="rect" coords="936,260,951,275" href="../../EA3/EA2/EA2232.htm" target="_self">
-<area shape="rect" coords="743,392,758,407" href="../../EA3/EA2/EA3993.htm" target="_self">
-<area shape="rect" coords="515,422,530,437" href="../../EA3/EA2/EA2234.htm" target="_self">
-<area shape="rect" coords="588,612,603,627" href="../../EA3/EA2/EA3992.htm" target="_self">
-<area shape="rect" coords="371,642,386,657" href="../../EA3/EA2/EA2235.htm" target="_self">
-<area shape="rect" coords="855,66,870,81" href="../../EA3/EA2/EA3991.htm" target="_self">
-<area shape="rect" coords="638,66,653,81" href="../../EA3/EA2/EA2233.htm" target="_self">
-<area shape="rect" coords="638,35,653,50" href="../../EA3/EA2/EA2236.htm" target="_self">
-<area shape="rect" coords="855,35,870,50" href="../../EA3/EA2/EA3994.htm" target="_self">
-<area shape="rect" coords="687,15,819,99" href="EA1216.htm" target="_self">
-<area shape="rect" coords="833,657,848,672" href="../../EA3/EA2/EA3048.htm" target="_self">
-<area shape="rect" coords="636,506,651,521" href="../../EA3/EA2/EA2906.htm" target="_self">
-<area shape="rect" coords="944,549,959,564" href="../../EA3/EA2/EA2905.htm" target="_self">
-<area shape="rect" coords="494,746,509,761" href="../../EA3/EA2/EA3128.htm" target="_self">
-<area shape="rect" coords="936,221,951,236" href="../../EA3/EA2/EA3056.htm" target="_self">
-<area shape="rect" coords="719,189,734,204" href="../../EA3/EA2/EA3058.htm" target="_self">
-<area shape="rect" coords="653,336,668,351" href="../../EA3/EA2/EA3157.htm" target="_self">
-<area shape="rect" coords="588,294,603,309" href="../../EA3/EA2/EA3057.htm" target="_self">
-<area shape="rect" coords="185,162,200,177" href="../../EA3/EA2/EA3099.htm" target="_self">
-<area shape="rect" coords="431,600,561,704" href="EA1213.htm" target="_self">
-<area shape="rect" coords="561,380,705,464" href="EA1214.htm" target="_self">
-<area shape="rect" coords="981,165,1118,287" href="EA1215.htm" target="_self">
-<area shape="rect" coords="153,20,276,125" href="EA1212.htm" target="_self">
-<area shape="rect" coords="573,170,684,260" href="../../EA5/EA4302.htm" target="_self">
-<area shape="rect" coords="513,189,528,204" href="../../EA3/EA2/EA3047.htm" target="_self">
-<area shape="rect" coords="876,597,993,690" href="../../EA5/EA4303.htm" target="_self">
+<area shape="rect" coords="2199,441,2229,471" href="../../EA3/EA2/EA3990.htm" target="_self">
+<area shape="rect" coords="1770,519,1800,549" href="../../EA3/EA2/EA2232.htm" target="_self">
+<area shape="rect" coords="1101,804,1131,834" href="../../EA3/EA2/EA3993.htm" target="_self">
+<area shape="rect" coords="645,864,675,894" href="../../EA3/EA2/EA2234.htm" target="_self">
+<area shape="rect" coords="1074,1224,1104,1254" href="../../EA3/EA2/EA3992.htm" target="_self">
+<area shape="rect" coords="627,1335,657,1365" href="../../EA3/EA2/EA2235.htm" target="_self">
+<area shape="rect" coords="1608,132,1638,162" href="../../EA3/EA2/EA3991.htm" target="_self">
+<area shape="rect" coords="1173,132,1203,162" href="../../EA3/EA2/EA2233.htm" target="_self">
+<area shape="rect" coords="1173,69,1203,99" href="../../EA3/EA2/EA2236.htm" target="_self">
+<area shape="rect" coords="1608,69,1638,99" href="../../EA3/EA2/EA3994.htm" target="_self">
+<area shape="rect" coords="1272,30,1536,198" href="EA1216.htm" target="_self">
+<area shape="rect" coords="1317,1374,1347,1404" href="../../EA3/EA2/EA3048.htm" target="_self">
+<area shape="rect" coords="813,1038,843,1068" href="../../EA3/EA2/EA2906.htm" target="_self">
+<area shape="rect" coords="921,1071,951,1101" href="../../EA3/EA2/EA2905.htm" target="_self">
+<area shape="rect" coords="1140,1434,1170,1464" href="../../EA3/EA2/EA3128.htm" target="_self">
+<area shape="rect" coords="1770,441,1800,471" href="../../EA3/EA2/EA3056.htm" target="_self">
+<area shape="rect" coords="1335,378,1365,408" href="../../EA3/EA2/EA3058.htm" target="_self">
+<area shape="rect" coords="921,693,951,723" href="../../EA3/EA2/EA3157.htm" target="_self">
+<area shape="rect" coords="792,609,822,639" href="../../EA3/EA2/EA3057.htm" target="_self">
+<area shape="rect" coords="582,324,612,354" href="../../EA3/EA2/EA3099.htm" target="_self">
+<area shape="rect" coords="759,1203,1020,1494" href="EA1213.htm" target="_self">
+<area shape="rect" coords="738,780,1026,948" href="EA1214.htm" target="_self">
+<area shape="rect" coords="1860,330,2133,573" href="EA1215.htm" target="_self">
+<area shape="rect" coords="759,297,1005,507" href="EA1212.htm" target="_self">
+<area shape="rect" coords="180,303,402,483" href="../../EA5/EA4302.htm" target="_self">
+<area shape="rect" coords="537,396,567,426" href="../../EA3/EA2/EA3047.htm" target="_self">
+<area shape="rect" coords="1551,1314,1785,1500" href="../../EA5/EA4303.htm" target="_self">
 </MAP>
  </div>
 	<div class="ObjectTitle">DFD F3.6 Operate National Access Point : Logical diagram</div>
@@ -136,7 +162,7 @@
 		</tr>
 		<tr>
 			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
-			<td width="85%" class="ObjectDetailsValue">18.02.2021 12:51:11</td>
+			<td width="85%" class="ObjectDetailsValue">30.09.2024 19:14:51</td>
 		</tr>
 		<tr style="padding-top: 10px;">
 			<td width="15%" class="ObjectDetailsTopic"><button onclick="switchProjectProperties()"><img src="../../../../images/plus03.gif" align="absmiddle" id="proj" /></button>Project:</td>

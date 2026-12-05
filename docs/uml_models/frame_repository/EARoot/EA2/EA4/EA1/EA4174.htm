@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -101,19 +127,19 @@
 					</td>
 					<td class="contentcell"><div class="PageBody">
 	<div class="diagram_image"> 
-<img src="EA4175.png" usemap="#EA4175" border="0" />
+<img src="EA4175.png" usemap="#EA4175" width="901" height="400" border="0" />
 
 <MAP NAME="EA4175">
-<area shape="rect" coords="1148,234,1284,321" href="../EA2/EA4238.htm" target="_self">
-<area shape="rect" coords="1017,365,1152,470" href="../EA2/EA4237.htm" target="_self">
-<area shape="rect" coords="878,234,1013,321" href="../EA2/EA4236.htm" target="_self">
-<area shape="rect" coords="747,365,882,470" href="../EA2/EA4235.htm" target="_self">
-<area shape="rect" coords="608,234,744,321" href="../EA2/EA4234.htm" target="_self">
-<area shape="rect" coords="477,365,612,470" href="../EA2/EA4233.htm" target="_self">
-<area shape="rect" coords="338,234,473,321" href="../EA2/EA4232.htm" target="_self">
-<area shape="rect" coords="207,365,342,470" href="../EA2/EA4231.htm" target="_self">
-<area shape="rect" coords="68,234,204,321" href="../EA2/EA4230.htm" target="_self">
-<area shape="rect" coords="594,15,729,93" href="EA4174.htm" target="_self">
+<area shape="rect" coords="2295,468,2568,642" href="../EA2/EA4259.htm" target="_self">
+<area shape="rect" coords="2034,729,2304,939" href="../EA2/EA4258.htm" target="_self">
+<area shape="rect" coords="1755,468,2025,642" href="../EA2/EA4257.htm" target="_self">
+<area shape="rect" coords="1494,729,1764,939" href="../EA2/EA4256.htm" target="_self">
+<area shape="rect" coords="1215,468,1488,642" href="../EA2/EA4255.htm" target="_self">
+<area shape="rect" coords="954,729,1224,939" href="../EA2/EA4254.htm" target="_self">
+<area shape="rect" coords="675,468,945,642" href="../EA2/EA4253.htm" target="_self">
+<area shape="rect" coords="414,729,684,939" href="../EA2/EA4252.htm" target="_self">
+<area shape="rect" coords="135,468,408,642" href="../EA2/EA4251.htm" target="_self">
+<area shape="rect" coords="1188,30,1458,186" href="EA4174.htm" target="_self">
 </MAP>
  </div>
 	<div class="ObjectTitle">External Service Provider :  diagram</div>

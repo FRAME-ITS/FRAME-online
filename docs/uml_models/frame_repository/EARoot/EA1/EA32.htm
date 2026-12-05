@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -87,25 +113,25 @@
 <li><img src="../../images/188.png" alt="Diagram"/> <a href="EA32.htm">User Need Group 10 Public Transport - Topics</a></li>
 <li><img src="../../images/188.png" alt="Diagram"/> <a href="EA36.htm">User Need Group 10 Public Transport - 10.1 Public Transport Management</a></li>
 <li><img src="../../images/188.png" alt="Diagram"/> <a href="EA42.htm">User Need Group 10 Public Transport - 10.2 + 10.3 + 10.4 + 10.5</a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA862.htm">10.1 Public Transport Management</a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA863.htm">10.2 Demand Responsive Public Transport</a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA864.htm">10.3 Shared Transport Management</a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA865.htm">10.4 On-trip Public Transport Information</a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA866.htm">10.5 Public Travel Security</a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA788.htm">10.1 Public Transport Management</a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA789.htm">10.2 Demand Responsive Public Transport</a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA790.htm">10.3 Shared Transport Management</a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA791.htm">10.4 On-trip Public Transport Information</a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA792.htm">10.5 Public Travel Security</a></li>
 </ul>
 
 					</td>
 					<td class="contentcell"><div class="PageBody">
 	<div class="diagram_image"> 
-<img src="EA33.png" usemap="#EA33" border="0" />
+<img src="EA33.png" usemap="#EA33" width="444" height="538" border="0" />
 
 <MAP NAME="EA33">
-<area shape="rect" coords="494,687,651,792" href="EA866.htm" target="_self">
-<area shape="rect" coords="494,521,651,612" href="EA865.htm" target="_self">
-<area shape="rect" coords="494,366,651,458" href="EA864.htm" target="_self">
-<area shape="rect" coords="494,183,651,288" href="EA863.htm" target="_self">
-<area shape="rect" coords="494,12,651,117" href="EA862.htm" target="_self">
-<area shape="rect" coords="15,380,173,485" href="EA32.htm" target="_self">
+<area shape="rect" coords="987,1374,1302,1584" href="EA792.htm" target="_self">
+<area shape="rect" coords="987,1041,1302,1224" href="EA791.htm" target="_self">
+<area shape="rect" coords="987,732,1302,915" href="EA790.htm" target="_self">
+<area shape="rect" coords="987,366,1302,576" href="EA789.htm" target="_self">
+<area shape="rect" coords="987,24,1302,234" href="EA788.htm" target="_self">
+<area shape="rect" coords="30,759,345,969" href="EA32.htm" target="_self">
 </MAP>
  </div>
 	<div class="ObjectTitle">User Need Group 10 Public Transport - Topics : Requirements diagram</div>

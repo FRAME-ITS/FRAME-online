@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -169,31 +195,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA2/EA1563.htm">«FRAME_System» System</a><br />
-						FRAME_System «componentof» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink3984" /></button>Details:
-							<div id="detailsDIVLink3984" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3397.htm">«FRAME_Low_Level_Data_Flow» psef.ptja_emergency_intervention_route_request </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA1/EA1970.htm">«FRAME_High_Level_Data_Flow» To External Service Provider </a><br />
+						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -215,7 +218,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1970.htm">«FRAME_High_Level_Data_Flow» To External Service Provider </a><br />
+						<a href="../../EA3/EA1/EA1866.htm">«FRAME_High_Level_Data_Flow» psef.mpto_alarm_acknowledgements </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -238,7 +241,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1940.htm">«FRAME_High_Level_Data_Flow» tesp-psef_outputs </a><br />
+						<a href="../../EA3/EA1/EA1977.htm">«FRAME_High_Level_Data_Flow» To Operator </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -261,7 +264,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1873.htm">«FRAME_High_Level_Data_Flow» psef.ptja_route_requests </a><br />
+						<a href="../../EA3/EA1/EA1871.htm">«FRAME_High_Level_Data_Flow» psef.pshvs_eCall_arcknowledgements </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -284,7 +287,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA2024.htm">«FRAME_High_Level_Data_Flow» tt-psef_outputs </a><br />
+						<a href="../../EA3/EA1/EA1873.htm">«FRAME_High_Level_Data_Flow» psef.ptja_route_requests </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -330,7 +333,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1919.htm">«FRAME_High_Level_Data_Flow» td-psef_outputs </a><br />
+						<a href="../../EA3/EA1/EA2013.htm">«FRAME_High_Level_Data_Flow» tors-psef_outputs </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -353,7 +356,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1977.htm">«FRAME_High_Level_Data_Flow» To Operator </a><br />
+						<a href="../../EA3/EA1/EA1987.htm">«FRAME_High_Level_Data_Flow» to-psef_outputs </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -376,7 +379,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1871.htm">«FRAME_High_Level_Data_Flow» psef.pshvs_eCall_arcknowledgements </a><br />
+						<a href="../../EA3/EA1/EA1867.htm">«FRAME_High_Level_Data_Flow» psef.mt_data_and_priority_requests </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -399,7 +402,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA2013.htm">«FRAME_High_Level_Data_Flow» tors-psef_outputs </a><br />
+						<a href="../../EA3/EA1/EA1872.htm">«FRAME_High_Level_Data_Flow» psef.pshvs_vehicle_data </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -422,7 +425,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1987.htm">«FRAME_High_Level_Data_Flow» to-psef_outputs </a><br />
+						<a href="../../EA3/EA1/EA1593.htm">«FRAME_High_Level_Data_Flow» fesp-data_for_emergency_reponse </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -468,8 +471,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1867.htm">«FRAME_High_Level_Data_Flow» psef.mt_data_and_priority_requests </a><br />
-						FRAME_High_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA2/EA3398.htm">«FRAME_Low_Level_Data_Flow» psef.ptja_route_refresh_request </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -491,7 +494,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1866.htm">«FRAME_High_Level_Data_Flow» psef.mpto_alarm_acknowledgements </a><br />
+						<a href="../../EA3/EA1/EA2024.htm">«FRAME_High_Level_Data_Flow» tt-psef_outputs </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -514,7 +517,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1934.htm">«FRAME_High_Level_Data_Flow» tes-psef_outputs </a><br />
+						<a href="../../EA3/EA1/EA1919.htm">«FRAME_High_Level_Data_Flow» td-psef_outputs </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -537,8 +540,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1872.htm">«FRAME_High_Level_Data_Flow» psef.pshvs_vehicle_data </a><br />
-						FRAME_High_Level_Data_Flow «IN» 
+						<a href="../../EA2/EA1563.htm">«FRAME_System» System</a><br />
+						FRAME_System «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -560,8 +563,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1593.htm">«FRAME_High_Level_Data_Flow» fesp-data_for_emergency_reponse </a><br />
-						FRAME_High_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA2/EA3397.htm">«FRAME_Low_Level_Data_Flow» psef.ptja_emergency_intervention_route_request </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -583,8 +586,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3398.htm">«FRAME_Low_Level_Data_Flow» psef.ptja_route_refresh_request </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA1/EA1934.htm">«FRAME_High_Level_Data_Flow» tes-psef_outputs </a><br />
+						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -604,20 +607,10 @@
 						</div>
 					</td>
 				</tr>
-
-			</table>
-		</div>
-		<div class="ItemBody" id="AssociationsFromTable">
-			<table class="Table ea_table">
-				<tr>
-					<td width="40%" class="TableHeading">Element</td>
-					<td width="30%" class="TableHeading">Source Role</td>
-					<td width="30%" class="TableHeading">Target Role</td>
-				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2800.htm">«FRAME_Low_Level_Data_Flow» mt.psef_incident_notification</a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../EA3/EA1/EA1940.htm">«FRAME_High_Level_Data_Flow» tesp-psef_outputs </a><br />
+						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -637,9 +630,19 @@
 						</div>
 					</td>
 				</tr>
+
+			</table>
+		</div>
+		<div class="ItemBody" id="AssociationsFromTable">
+			<table class="Table ea_table">
+				<tr>
+					<td width="40%" class="TableHeading">Element</td>
+					<td width="30%" class="TableHeading">Source Role</td>
+					<td width="30%" class="TableHeading">Target Role</td>
+				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1686.htm">«FRAME_High_Level_Data_Flow» From Location Data Source </a><br />
+						<a href="../../EA3/EA1/EA1754.htm">«FRAME_High_Level_Data_Flow» mpto.psef_alarm_inputs </a><br />
 						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -662,8 +665,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1708.htm">«FRAME_High_Level_Data_Flow» ft-psef_inputs </a><br />
-						FRAME_High_Level_Data_Flow «OUT» 
+						<a href="../../EA3/EA2/EA2192.htm">«FRAME_Low_Level_Data_Flow» flds-psef_location_data</a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -685,8 +688,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1055.htm">«FRAME_High_Level_Function» F2.1 Manage Emergencies</a><br />
-						FRAME_High_Level_Function «componentof» 
+						<a href="../../EA3/EA1/EA1682.htm">«FRAME_High_Level_Data_Flow» From External Service Provider </a><br />
+						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -708,7 +711,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1691.htm">«FRAME_High_Level_Data_Flow» From Other Related System </a><br />
+						<a href="../../EA3/EA1/EA1592.htm">«FRAME_High_Level_Data_Flow» fes-psef_iputs </a><br />
 						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -731,8 +734,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1645.htm">«FRAME_High_Level_Data_Flow» fo-psef_inputs </a><br />
-						FRAME_High_Level_Data_Flow «OUT» 
+						<a href="EA1055.htm">«FRAME_High_Level_Function» F2.1 Manage Emergencies</a><br />
+						FRAME_High_Level_Function «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -754,8 +757,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1696.htm">«FRAME_High_Level_Data_Flow» From Traveller </a><br />
-						FRAME_High_Level_Data_Flow «OUT» 
+						<a href="../../EA3/EA2/EA3709.htm">«FRAME_Low_Level_Data_Flow» ptja.psef_emergency_route_plan </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -800,8 +803,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3709.htm">«FRAME_Low_Level_Data_Flow» ptja.psef_emergency_route_plan </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../EA3/EA1/EA1690.htm">«FRAME_High_Level_Data_Flow» From Operator </a><br />
+						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -823,7 +826,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1584.htm">«FRAME_High_Level_Data_Flow» fd-psef_inputs </a><br />
+						<a href="../../EA3/EA1/EA1708.htm">«FRAME_High_Level_Data_Flow» ft-psef_inputs </a><br />
 						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -846,8 +849,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2192.htm">«FRAME_Low_Level_Data_Flow» flds-psef_location_data</a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../EA3/EA1/EA1686.htm">«FRAME_High_Level_Data_Flow» From Location Data Source </a><br />
+						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -869,8 +872,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1056.htm">«FRAME_High_Level_Function» F2.2 Manage Stolen Vehicle Notification</a><br />
-						FRAME_High_Level_Function «componentof» 
+						<a href="../../EA3/EA1/EA1691.htm">«FRAME_High_Level_Data_Flow» From Other Related System </a><br />
+						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -892,7 +895,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1682.htm">«FRAME_High_Level_Data_Flow» From External Service Provider </a><br />
+						<a href="../../EA3/EA1/EA1696.htm">«FRAME_High_Level_Data_Flow» From Traveller </a><br />
 						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -915,7 +918,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1604.htm">«FRAME_High_Level_Data_Flow» fesp-psef_inputs </a><br />
+						<a href="../../EA3/EA1/EA1673.htm">«FRAME_High_Level_Data_Flow» fors-psef_inputs </a><br />
 						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -938,7 +941,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1673.htm">«FRAME_High_Level_Data_Flow» fors-psef_inputs </a><br />
+						<a href="../../EA3/EA1/EA1604.htm">«FRAME_High_Level_Data_Flow» fesp-psef_inputs </a><br />
 						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -961,7 +964,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1592.htm">«FRAME_High_Level_Data_Flow» fes-psef_iputs </a><br />
+						<a href="../../EA3/EA1/EA1584.htm">«FRAME_High_Level_Data_Flow» fd-psef_inputs </a><br />
 						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -984,8 +987,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1690.htm">«FRAME_High_Level_Data_Flow» From Operator </a><br />
-						FRAME_High_Level_Data_Flow «OUT» 
+						<a href="EA1056.htm">«FRAME_High_Level_Function» F2.2 Manage Stolen Vehicle Notification</a><br />
+						FRAME_High_Level_Function «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1007,8 +1010,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1754.htm">«FRAME_High_Level_Data_Flow» mpto.psef_alarm_inputs </a><br />
-						FRAME_High_Level_Data_Flow «OUT» 
+						<a href="../../EA3/EA2/EA2800.htm">«FRAME_Low_Level_Data_Flow» mt.psef_incident_notification</a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1023,6 +1026,29 @@
 					<td class="TableRowBottomDashed"  colspan="3">
 						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink4020" /></button>Details:
 							<div id="detailsDIVLink4020" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA3/EA1/EA1645.htm">«FRAME_High_Level_Data_Flow» fo-psef_inputs </a><br />
+						FRAME_High_Level_Data_Flow «OUT» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink4021" /></button>Details:
+							<div id="detailsDIVLink4021" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>

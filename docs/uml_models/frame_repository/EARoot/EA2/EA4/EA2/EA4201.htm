@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -84,15 +110,15 @@
 					<td class="indexcell">
 						<div class="projectBrowserTitle">Project: </div>
 						<ul>
-<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4235.htm">Mobile Communications Provider</a></li>
-<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4231.htm">Broadcaster</a></li>
-<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4237.htm">Planned Event Organiser</a></li>
-<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4234.htm">Geographic Information Provider</a></li>
-<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4236.htm">Multi-Modal Travel Information Provider</a></li>
-<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4230.htm">Bookable Service Provider</a></li>
-<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4232.htm">Driver and Vehicle Information Provider</a></li>
-<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4233.htm">General Information Provider</a></li>
-<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4238.htm">Traffic and Travel Information Provider</a></li>
+<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4256.htm">Mobile Communications Provider</a></li>
+<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4252.htm">Broadcaster</a></li>
+<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4258.htm">Planned Event Organiser</a></li>
+<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4255.htm">Geographic Information Provider</a></li>
+<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4257.htm">Multi-Modal Travel Information Provider</a></li>
+<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4251.htm">Bookable Service Provider</a></li>
+<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4253.htm">Driver and Vehicle Information Provider</a></li>
+<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4254.htm">General Information Provider</a></li>
+<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4259.htm">Traffic and Travel Information Provider</a></li>
 </ul>
 
 					</td>
@@ -175,31 +201,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1594.htm">«FRAME_High_Level_Data_Flow» fesp-inter-urban_road_network_data </a><br />
-						FRAME_High_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink23937" /></button>Details:
-							<div id="detailsDIVLink23937" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1596.htm">«FRAME_High_Level_Data_Flow» fesp-mpto_inputs </a><br />
-						FRAME_High_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA2/EA2488.htm">«FRAME_Low_Level_Data_Flow» fws-environment_data_for_PT </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -221,7 +224,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1604.htm">«FRAME_High_Level_Data_Flow» fesp-psef_inputs </a><br />
+						<a href="../../EA3/EA1/EA1605.htm">«FRAME_High_Level_Data_Flow» fesp-pshvs_inputs </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -244,7 +247,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1603.htm">«FRAME_High_Level_Data_Flow» fesp-pscs_inputs </a><br />
+						<a href="../../EA3/EA1/EA1601.htm">«FRAME_High_Level_Data_Flow» fesp-pepf_tariff_grids</a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -267,7 +270,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1606.htm">«FRAME_High_Level_Data_Flow» fesp-ptja_inputs </a><br />
+						<a href="../../EA3/EA1/EA1593.htm">«FRAME_High_Level_Data_Flow» fesp-data_for_emergency_reponse </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -290,7 +293,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1682.htm">«FRAME_High_Level_Data_Flow» From External Service Provider </a><br />
+						<a href="../../EA3/EA1/EA1602.htm">«FRAME_High_Level_Data_Flow» fesp-pepf_trans_info_request</a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -313,7 +316,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1600.htm">«FRAME_High_Level_Data_Flow» fesp-pepf_services_available</a><br />
+						<a href="../../EA3/EA1/EA1597.htm">«FRAME_High_Level_Data_Flow» fesp-mt_inputs </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -336,7 +339,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1605.htm">«FRAME_High_Level_Data_Flow» fesp-pshvs_inputs </a><br />
+						<a href="../../EA3/EA1/EA1607.htm">«FRAME_High_Level_Data_Flow» fesp-road_network_data</a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -359,7 +362,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1602.htm">«FRAME_High_Level_Data_Flow» fesp-pepf_trans_info_request</a><br />
+						<a href="../../EA3/EA1/EA1682.htm">«FRAME_High_Level_Data_Flow» From External Service Provider </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -382,7 +385,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1601.htm">«FRAME_High_Level_Data_Flow» fesp-pepf_tariff_grids</a><br />
+						<a href="../../EA3/EA1/EA1603.htm">«FRAME_High_Level_Data_Flow» fesp-pscs_inputs </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -405,7 +408,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1598.htm">«FRAME_High_Level_Data_Flow» fesp-pepf_access_criteria</a><br />
+						<a href="../../EA3/EA1/EA1606.htm">«FRAME_High_Level_Data_Flow» fesp-ptja_inputs </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -428,8 +431,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2488.htm">«FRAME_Low_Level_Data_Flow» fws-environment_data_for_PT </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA1/EA1598.htm">«FRAME_High_Level_Data_Flow» fesp-pepf_access_criteria</a><br />
+						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -451,7 +454,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1595.htm">«FRAME_High_Level_Data_Flow» fesp-mffo_inputs</a><br />
+						<a href="../../EA3/EA1/EA1594.htm">«FRAME_High_Level_Data_Flow» fesp-inter-urban_road_network_data </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -474,7 +477,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1607.htm">«FRAME_High_Level_Data_Flow» fesp-road_network_data</a><br />
+						<a href="../../EA3/EA1/EA1599.htm">«FRAME_High_Level_Data_Flow» fesp-pepf_inputs </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -497,7 +500,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1593.htm">«FRAME_High_Level_Data_Flow» fesp-data_for_emergency_reponse </a><br />
+						<a href="../../EA3/EA1/EA1604.htm">«FRAME_High_Level_Data_Flow» fesp-psef_inputs </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -520,7 +523,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1599.htm">«FRAME_High_Level_Data_Flow» fesp-pepf_inputs </a><br />
+						<a href="../../EA3/EA1/EA1600.htm">«FRAME_High_Level_Data_Flow» fesp-pepf_services_available</a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -543,7 +546,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1597.htm">«FRAME_High_Level_Data_Flow» fesp-mt_inputs </a><br />
+						<a href="../../EA3/EA1/EA1595.htm">«FRAME_High_Level_Data_Flow» fesp-mffo_inputs</a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -564,20 +567,10 @@
 						</div>
 					</td>
 				</tr>
-
-			</table>
-		</div>
-		<div class="ItemBody" id="AssociationsFromTable">
-			<table class="Table ea_table">
-				<tr>
-					<td width="40%" class="TableHeading">Element</td>
-					<td width="30%" class="TableHeading">Source Role</td>
-					<td width="30%" class="TableHeading">Target Role</td>
-				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1935.htm">«FRAME_High_Level_Data_Flow» tesp-mffo_outputs</a><br />
-						FRAME_High_Level_Data_Flow «OUT» 
+						<a href="../../EA3/EA1/EA1596.htm">«FRAME_High_Level_Data_Flow» fesp-mpto_inputs </a><br />
+						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -597,10 +590,20 @@
 						</div>
 					</td>
 				</tr>
+
+			</table>
+		</div>
+		<div class="ItemBody" id="AssociationsFromTable">
+			<table class="Table ea_table">
+				<tr>
+					<td width="40%" class="TableHeading">Element</td>
+					<td width="30%" class="TableHeading">Source Role</td>
+					<td width="30%" class="TableHeading">Target Role</td>
+				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1941.htm">«FRAME_High_Level_Data_Flow» tesp-pshvs_outputs </a><br />
-						FRAME_High_Level_Data_Flow «OUT» 
+						<a href="EA4259.htm">«FRAME_Terminator» Traffic and Travel Information Provider</a><br />
+						FRAME_Terminator «component of» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -622,7 +625,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1939.htm">«FRAME_High_Level_Data_Flow» tesp-pepf_transaction_analysis</a><br />
+						<a href="../../EA3/EA1/EA1942.htm">«FRAME_High_Level_Data_Flow» tesp-ptja_outputs </a><br />
 						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -645,7 +648,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA4234.htm">«FRAME_Terminator» Geographic Information Provider</a><br />
+						<a href="EA4254.htm">«FRAME_Terminator» General Information Provider</a><br />
 						FRAME_Terminator «component of» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -668,8 +671,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1970.htm">«FRAME_High_Level_Data_Flow» To External Service Provider </a><br />
-						FRAME_High_Level_Data_Flow «OUT» 
+						<a href="EA4251.htm">«FRAME_Terminator» Bookable Service Provider</a><br />
+						FRAME_Terminator «component of» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -691,8 +694,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1940.htm">«FRAME_High_Level_Data_Flow» tesp-psef_outputs </a><br />
-						FRAME_High_Level_Data_Flow «OUT» 
+						<a href="EA4253.htm">«FRAME_Terminator» Driver and Vehicle Information Provider</a><br />
+						FRAME_Terminator «component of» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -714,8 +717,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA4232.htm">«FRAME_Terminator» Driver and Vehicle Information Provider</a><br />
-						FRAME_Terminator «component of» 
+						<a href="../../EA3/EA1/EA1940.htm">«FRAME_High_Level_Data_Flow» tesp-psef_outputs </a><br />
+						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -737,7 +740,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA4236.htm">«FRAME_Terminator» Multi-Modal Travel Information Provider</a><br />
+						<a href="EA4258.htm">«FRAME_Terminator» Planned Event Organiser</a><br />
 						FRAME_Terminator «component of» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -760,8 +763,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA4237.htm">«FRAME_Terminator» Planned Event Organiser</a><br />
-						FRAME_Terminator «component of» 
+						<a href="../../EA3/EA1/EA1970.htm">«FRAME_High_Level_Data_Flow» To External Service Provider </a><br />
+						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -783,8 +786,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA4238.htm">«FRAME_Terminator» Traffic and Travel Information Provider</a><br />
-						FRAME_Terminator «component of» 
+						<a href="../../EA3/EA1/EA1936.htm">«FRAME_High_Level_Data_Flow» tesp-mt_outputs </a><br />
+						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -806,7 +809,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1936.htm">«FRAME_High_Level_Data_Flow» tesp-mt_outputs </a><br />
+						<a href="../../EA3/EA1/EA1941.htm">«FRAME_High_Level_Data_Flow» tesp-pshvs_outputs </a><br />
 						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -829,8 +832,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA4233.htm">«FRAME_Terminator» General Information Provider</a><br />
-						FRAME_Terminator «component of» 
+						<a href="../../EA3/EA1/EA1938.htm">«FRAME_High_Level_Data_Flow» tesp-pepf_outputs </a><br />
+						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -852,8 +855,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1938.htm">«FRAME_High_Level_Data_Flow» tesp-pepf_outputs </a><br />
-						FRAME_High_Level_Data_Flow «OUT» 
+						<a href="EA4256.htm">«FRAME_Terminator» Mobile Communications Provider</a><br />
+						FRAME_Terminator «component of» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -875,8 +878,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA4231.htm">«FRAME_Terminator» Broadcaster</a><br />
-						FRAME_Terminator «component of» 
+						<a href="../../EA3/EA1/EA1939.htm">«FRAME_High_Level_Data_Flow» tesp-pepf_transaction_analysis</a><br />
+						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -898,8 +901,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1942.htm">«FRAME_High_Level_Data_Flow» tesp-ptja_outputs </a><br />
-						FRAME_High_Level_Data_Flow «OUT» 
+						<a href="EA4255.htm">«FRAME_Terminator» Geographic Information Provider</a><br />
+						FRAME_Terminator «component of» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -921,7 +924,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA4230.htm">«FRAME_Terminator» Bookable Service Provider</a><br />
+						<a href="EA4257.htm">«FRAME_Terminator» Multi-Modal Travel Information Provider</a><br />
 						FRAME_Terminator «component of» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -944,7 +947,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA4235.htm">«FRAME_Terminator» Mobile Communications Provider</a><br />
+						<a href="EA4252.htm">«FRAME_Terminator» Broadcaster</a><br />
 						FRAME_Terminator «component of» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -967,7 +970,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1937.htm">«FRAME_High_Level_Data_Flow» tesp-pepf_contract_statistics</a><br />
+						<a href="../../EA3/EA1/EA1935.htm">«FRAME_High_Level_Data_Flow» tesp-mffo_outputs</a><br />
 						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -983,6 +986,29 @@
 					<td class="TableRowBottomDashed"  colspan="3">
 						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink23971" /></button>Details:
 							<div id="detailsDIVLink23971" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA3/EA1/EA1937.htm">«FRAME_High_Level_Data_Flow» tesp-pepf_contract_statistics</a><br />
+						FRAME_High_Level_Data_Flow «OUT» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink23972" /></button>Details:
+							<div id="detailsDIVLink23972" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>

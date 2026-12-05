@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -170,31 +196,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2323.htm">«FRAME_Low_Level_Data_Flow» fo.tnlo-exceptional_condition_action_response </a><br />
+						<a href="../../EA3/EA2/EA4065.htm">«FRAME_Low_Level_Data_Flow» to.tnlo-exceptional_condition_action_request </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink5376" /></button>Details:
-							<div id="detailsDIVLink5376" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA2008.htm">«FRAME_High_Level_Data_Flow» to.tnlo-tunnel_operator_outputs </a><br />
-						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -216,7 +219,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3167.htm">«FRAME_Low_Level_Data_Flow» mt_tunnel_urban_inputs </a><br />
+						<a href="../../EA3/EA2/EA2324.htm">«FRAME_Low_Level_Data_Flow» fo.tnlo-tunnel_action_definitions </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -239,8 +242,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1236.htm">«FRAME_High_Level_Function» F3.1 Provide Traffic Control</a><br />
-						FRAME_High_Level_Function «componentof» 
+						<a href="../../EA3/EA2/EA3163.htm">«FRAME_Low_Level_Data_Flow» mt_tunnel_equipment_status </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -262,7 +265,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA4065.htm">«FRAME_Low_Level_Data_Flow» to.tnlo-exceptional_condition_action_request </a><br />
+						<a href="../../EA3/EA2/EA3861.htm">«FRAME_Low_Level_Data_Flow» td-tunnel_status </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -308,8 +311,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3164.htm">«FRAME_Low_Level_Data_Flow» mt_tunnel_exceptional_conditions </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="EA1126.htm">«FRAME_Functional_Area» F3. Manage Traffic</a><br />
+						FRAME_Functional_Area «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -331,7 +334,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3163.htm">«FRAME_Low_Level_Data_Flow» mt_tunnel_equipment_status </a><br />
+						<a href="../../EA3/EA2/EA4066.htm">«FRAME_Low_Level_Data_Flow» to.tnlo-exceptional_condition_action_taken </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -354,8 +357,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3166.htm">«FRAME_Low_Level_Data_Flow» mt_tunnel_inter-urban_inputs </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA1/EA2008.htm">«FRAME_High_Level_Data_Flow» to.tnlo-tunnel_operator_outputs </a><br />
+						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -377,7 +380,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2880.htm">«FRAME_Low_Level_Data_Flow» mt_actions_for_tunnel_operator </a><br />
+						<a href="../../EA3/EA2/EA3167.htm">«FRAME_Low_Level_Data_Flow» mt_tunnel_urban_inputs </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -423,8 +426,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1126.htm">«FRAME_Functional_Area» F3. Manage Traffic</a><br />
-						FRAME_Functional_Area «componentof» 
+						<a href="../../EA3/EA2/EA3164.htm">«FRAME_Low_Level_Data_Flow» mt_tunnel_exceptional_conditions </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -446,7 +449,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3861.htm">«FRAME_Low_Level_Data_Flow» td-tunnel_status </a><br />
+						<a href="../../EA3/EA2/EA3161.htm">«FRAME_Low_Level_Data_Flow» mt_tunnel_action_definitions </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -469,7 +472,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3161.htm">«FRAME_Low_Level_Data_Flow» mt_tunnel_action_definitions </a><br />
+						<a href="../../EA3/EA2/EA2323.htm">«FRAME_Low_Level_Data_Flow» fo.tnlo-exceptional_condition_action_response </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -492,7 +495,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA4066.htm">«FRAME_Low_Level_Data_Flow» to.tnlo-exceptional_condition_action_taken </a><br />
+						<a href="../../EA3/EA2/EA3166.htm">«FRAME_Low_Level_Data_Flow» mt_tunnel_inter-urban_inputs </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -515,7 +518,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2324.htm">«FRAME_Low_Level_Data_Flow» fo.tnlo-tunnel_action_definitions </a><br />
+						<a href="../../EA3/EA2/EA2880.htm">«FRAME_Low_Level_Data_Flow» mt_actions_for_tunnel_operator </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -536,20 +539,10 @@
 						</div>
 					</td>
 				</tr>
-
-			</table>
-		</div>
-		<div class="ItemBody" id="AssociationsFromTable">
-			<table class="Table ea_table">
-				<tr>
-					<td width="40%" class="TableHeading">Element</td>
-					<td width="30%" class="TableHeading">Source Role</td>
-					<td width="30%" class="TableHeading">Target Role</td>
-				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2048.htm">«FRAME_Low_Level_Data_Flow» fae-tunnel_atmospheric_conditions </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="EA1236.htm">«FRAME_High_Level_Function» F3.1 Provide Traffic Control</a><br />
+						FRAME_High_Level_Function «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -569,9 +562,19 @@
 						</div>
 					</td>
 				</tr>
+
+			</table>
+		</div>
+		<div class="ItemBody" id="AssociationsFromTable">
+			<table class="Table ea_table">
+				<tr>
+					<td width="40%" class="TableHeading">Element</td>
+					<td width="30%" class="TableHeading">Source Role</td>
+					<td width="30%" class="TableHeading">Target Role</td>
+				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3231.htm">«FRAME_Low_Level_Data_Flow» mt_urban_tunnel_inputs </a><br />
+						<a href="../../EA3/EA2/EA3035.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_tunnel_inputs </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -594,8 +597,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1233.htm">«FRAME_Low_Level_Function» F3.1.7.1 Assess Tunnel Status and Take Action</a><br />
-						FRAME_Low_Level_Function «componentof» 
+						<a href="../../EA3/EA1/EA1668.htm">«FRAME_High_Level_Data_Flow» fo.tnlo-tunnel_operator_inputs </a><br />
+						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -617,8 +620,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1668.htm">«FRAME_High_Level_Data_Flow» fo.tnlo-tunnel_operator_inputs </a><br />
-						FRAME_High_Level_Data_Flow «OUT» 
+						<a href="EA1235.htm">«FRAME_Low_Level_Function» F3.1.7.4 Tunnel Information Output to Drivers</a><br />
+						FRAME_Low_Level_Function «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -640,8 +643,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1235.htm">«FRAME_Low_Level_Function» F3.1.7.4 Tunnel Information Output to Drivers</a><br />
-						FRAME_Low_Level_Function «componentof» 
+						<a href="../../EA3/EA2/EA3231.htm">«FRAME_Low_Level_Data_Flow» mt_urban_tunnel_inputs </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -709,8 +712,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3035.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_tunnel_inputs </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../EA3/EA2/EA2048.htm">«FRAME_Low_Level_Data_Flow» fae-tunnel_atmospheric_conditions </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -732,8 +735,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2052.htm">«FRAME_Low_Level_Data_Flow» fbti.tms-tunnel_system_inputs </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="EA1233.htm">«FRAME_Low_Level_Function» F3.1.7.1 Assess Tunnel Status and Take Action</a><br />
+						FRAME_Low_Level_Function «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -748,6 +751,29 @@
 					<td class="TableRowBottomDashed"  colspan="3">
 						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink5400" /></button>Details:
 							<div id="detailsDIVLink5400" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA3/EA2/EA2052.htm">«FRAME_Low_Level_Data_Flow» fbti.tms-tunnel_system_inputs </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink5401" /></button>Details:
+							<div id="detailsDIVLink5401" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>

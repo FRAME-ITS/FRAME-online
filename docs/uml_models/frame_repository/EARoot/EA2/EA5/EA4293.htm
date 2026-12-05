@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -146,7 +172,7 @@
 		</tr>
 		<tr id="adv01" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Appears In:</td>
-			<td class="ObjectDetailsValue">eCall Data Model, 02 eCall Functional View, 04 eCall Physical View, <a href="../EA1/EA2/EA1047.htm">DFD F2.1 Manage Emergencies</a></td>
+			<td class="ObjectDetailsValue">02 eCall Functional View, 04 eCall Physical View, eCall Data Model, <a href="../EA1/EA2/EA1047.htm">DFD F2.1 Manage Emergencies</a></td>
 		</tr>
 	</table>
 	<div class="ObjectDetailsNotes">This Data Store shall be used within the Provide Security and Emergency Facilities Functional Area.&#160;&#160;It shall contain information objects that provide details of all the information needed to process the data that is produced when any emergency takes place.&lt;br/&gt;&lt;br/&gt;Each information object in the Store shall contain the following data objects:&lt;br/&gt;(1) Road network data (data for a digital roadmap using a standard format, e.g. GDF)&lt;br/&gt;(2) Predefined emergency route (data for a digital roadmap using a standard format, e.g. GDF)&lt;br/&gt;(3) Reference number of emergency service to use this route (number)&lt;br/&gt;(4) Description of emergency service to use this route (characters)&lt;br/&gt;(5) Classes of emergency (characters)&lt;br/&gt;(6) Rules to classify an emergency (characters)&lt;br/&gt;(7) The related Road Systems Reference and description for each on (characters)&lt;br/&gt;(8) Procedure to be run for each class of emergency (characters)&lt;br/&gt;&lt;br/&gt;It shall be possible for there to be several emergency routes and more than one emergency service that can use each route.&#160;&#160;Each class of emergency shall be able to have several rules that enable it to be allocated to a particular incident or accident.&lt;br/&gt;</div>
@@ -181,8 +207,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink25061" /></button>Details:
-							<div id="detailsDIVLink25061" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink25062" /></button>Details:
+							<div id="detailsDIVLink25062" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -214,8 +240,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink25062" /></button>Details:
-							<div id="detailsDIVLink25062" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink25063" /></button>Details:
+							<div id="detailsDIVLink25063" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>

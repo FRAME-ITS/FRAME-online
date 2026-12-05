@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-<title>9.10.1.6</title>
+<title>9.11 Manage Freight Transport Operations</title>
 <link href="../../css/ea.css" rel="stylesheet" type="text/css" />
 <script language="JavaScript" src="../../js/displayToc.js" type="text/javascript"></script>
 <script>
@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -64,12 +90,12 @@
 <div class="section group" >
 
 		<div class="col span_2_of_2 header_frame">
-			<h1> 9.10.1.6 </h1>
+			<h1> 9.11 Manage Freight Transport Operations </h1>
 			<!-- <img class="header_image" src="../../images/ea-banner.png" align="right" alt="Header Image" />-->
 			<img class="header_image" src="../../images/ea-banner.png" align="right" alt="Header Image" />
 		</div>
 		<div class="col span_2_of_2 breadcrumb_frame">
-			<p><a href="../EA3.htm">Frame Repository</a> / <a href="EA58.htm">FRAME User Needs</a> / <a href="EA67.htm">9 Freight and Fleet Operations</a> / <a href="EA659.htm">9.10 Provide Freight Transport Service</a> / <a href="EA278.htm">9.10.1 Manage Customer Requirements</a> / <a href="EA586.htm">9.10.1.6</a></p>
+			<p><a href="../EA3.htm">Frame Repository</a> / <a href="EA58.htm">FRAME User Needs</a> / <a href="EA67.htm">9 Freight and Fleet Operations</a> / <a href="EA586.htm">9.11 Manage Freight Transport Operations</a></p>
 		</div>
 			
 		<table class="contentmaintable">
@@ -84,20 +110,23 @@
 					<td class="indexcell">
 						<div class="projectBrowserTitle">Project: </div>
 						<ul>
-<a href="EA278.htm">9.10.1 Manage Customer Requirements</a></ul>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA84.htm">9.11.2 Manage Transport Operation</a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA83.htm">9.11.1 Plan and Prepare Freight Transport Operations</a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA85.htm">9.11.3 Monitor Transport Operation</a></li>
+</ul>
 
 					</td>
 					<td class="contentcell"><div class="pageHeader"></div>
 <div class="PageBody">
-	<span class="ObjectTitle">9.10.1.6  : Public  &lt;&lt;FRAME_User_Need&gt;&gt; FRAME_User_Need</span>
+	<span class="ObjectTitle">9.11 Manage Freight Transport Operations  : Public  &lt;&lt;FRAME_User_Need_Service&gt;&gt; FRAME_User_Need_Service</span>
 	<table border="0" class="ObjectDetails">
 		<tr>
 			<td width="15%" class="ObjectDetailsTopic">Created:</td>
-			<td width="85%" class="ObjectDetailsValue">21.12.2021 21:01:46</td>
+			<td width="85%" class="ObjectDetailsValue">22.12.2021 18:02:30</td>
 		</tr>
 		<tr>
 			<td class="ObjectDetailsTopic">Modified:</td>
-			<td class="ObjectDetailsValue">22.12.2021 18:01:19</td>
+			<td class="ObjectDetailsValue">22.12.2021 18:04:45</td>
 		</tr>
 		<tr style="height: 10px"><td colspan="2"></td></tr>
 		<tr>
@@ -142,14 +171,14 @@
 		</tr>
 		<tr id="adv00" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">UUID:</td>
-			<td class="ObjectDetailsValue">{CD941384-6DE4-4df5-9FF8-BD6BAF26E87E}</td>
+			<td class="ObjectDetailsValue">{4844B1BE-90B7-40a6-A31B-BFCBBF70B73E}</td>
 		</tr>
 		<tr id="adv01" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Appears In:</td>
 			<td class="ObjectDetailsValue"><a href="EA30.htm">User Need Group 9 Freight and Fleet Operations</a></td>
 		</tr>
 	</table>
-	<div class="ObjectDetailsNotes">The system shall be able to receive an itinerary (how the Freight Transport Execution Plan is to be executed) from the Freight Transport User for the Freight Transport Execution Plan.&lt;br/&gt;</div>
+	<div class="ObjectDetailsNotes">This Service contains the activities associated with creating a suitable Freight Transport Execution Plan, managing its execution, and monitoring the road and vehicle conditions during its execution.&lt;br/&gt;</div>
 
 	<div class="TableGroup" id="TableGroup">
 		<ul class="ItemTitle">
@@ -166,8 +195,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../EA2/EA1/EA8/EA1513.htm">«FRAME_Low_Level_Function» F8.4.1 Provide Freight Transport User Interface</a><br />
-						FRAME_Low_Level_Function «served by» 
+						<a href="EA84.htm">«FRAME_User_Need_Topic» 9.11.2 Manage Transport Operation</a><br />
+						FRAME_User_Need_Topic «belongsto» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -180,8 +209,54 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink1892" /></button>Details:
-							<div id="detailsDIVLink1892" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink2340" /></button>Details:
+							<div id="detailsDIVLink2340" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="EA85.htm">«FRAME_User_Need_Topic» 9.11.3 Monitor Transport Operation</a><br />
+						FRAME_User_Need_Topic «belongsto» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink2341" /></button>Details:
+							<div id="detailsDIVLink2341" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="EA83.htm">«FRAME_User_Need_Topic» 9.11.1 Plan and Prepare Freight Transport Operations</a><br />
+						FRAME_User_Need_Topic «belongsto» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink2342" /></button>Details:
+							<div id="detailsDIVLink2342" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -199,8 +274,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA278.htm">«FRAME_User_Need_Topic» 9.10.1 Manage Customer Requirements</a><br />
-						FRAME_User_Need_Topic «belongsto» 
+						<a href="EA67.htm">«FRAME_User_Need_Group» 9 Freight and Fleet Operations</a><br />
+						FRAME_User_Need_Group «belongsto» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -213,8 +288,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink1893" /></button>Details:
-							<div id="detailsDIVLink1893" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink2343" /></button>Details:
+							<div id="detailsDIVLink2343" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>

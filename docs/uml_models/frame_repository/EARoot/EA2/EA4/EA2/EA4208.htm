@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -84,18 +110,18 @@
 					<td class="indexcell">
 						<div class="projectBrowserTitle">Project: </div>
 						<ul>
-<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4282.htm">Traveller Information Operator</a></li>
-<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4279.htm">Public Transport Operator</a></li>
-<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4276.htm">Emergency Operator</a></li>
-<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4283.htm">Tunnel Operator</a></li>
-<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4284.htm">Un/Loading Zone Operator</a></li>
-<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4273.htm">Bridge Operator</a></li>
-<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4275.htm">Electronic Payments Operator</a></li>
-<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4274.htm">Communications Operator</a></li>
-<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4280.htm">Road Maintenance Operator</a></li>
-<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4277.htm">On-Demand Service Operator</a></li>
-<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4281.htm">Road Network Operator</a></li>
-<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4278.htm">Parking Operator</a></li>
+<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4236.htm">Traveller Information Operator</a></li>
+<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4233.htm">Public Transport Operator</a></li>
+<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4230.htm">Emergency Operator</a></li>
+<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4237.htm">Tunnel Operator</a></li>
+<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4238.htm">Un/Loading Zone Operator</a></li>
+<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4227.htm">Bridge Operator</a></li>
+<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4229.htm">Electronic Payments Operator</a></li>
+<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4228.htm">Communications Operator</a></li>
+<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4234.htm">Road Maintenance Operator</a></li>
+<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4231.htm">On-Demand Service Operator</a></li>
+<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4235.htm">Road Network Operator</a></li>
+<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4232.htm">Parking Operator</a></li>
 </ul>
 
 					</td>
@@ -192,52 +218,6 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink24073" /></button>Details:
-							<div id="detailsDIVLink24073" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1646.htm">«FRAME_High_Level_Data_Flow» fo-ptja_inputs </a><br />
-						FRAME_High_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink24074" /></button>Details:
-							<div id="detailsDIVLink24074" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1690.htm">«FRAME_High_Level_Data_Flow» From Operator </a><br />
-						FRAME_High_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
 						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink24075" /></button>Details:
 							<div id="detailsDIVLink24075" class="DetailsDiv" >
 							&nbsp;
@@ -247,7 +227,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1645.htm">«FRAME_High_Level_Data_Flow» fo-psef_inputs </a><br />
+						<a href="../../EA3/EA1/EA1643.htm">«FRAME_High_Level_Data_Flow» fo-pepf_inputs </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -293,7 +273,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1642.htm">«FRAME_High_Level_Data_Flow» fo-mt_inputs </a><br />
+						<a href="../../EA3/EA1/EA1645.htm">«FRAME_High_Level_Data_Flow» fo-psef_inputs </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -316,7 +296,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1643.htm">«FRAME_High_Level_Data_Flow» fo-pepf_inputs </a><br />
+						<a href="../../EA3/EA1/EA1646.htm">«FRAME_High_Level_Data_Flow» fo-ptja_inputs </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -339,7 +319,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1640.htm">«FRAME_High_Level_Data_Flow» fo-bridge_and_tunnel_inputs </a><br />
+						<a href="../../EA3/EA1/EA1642.htm">«FRAME_High_Level_Data_Flow» fo-mt_inputs </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -360,20 +340,10 @@
 						</div>
 					</td>
 				</tr>
-
-			</table>
-		</div>
-		<div class="ItemBody" id="AssociationsFromTable">
-			<table class="Table ea_table">
-				<tr>
-					<td width="40%" class="TableHeading">Element</td>
-					<td width="30%" class="TableHeading">Source Role</td>
-					<td width="30%" class="TableHeading">Target Role</td>
-				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1977.htm">«FRAME_High_Level_Data_Flow» To Operator </a><br />
-						FRAME_High_Level_Data_Flow «OUT» 
+						<a href="../../EA3/EA1/EA1640.htm">«FRAME_High_Level_Data_Flow» fo-bridge_and_tunnel_inputs </a><br />
+						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -395,8 +365,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1982.htm">«FRAME_High_Level_Data_Flow» to-bridge_and_tunnel_outputs </a><br />
-						FRAME_High_Level_Data_Flow «OUT» 
+						<a href="../../EA3/EA1/EA1690.htm">«FRAME_High_Level_Data_Flow» From Operator </a><br />
+						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -416,9 +386,19 @@
 						</div>
 					</td>
 				</tr>
+
+			</table>
+		</div>
+		<div class="ItemBody" id="AssociationsFromTable">
+			<table class="Table ea_table">
+				<tr>
+					<td width="40%" class="TableHeading">Element</td>
+					<td width="30%" class="TableHeading">Source Role</td>
+					<td width="30%" class="TableHeading">Target Role</td>
+				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA4281.htm">«FRAME_Terminator» Road Network Operator</a><br />
+						<a href="EA4234.htm">«FRAME_Terminator» Road Maintenance Operator</a><br />
 						FRAME_Terminator «component of» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -441,8 +421,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA4283.htm">«FRAME_Terminator» Tunnel Operator</a><br />
-						FRAME_Terminator «component of» 
+						<a href="../../EA3/EA1/EA1984.htm">«FRAME_High_Level_Data_Flow» to-mt_outputs </a><br />
+						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -464,8 +444,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA4284.htm">«FRAME_Terminator» Un/Loading Zone Operator</a><br />
-						FRAME_Terminator «component of» 
+						<a href="../../EA3/EA1/EA1982.htm">«FRAME_High_Level_Data_Flow» to-bridge_and_tunnel_outputs </a><br />
+						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -487,8 +467,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1986.htm">«FRAME_High_Level_Data_Flow» to-pscs_outputs </a><br />
-						FRAME_High_Level_Data_Flow «OUT» 
+						<a href="EA4232.htm">«FRAME_Terminator» Parking Operator</a><br />
+						FRAME_Terminator «component of» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -510,8 +490,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA4273.htm">«FRAME_Terminator» Bridge Operator</a><br />
-						FRAME_Terminator «component of» 
+						<a href="../../EA3/EA1/EA1987.htm">«FRAME_High_Level_Data_Flow» to-psef_outputs </a><br />
+						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -533,7 +513,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA4276.htm">«FRAME_Terminator» Emergency Operator</a><br />
+						<a href="EA4231.htm">«FRAME_Terminator» On-Demand Service Operator</a><br />
 						FRAME_Terminator «component of» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -556,7 +536,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1984.htm">«FRAME_High_Level_Data_Flow» to-mt_outputs </a><br />
+						<a href="../../EA3/EA1/EA1977.htm">«FRAME_High_Level_Data_Flow» To Operator </a><br />
 						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -579,8 +559,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1987.htm">«FRAME_High_Level_Data_Flow» to-psef_outputs </a><br />
-						FRAME_High_Level_Data_Flow «OUT» 
+						<a href="EA4238.htm">«FRAME_Terminator» Un/Loading Zone Operator</a><br />
+						FRAME_Terminator «component of» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -602,7 +582,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1985.htm">«FRAME_High_Level_Data_Flow» to-pepf_outputs </a><br />
+						<a href="../../EA3/EA1/EA1988.htm">«FRAME_High_Level_Data_Flow» to-ptja_outputs </a><br />
 						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -625,7 +605,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA4275.htm">«FRAME_Terminator» Electronic Payments Operator</a><br />
+						<a href="EA4235.htm">«FRAME_Terminator» Road Network Operator</a><br />
 						FRAME_Terminator «component of» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -648,7 +628,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA4278.htm">«FRAME_Terminator» Parking Operator</a><br />
+						<a href="EA4237.htm">«FRAME_Terminator» Tunnel Operator</a><br />
 						FRAME_Terminator «component of» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -671,7 +651,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA4280.htm">«FRAME_Terminator» Road Maintenance Operator</a><br />
+						<a href="EA4233.htm">«FRAME_Terminator» Public Transport Operator</a><br />
 						FRAME_Terminator «component of» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -694,8 +674,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1983.htm">«FRAME_High_Level_Data_Flow» to-mpto_outputs </a><br />
-						FRAME_High_Level_Data_Flow «OUT» 
+						<a href="EA4230.htm">«FRAME_Terminator» Emergency Operator</a><br />
+						FRAME_Terminator «component of» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -717,8 +697,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA4274.htm">«FRAME_Terminator» Communications Operator</a><br />
-						FRAME_Terminator «component of» 
+						<a href="../../EA3/EA1/EA1985.htm">«FRAME_High_Level_Data_Flow» to-pepf_outputs </a><br />
+						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -740,8 +720,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1988.htm">«FRAME_High_Level_Data_Flow» to-ptja_outputs </a><br />
-						FRAME_High_Level_Data_Flow «OUT» 
+						<a href="EA4227.htm">«FRAME_Terminator» Bridge Operator</a><br />
+						FRAME_Terminator «component of» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -763,7 +743,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA4282.htm">«FRAME_Terminator» Traveller Information Operator</a><br />
+						<a href="EA4228.htm">«FRAME_Terminator» Communications Operator</a><br />
 						FRAME_Terminator «component of» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -786,8 +766,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA4277.htm">«FRAME_Terminator» On-Demand Service Operator</a><br />
-						FRAME_Terminator «component of» 
+						<a href="../../EA3/EA1/EA1983.htm">«FRAME_High_Level_Data_Flow» to-mpto_outputs </a><br />
+						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -809,8 +789,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA4279.htm">«FRAME_Terminator» Public Transport Operator</a><br />
-						FRAME_Terminator «component of» 
+						<a href="../../EA3/EA1/EA1986.htm">«FRAME_High_Level_Data_Flow» to-pscs_outputs </a><br />
+						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -825,6 +805,52 @@
 					<td class="TableRowBottomDashed"  colspan="3">
 						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink24100" /></button>Details:
 							<div id="detailsDIVLink24100" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="EA4229.htm">«FRAME_Terminator» Electronic Payments Operator</a><br />
+						FRAME_Terminator «component of» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink24101" /></button>Details:
+							<div id="detailsDIVLink24101" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="EA4236.htm">«FRAME_Terminator» Traveller Information Operator</a><br />
+						FRAME_Terminator «component of» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink24102" /></button>Details:
+							<div id="detailsDIVLink24102" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>

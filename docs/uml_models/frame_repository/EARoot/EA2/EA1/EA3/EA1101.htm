@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -93,32 +119,32 @@
 					</td>
 					<td class="contentcell"><div class="PageBody">
 	<div class="diagram_image"> 
-<img src="EA1102.png" usemap="#EA1102" border="0" />
+<img src="EA1102.png" usemap="#EA1102" width="537" height="473" border="0" />
 
 <MAP NAME="EA1102">
-<area shape="rect" coords="498,437,513,452" href="../../EA3/EA2/EA3164.htm" target="_self">
-<area shape="rect" coords="366,309,464,479" href="EA1233.htm" target="_self">
-<area shape="rect" coords="371,15,467,129" href="EA1234.htm" target="_self">
-<area shape="rect" coords="366,587,464,693" href="EA1235.htm" target="_self">
-<area shape="rect" coords="498,386,513,401" href="../../EA3/EA2/EA3166.htm" target="_self">
-<area shape="rect" coords="416,536,431,551" href="../../EA3/EA2/EA3165.htm" target="_self">
-<area shape="rect" coords="498,360,513,375" href="../../EA3/EA2/EA3167.htm" target="_self">
-<area shape="rect" coords="438,258,453,273" href="../../EA3/EA2/EA3162.htm" target="_self">
-<area shape="rect" coords="498,411,513,426" href="../../EA3/EA2/EA3163.htm" target="_self">
-<area shape="rect" coords="321,416,336,431" href="../../EA3/EA2/EA3035.htm" target="_self">
-<area shape="rect" coords="500,603,515,618" href="../../EA3/EA2/EA2836.htm" target="_self">
-<area shape="rect" coords="386,167,401,182" href="../../EA3/EA2/EA2880.htm" target="_self">
-<area shape="rect" coords="321,357,336,372" href="../../EA3/EA2/EA2052.htm" target="_self">
-<area shape="rect" coords="498,336,513,351" href="../../EA3/EA2/EA3800.htm" target="_self">
-<area shape="rect" coords="500,651,515,666" href="../../EA3/EA2/EA3861.htm" target="_self">
-<area shape="rect" coords="321,444,336,459" href="../../EA3/EA2/EA3231.htm" target="_self">
-<area shape="rect" coords="324,83,339,98" href="../../EA3/EA2/EA2324.htm" target="_self">
-<area shape="rect" coords="321,387,336,402" href="../../EA3/EA2/EA2048.htm" target="_self">
-<area shape="rect" coords="321,329,336,344" href="../../EA3/EA2/EA2421.htm" target="_self">
-<area shape="rect" coords="324,41,339,56" href="../../EA3/EA2/EA2323.htm" target="_self">
-<area shape="rect" coords="503,26,518,41" href="../../EA3/EA2/EA4065.htm" target="_self">
-<area shape="rect" coords="503,68,518,83" href="../../EA3/EA2/EA4066.htm" target="_self">
-<area shape="rect" coords="413,221,428,236" href="../../EA3/EA2/EA3161.htm" target="_self">
+<area shape="rect" coords="996,873,1026,903" href="../../EA3/EA2/EA3164.htm" target="_self">
+<area shape="rect" coords="732,618,927,957" href="EA1233.htm" target="_self">
+<area shape="rect" coords="741,30,933,258" href="EA1234.htm" target="_self">
+<area shape="rect" coords="732,1173,927,1386" href="EA1235.htm" target="_self">
+<area shape="rect" coords="996,771,1026,801" href="../../EA3/EA2/EA3166.htm" target="_self">
+<area shape="rect" coords="831,1071,861,1101" href="../../EA3/EA2/EA3165.htm" target="_self">
+<area shape="rect" coords="996,720,1026,750" href="../../EA3/EA2/EA3167.htm" target="_self">
+<area shape="rect" coords="876,516,906,546" href="../../EA3/EA2/EA3162.htm" target="_self">
+<area shape="rect" coords="996,822,1026,852" href="../../EA3/EA2/EA3163.htm" target="_self">
+<area shape="rect" coords="642,831,672,861" href="../../EA3/EA2/EA3035.htm" target="_self">
+<area shape="rect" coords="999,1206,1029,1236" href="../../EA3/EA2/EA2836.htm" target="_self">
+<area shape="rect" coords="771,333,801,363" href="../../EA3/EA2/EA2880.htm" target="_self">
+<area shape="rect" coords="642,714,672,744" href="../../EA3/EA2/EA2052.htm" target="_self">
+<area shape="rect" coords="996,672,1026,702" href="../../EA3/EA2/EA3800.htm" target="_self">
+<area shape="rect" coords="999,1302,1029,1332" href="../../EA3/EA2/EA3861.htm" target="_self">
+<area shape="rect" coords="642,888,672,918" href="../../EA3/EA2/EA3231.htm" target="_self">
+<area shape="rect" coords="648,165,678,195" href="../../EA3/EA2/EA2324.htm" target="_self">
+<area shape="rect" coords="642,774,672,804" href="../../EA3/EA2/EA2048.htm" target="_self">
+<area shape="rect" coords="642,657,672,687" href="../../EA3/EA2/EA2421.htm" target="_self">
+<area shape="rect" coords="648,81,678,111" href="../../EA3/EA2/EA2323.htm" target="_self">
+<area shape="rect" coords="1005,51,1035,81" href="../../EA3/EA2/EA4065.htm" target="_self">
+<area shape="rect" coords="1005,135,1035,165" href="../../EA3/EA2/EA4066.htm" target="_self">
+<area shape="rect" coords="825,441,855,471" href="../../EA3/EA2/EA3161.htm" target="_self">
 </MAP>
  </div>
 	<div class="ObjectTitle">DFD F3.1.7 Provide Traffic Management for Tunnels : Logical diagram</div>

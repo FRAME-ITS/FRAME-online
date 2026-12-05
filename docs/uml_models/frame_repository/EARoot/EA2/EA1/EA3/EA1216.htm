@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -97,7 +123,7 @@
 		</tr>
 		<tr>
 			<td class="ObjectDetailsTopic">Modified:</td>
-			<td class="ObjectDetailsValue">08.09.2021 11:24:33</td>
+			<td class="ObjectDetailsValue">29.09.2024 1:04:39</td>
 		</tr>
 		<tr style="height: 10px"><td colspan="2"></td></tr>
 		<tr>
@@ -106,15 +132,15 @@
 		</tr>
 		<tr id="proj00" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
-			<td class="ObjectDetailsValue">Update after transfer</td>
+			<td class="ObjectDetailsValue">bures</td>
 		</tr>
 		<tr id="proj01" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
-			<td class="ObjectDetailsValue">5.0</td>
+			<td class="ObjectDetailsValue"></td>
 		</tr>
 		<tr id="proj02" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Phase:</td>
-			<td class="ObjectDetailsValue">1.0</td>
+			<td class="ObjectDetailsValue"></td>
 		</tr>
 		<tr id="proj03" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Status:</td>
@@ -146,10 +172,10 @@
 		</tr>
 		<tr id="adv01" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Appears In:</td>
-			<td class="ObjectDetailsValue">Content Consumer View, SSTP Function Allocation, Content Provider View, 02 NAP Functional View, 02 NAP Functional View with data exchange, 03 NAP Organisational View, 04 NAP Physical View, <a href="EA1123.htm">Functional Tree of F3.6 Operate National Access Point</a>, <a href="EA1121.htm">DFD F3.6 Operate National Access Point</a>, 04 NAP Physical View with data exchange, 05 NAP Communication View  with data exchange, 05 NAP Communication View</td>
+			<td class="ObjectDetailsValue">SSTP Function Allocation, <a href="EA1123.htm">Functional Tree of F3.6 Operate National Access Point</a>, <a href="EA1121.htm">DFD F3.6 Operate National Access Point</a></td>
 		</tr>
 	</table>
-	<div class="ObjectDetailsNotes">This Function shall be capable of providing the following facilities:&lt;br/&gt;&lt;br/&gt;(1) The ability to receive and process support requests by any existing or potential Content Provider or Content Consumer.&lt;br/&gt;(2) The ability to respond to user support requests adequately at least in a form of first-level support.&lt;br/&gt;(3) The ability to consult other NAP roles for issues which cannot be responded with the own knowledge.&lt;br/&gt;</div>
+	<div class="ObjectDetailsNotes">This Function shall be capable of providing the following facilities: &lt;br/&gt;&lt;br/&gt;(1) The ability to receive and process support requests from any existing or potential NAP Content Provider or NAP Content Consumer. &lt;br/&gt;(2) The ability to respond to user support requests adequately at least in a form of first-level support. &lt;br/&gt;(3) The ability to consult other NAP roles for issues which cannot be responded with the own knowledge. &lt;br/&gt;(4) The ability to manage issues and log the issue resolution for later use by NAP Users or by an Auditing entity &lt;br/&gt;&lt;br/&gt;NOTE: this could be done via a ticketing system &lt;br/&gt;&lt;br/&gt;=========== &lt;br/&gt;&lt;br/&gt;TODO: &lt;br/&gt;&lt;br/&gt;- managing and ticketing call for the data store an Issue data store shall be created &lt;br/&gt;- the Auditing entity, i.e. NB is not mentioned anywhere, they shall be created as new terminator in NAP Actors &lt;br/&gt;- NAP Roles are mentioned in the text of the function, it must be clear who this is. &lt;br/&gt;- IMPORTANT: reduce number of dataflows by just addressing all NAP users at once by their higher-level terminator &lt;br/&gt;- IMPORTANT: who is the NAP User? Where do we have it specified? Different for NAP Actor?&#160;&#160;&lt;br/&gt;</div>
 
 	<div class="TableGroup" id="TableGroup">
 		<ul class="ItemTitle">
@@ -168,8 +194,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1241.htm">«FRAME_High_Level_Function» F3.6 Operate National Access Point</a><br />
-						FRAME_High_Level_Function «componentof» 
+						<a href="../../EA3/EA2/EA3994.htm">«FRAME_Low_Level_Data_Flow» tnap.cp-support_response</a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -182,8 +208,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink6611" /></button>Details:
-							<div id="detailsDIVLink6611" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink6630" /></button>Details:
+							<div id="detailsDIVLink6630" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -205,8 +231,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink6612" /></button>Details:
-							<div id="detailsDIVLink6612" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink6631" /></button>Details:
+							<div id="detailsDIVLink6631" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -214,8 +240,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3994.htm">«FRAME_Low_Level_Data_Flow» tnap.cp-support_response</a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="EA1241.htm">«FRAME_High_Level_Function» F3.6 Operate National Access Point</a><br />
+						FRAME_High_Level_Function «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -228,8 +254,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink6613" /></button>Details:
-							<div id="detailsDIVLink6613" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink6632" /></button>Details:
+							<div id="detailsDIVLink6632" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -261,8 +287,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink6614" /></button>Details:
-							<div id="detailsDIVLink6614" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink6633" /></button>Details:
+							<div id="detailsDIVLink6633" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -284,8 +310,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink6615" /></button>Details:
-							<div id="detailsDIVLink6615" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink6634" /></button>Details:
+							<div id="detailsDIVLink6634" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -314,8 +340,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="6">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement6616" /></button>Details:
-							<div id="detailsDIVRequirement6616" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement6635" /></button>Details:
+							<div id="detailsDIVRequirement6635" class="DetailsDiv" >
 							<div class="ObjectDetailsNotes">(a) continuously monitor for the receipt of either of the input data flows;&lt;br/&gt;(b) depending on the source and content of the data flow received in (a), assemble the data objects that will enable an appropriate response to be provided;&lt;br/&gt;(c) put the data objects assembled in (b) into a data flow that can be sent to the originator of the data flow received in (s).&lt;br/&gt;</div>
 
 							</div>
@@ -360,7 +386,7 @@
 					<td width="40%" class="TableRow" valign="top">&nbsp;</td>
 				</tr>
 				<tr>
-					<td width="30%" class="TableRow" valign="top">Support (ticket) application</td>
+					<td width="30%" class="TableRow" valign="top">Service Provider NAP Application</td>
 					<td width="10%" class="TableRow" valign="top">Object</td>
 					<td width="10%" class="TableRow" valign="top">Usage</td>
 					<td width="10%" class="TableRow" valign="top">From</td>
@@ -368,13 +394,6 @@
 				</tr>
 				<tr>
 					<td width="30%" class="TableRow" valign="top">NAP Content Provider Application</td>
-					<td width="10%" class="TableRow" valign="top">Object</td>
-					<td width="10%" class="TableRow" valign="top">Usage</td>
-					<td width="10%" class="TableRow" valign="top">From</td>
-					<td width="40%" class="TableRow" valign="top">&nbsp;</td>
-				</tr>
-				<tr>
-					<td width="30%" class="TableRow" valign="top">Service Provider NAP Application</td>
 					<td width="10%" class="TableRow" valign="top">Object</td>
 					<td width="10%" class="TableRow" valign="top">Usage</td>
 					<td width="10%" class="TableRow" valign="top">From</td>

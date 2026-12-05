@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -146,7 +172,7 @@
 		</tr>
 		<tr id="adv01" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Appears In:</td>
-			<td class="ObjectDetailsValue">DFD F9 Provide Support for Cooperative Systems, <a href="../../EA1/EA4/EA1251.htm">DFD F4  Manage Public Transport Operations</a>, <a href="../../EA1/EA4/EA1255.htm">DFD F4.1  Monitor PT fleet</a>, <a href="../../EA1/EA9/EA1518.htm">DFD F9 Provide Support for Cooperative Systems</a>, <a href="../../EA1/EA9/EA1524.htm">DFD F9.2 Provide Flexible Lane Allocation</a></td>
+			<td class="ObjectDetailsValue"><a href="../../EA1/EA4/EA1251.htm">DFD F4  Manage Public Transport Operations</a>, <a href="../../EA1/EA4/EA1255.htm">DFD F4.1  Monitor PT fleet</a>, <a href="../../EA1/EA9/EA1518.htm">DFD F9 Provide Support for Cooperative Systems</a>, <a href="../../EA1/EA9/EA1524.htm">DFD F9.2 Provide Flexible Lane Allocation</a>, DFD F9 Provide Support for Cooperative Systems</td>
 		</tr>
 	</table>
 	<div class="ObjectDetailsNotes">It contains data objects that provide the predicted arrival times of PT Vehicles at their next stops for use by functionality responsible for Bus Lane management in the Provide Support for Cooperative Systems Functional Area.&lt;br/&gt;</div>
@@ -166,6 +192,29 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA1/EA9/EA1556.htm">«FRAME_High_Level_Function» F9.2 Provide Access to Bus Lanes</a><br />
+						FRAME_High_Level_Function «OUT» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink18304" /></button>Details:
+							<div id="detailsDIVLink18304" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
 						<a href="../../EA1/EA9/EA1538.htm">«FRAME_Low_Level_Function» F9.2.3 Manage Bus Lane Use Data</a><br />
 						FRAME_Low_Level_Function «OUT» 
 					</td>
@@ -180,8 +229,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink18283" /></button>Details:
-							<div id="detailsDIVLink18283" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink18305" /></button>Details:
+							<div id="detailsDIVLink18305" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -203,31 +252,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink18284" /></button>Details:
-							<div id="detailsDIVLink18284" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA1/EA9/EA1556.htm">«FRAME_High_Level_Function» F9.2 Provide Access to Bus Lanes</a><br />
-						FRAME_High_Level_Function «OUT» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink18285" /></button>Details:
-							<div id="detailsDIVLink18285" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink18306" /></button>Details:
+							<div id="detailsDIVLink18306" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -245,7 +271,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA1/EA4/EA1280.htm">«FRAME_High_Level_Function» F4.1 Monitor PT fleet</a><br />
+						<a href="../../EA1/EA4/EA1285.htm">«FRAME_High_Level_Function» F4.1 Monitor PT fleet</a><br />
 						FRAME_High_Level_Function «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -259,8 +285,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink18286" /></button>Details:
-							<div id="detailsDIVLink18286" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink18307" /></button>Details:
+							<div id="detailsDIVLink18307" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -268,7 +294,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA1/EA4/EA1293.htm">«FRAME_Low_Level_Function» F4.1.6 Predict PT Vehicle Timings</a><br />
+						<a href="../../EA1/EA4/EA1298.htm">«FRAME_Low_Level_Function» F4.1.6 Predict PT Vehicle Timings</a><br />
 						FRAME_Low_Level_Function «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -282,8 +308,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink18287" /></button>Details:
-							<div id="detailsDIVLink18287" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink18308" /></button>Details:
+							<div id="detailsDIVLink18308" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>

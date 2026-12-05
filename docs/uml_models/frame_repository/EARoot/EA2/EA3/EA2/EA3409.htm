@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -146,7 +172,7 @@
 		</tr>
 		<tr id="adv01" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Appears In:</td>
-			<td class="ObjectDetailsValue">eCall Data Model, 02 eCall Functional View, eCall Interface Allocation, <a href="../../EA1/EA2/EA1049.htm">DFD F2.1.2 Manage Emergency Intervention</a>, <a href="../../EA1/EA2/EA1047.htm">DFD F2.1 Manage Emergencies</a>, <a href="../../EA1/EA2/EA1041.htm">DFD F2.1.11 Manage eCall Messages</a></td>
+			<td class="ObjectDetailsValue">02 eCall Functional View, eCall Data Model, eCall Interface Allocation, <a href="../../EA1/EA2/EA1049.htm">DFD F2.1.2 Manage Emergency Intervention</a>, <a href="../../EA1/EA2/EA1047.htm">DFD F2.1 Manage Emergencies</a>, <a href="../../EA1/EA2/EA1041.htm">DFD F2.1.11 Manage eCall Messages</a></td>
 		</tr>
 	</table>
 	<div class="ObjectDetailsNotes">It contains data objects about the Host Vehicle when it has initiated an e Call and will contain the following pieces of data:&lt;br/&gt;- the last two locations of the Host Vehicle&lt;br/&gt;- the level of confidence in the final Host Vehicle location data&lt;br/&gt;- the direction in which the Host Vehicle was travelling&lt;br/&gt;- method of eCall activation, i.e. manual or automatic (air bag)&lt;br/&gt;- Vehicle Identification Number (VIN) for the Host Vehicle&lt;br/&gt;- Number of passengers (how many seat belts fastened) in the Host Vehicle&lt;br/&gt;- Fuel type of the Host Vehicle, e.g. petrol, diesel, hybrid or electric&lt;br/&gt;- Is it a &quot;test&quot; eCall as part of Vehicle fitness checks?&lt;br/&gt;</div>
@@ -167,52 +193,6 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						«FRAME_Physical_Data_Flow» redirected eCall MSD<br />
-						Interface &nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink20984" /></button>Details:
-							<div id="detailsDIVLink20984" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA1/EA2/EA1069.htm">«FRAME_Low_Level_Function» F2.1.2.1 Identify and Classify Emergencies</a><br />
-						FRAME_Low_Level_Function «OUT» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink20985" /></button>Details:
-							<div id="detailsDIVLink20985" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
 						<a href="../../EA1/EA2/EA1055.htm">«FRAME_High_Level_Function» F2.1 Manage Emergencies</a><br />
 						FRAME_High_Level_Function «OUT» 
 					</td>
@@ -227,8 +207,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink20986" /></button>Details:
-							<div id="detailsDIVLink20986" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink21001" /></button>Details:
+							<div id="detailsDIVLink21001" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -250,8 +230,54 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink20987" /></button>Details:
-							<div id="detailsDIVLink20987" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink21002" /></button>Details:
+							<div id="detailsDIVLink21002" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA1/EA2/EA1069.htm">«FRAME_Low_Level_Function» F2.1.2.1 Identify and Classify Emergencies</a><br />
+						FRAME_Low_Level_Function «OUT» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink21003" /></button>Details:
+							<div id="detailsDIVLink21003" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						«FRAME_Physical_Data_Flow» redirected eCall MSD<br />
+						Interface &nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink21004" /></button>Details:
+							<div id="detailsDIVLink21004" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -269,29 +295,6 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA1/EA2/EA1060.htm">«FRAME_Low_Level_Function» F2.1.11.1 Manage eCall Message Transmission</a><br />
-						FRAME_Low_Level_Function «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink20988" /></button>Details:
-							<div id="detailsDIVLink20988" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
 						<a href="../../EA1/EA5/EA1384.htm">«FRAME_High_Level_Function» F5.11 Provide Driver Monitoring and eCall</a><br />
 						FRAME_High_Level_Function «IN» 
 					</td>
@@ -306,8 +309,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink20989" /></button>Details:
-							<div id="detailsDIVLink20989" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink21005" /></button>Details:
+							<div id="detailsDIVLink21005" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -329,8 +332,31 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink20990" /></button>Details:
-							<div id="detailsDIVLink20990" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink21006" /></button>Details:
+							<div id="detailsDIVLink21006" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA1/EA2/EA1060.htm">«FRAME_Low_Level_Function» F2.1.11.1 Manage eCall Message Transmission</a><br />
+						FRAME_Low_Level_Function «IN» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink21007" /></button>Details:
+							<div id="detailsDIVLink21007" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>

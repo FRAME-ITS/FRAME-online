@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -167,31 +193,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1149.htm">«FRAME_High_Level_Function» F3.1.2 Provide Inter-urban Traffic Management</a><br />
-						FRAME_High_Level_Function «componentof» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink5795" /></button>Details:
-							<div id="detailsDIVLink5795" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA615.htm">«FRAME_User_Need» 9.11.1.6</a><br />
-						FRAME_User_Need «belongsto» 
+						<a href="../../EA3/EA2/EA3023.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_traffic_data_for_demand </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -213,7 +216,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2926.htm">«FRAME_Low_Level_Data_Flow» mt_current_inter-urban_traffic_conditions </a><br />
+						<a href="../../EA3/EA2/EA3045.htm">«FRAME_Low_Level_Data_Flow» mt_load_inter-urban_traffic_data </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -236,8 +239,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3022.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_to_urban_traffic_data_transfers </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="EA1149.htm">«FRAME_High_Level_Function» F3.1.2 Provide Inter-urban Traffic Management</a><br />
+						FRAME_High_Level_Function «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -259,7 +262,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3025.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_traffic_data_for_incidents </a><br />
+						<a href="../../EA3/EA2/EA4075.htm">«FRAME_Low_Level_Data_Flow» tors.iutms-inter-urban_data_updates </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -282,7 +285,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3045.htm">«FRAME_Low_Level_Data_Flow» mt_load_inter-urban_traffic_data </a><br />
+						<a href="../../EA3/EA2/EA2754.htm">«FRAME_Low_Level_Data_Flow» mt.mffo_historic_intre-urban_traffic_data</a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -305,7 +308,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3030.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_traffic_maintenance_conditions </a><br />
+						<a href="../../EA3/EA2/EA2980.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_data_for_traffic_predictions </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -351,7 +354,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3122.htm">«FRAME_Low_Level_Data_Flow» mt_requested_current_inter-urban_traffic_data </a><br />
+						<a href="../../EA3/EA2/EA3022.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_to_urban_traffic_data_transfers </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -397,7 +400,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA4075.htm">«FRAME_Low_Level_Data_Flow» tors.iutms-inter-urban_data_updates </a><br />
+						<a href="../../EA3/EA2/EA3122.htm">«FRAME_Low_Level_Data_Flow» mt_requested_current_inter-urban_traffic_data </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -420,7 +423,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2754.htm">«FRAME_Low_Level_Data_Flow» mt.mffo_historic_intre-urban_traffic_data</a><br />
+						<a href="../../EA3/EA2/EA3025.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_traffic_data_for_incidents </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -443,7 +446,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3023.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_traffic_data_for_demand </a><br />
+						<a href="../../EA3/EA2/EA3030.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_traffic_maintenance_conditions </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -466,7 +469,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3006.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_road_use_data </a><br />
+						<a href="../../EA3/EA2/EA2926.htm">«FRAME_Low_Level_Data_Flow» mt_current_inter-urban_traffic_conditions </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -489,8 +492,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2980.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_data_for_traffic_predictions </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="../../../EA1/EA518.htm">«FRAME_User_Need» 9.11.1.6</a><br />
+						FRAME_User_Need «belongsto» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -510,20 +513,10 @@
 						</div>
 					</td>
 				</tr>
-
-			</table>
-		</div>
-		<div class="ItemBody" id="AssociationsFromTable">
-			<table class="Table ea_table">
-				<tr>
-					<td width="40%" class="TableHeading">Element</td>
-					<td width="30%" class="TableHeading">Source Role</td>
-					<td width="30%" class="TableHeading">Target Role</td>
-				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2333.htm">«FRAME_Low_Level_Data_Flow» fors.iutms-inter-urban_data_updates </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../EA3/EA2/EA3006.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_road_use_data </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -543,9 +536,19 @@
 						</div>
 					</td>
 				</tr>
+
+			</table>
+		</div>
+		<div class="ItemBody" id="AssociationsFromTable">
+			<table class="Table ea_table">
+				<tr>
+					<td width="40%" class="TableHeading">Element</td>
+					<td width="30%" class="TableHeading">Source Role</td>
+					<td width="30%" class="TableHeading">Target Role</td>
+				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA765.htm">«FRAME_User_Need» 7.4.1.16</a><br />
+						<a href="../../../EA1/EA689.htm">«FRAME_User_Need» 7.4.1.14</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -568,7 +571,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA885.htm">«FRAME_User_Need» 7.6.2.5</a><br />
+						<a href="../../../EA1/EA557.htm">«FRAME_User_Need» 7.6.2.5</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -591,7 +594,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA448.htm">«FRAME_User_Need» 7.1.0.8</a><br />
+						<a href="../../../EA1/EA349.htm">«FRAME_User_Need» 7.1.0.6</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -614,7 +617,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3106.htm">«FRAME_Low_Level_Data_Flow» mt_request_current_inter-urban_traffic_data </a><br />
+						<a href="../../EA3/EA2/EA3145.htm">«FRAME_Low_Level_Data_Flow» mt_service_area_occupancy_for_store </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -637,8 +640,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2129.htm">«FRAME_Low_Level_Data_Flow» fesp.mcp-inter-urban_network_journey_time_data </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../../EA1/EA556.htm">«FRAME_User_Need» 7.6.2.4</a><br />
+						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -660,8 +663,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA415.htm">«FRAME_User_Need» 7.5.1.7</a><br />
-						FRAME_User_Need «Servedby» 
+						<a href="../../EA3/EA2/EA3701.htm">«FRAME_Low_Level_Data_Flow» ptja.mt_inter-urban_road_use_data_from_trip </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -683,7 +686,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA172.htm">«FRAME_User_Need» 7.1.2.3</a><br />
+						<a href="../../../EA1/EA406.htm">«FRAME_User_Need» 7.1.5.7</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -706,8 +709,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA764.htm">«FRAME_User_Need» 7.4.1.15</a><br />
-						FRAME_User_Need «Servedby» 
+						<a href="../../EA3/EA2/EA3013.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_static_data_for_traffic_conditions </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -729,8 +732,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA763.htm">«FRAME_User_Need» 7.4.1.14</a><br />
-						FRAME_User_Need «Servedby» 
+						<a href="../../EA3/EA2/EA3106.htm">«FRAME_Low_Level_Data_Flow» mt_request_current_inter-urban_traffic_data </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -752,7 +755,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3097.htm">«FRAME_Low_Level_Data_Flow» mt_read_inter-urban_traffic_data </a><br />
+						<a href="../../EA3/EA2/EA3218.htm">«FRAME_Low_Level_Data_Flow» mt_urban_to_inter-urban_traffic_data_transfers </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -775,8 +778,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA891.htm">«FRAME_User_Need» 2.1.4.2</a><br />
-						FRAME_User_Need «Servedby» 
+						<a href="../../EA3/EA2/EA2908.htm">«FRAME_Low_Level_Data_Flow» mt_collected_inter-urban_vehicle_data </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -798,7 +801,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA760.htm">«FRAME_User_Need» 7.4.1.11</a><br />
+						<a href="../../../EA1/EA350.htm">«FRAME_User_Need» 7.1.0.7</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -821,8 +824,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA736.htm">«FRAME_User_Need» 2.1.2.3</a><br />
-						FRAME_User_Need «Servedby» 
+						<a href="../../EA3/EA2/EA3458.htm">«FRAME_Low_Level_Data_Flow» pshvs.mt_inter-urban_road_use_data_from_trip </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -844,8 +847,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA446.htm">«FRAME_User_Need» 7.1.0.6</a><br />
-						FRAME_User_Need «Servedby» 
+						<a href="../../EA3/EA2/EA3097.htm">«FRAME_Low_Level_Data_Flow» mt_read_inter-urban_traffic_data </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -867,8 +870,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2908.htm">«FRAME_Low_Level_Data_Flow» mt_collected_inter-urban_vehicle_data </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../../EA1/EA691.htm">«FRAME_User_Need» 7.4.1.16</a><br />
+						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -890,8 +893,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3152.htm">«FRAME_Low_Level_Data_Flow» mt_service_area_status_for_store </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../../EA1/EA210.htm">«FRAME_User_Need» 7.6.4.1</a><br />
+						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -913,7 +916,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2907.htm">«FRAME_Low_Level_Data_Flow» mt_collected_inter-urban_traffic_data </a><br />
+						<a href="../../EA3/EA2/EA2129.htm">«FRAME_Low_Level_Data_Flow» fesp.mcp-inter-urban_network_journey_time_data </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -936,8 +939,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA176.htm">«FRAME_User_Need» 7.1.2.7</a><br />
-						FRAME_User_Need «Servedby» 
+						<a href="../../EA3/EA2/EA3240.htm">«FRAME_Low_Level_Data_Flow» pepf.mt_inter-urban_infra_usage_info </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -959,7 +962,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3029.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_traffic_long-term_prediction_data </a><br />
+						<a href="../../EA3/EA2/EA2907.htm">«FRAME_Low_Level_Data_Flow» mt_collected_inter-urban_traffic_data </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -982,7 +985,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA291.htm">«FRAME_User_Need» 7.6.4.1</a><br />
+						<a href="../../../EA1/EA318.htm">«FRAME_User_Need» 7.5.1.7</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -1005,7 +1008,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3240.htm">«FRAME_Low_Level_Data_Flow» pepf.mt_inter-urban_infra_usage_info </a><br />
+						<a href="../../EA3/EA2/EA3153.htm">«FRAME_Low_Level_Data_Flow» mt_short_&_medium_predicted_inter-urban_traffic </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -1028,8 +1031,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3153.htm">«FRAME_Low_Level_Data_Flow» mt_short_&_medium_predicted_inter-urban_traffic </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../../EA1/EA662.htm">«FRAME_User_Need» 2.1.2.3</a><br />
+						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1051,7 +1054,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA503.htm">«FRAME_User_Need» 7.1.5.7</a><br />
+						<a href="../../../EA1/EA314.htm">«FRAME_User_Need» 7.5.1.3</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -1074,8 +1077,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA890.htm">«FRAME_User_Need» 2.1.4.1</a><br />
-						FRAME_User_Need «Servedby» 
+						<a href="../../EA3/EA2/EA3152.htm">«FRAME_Low_Level_Data_Flow» mt_service_area_status_for_store </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1097,7 +1100,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA441.htm">«FRAME_User_Need» 7.1.0.13</a><br />
+						<a href="../../../EA1/EA563.htm">«FRAME_User_Need» 2.1.4.2</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -1120,8 +1123,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3701.htm">«FRAME_Low_Level_Data_Flow» ptja.mt_inter-urban_road_use_data_from_trip </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../../EA1/EA690.htm">«FRAME_User_Need» 7.4.1.15</a><br />
+						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1143,7 +1146,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA471.htm">«FRAME_User_Need» 6.1.1.4</a><br />
+						<a href="../../../EA1/EA344.htm">«FRAME_User_Need» 7.1.0.13</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -1166,7 +1169,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3458.htm">«FRAME_Low_Level_Data_Flow» pshvs.mt_inter-urban_road_use_data_from_trip </a><br />
+						<a href="../../EA3/EA2/EA3029.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_traffic_long-term_prediction_data </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -1189,7 +1192,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA170.htm">«FRAME_User_Need» 7.1.2.1</a><br />
+						<a href="../../../EA1/EA351.htm">«FRAME_User_Need» 7.1.0.8</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -1212,8 +1215,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3145.htm">«FRAME_Low_Level_Data_Flow» mt_service_area_occupancy_for_store </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../../EA1/EA374.htm">«FRAME_User_Need» 6.1.1.4</a><br />
+						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1235,7 +1238,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA447.htm">«FRAME_User_Need» 7.1.0.7</a><br />
+						<a href="../../../EA1/EA95.htm">«FRAME_User_Need» 7.1.2.7</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -1258,8 +1261,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3218.htm">«FRAME_Low_Level_Data_Flow» mt_urban_to_inter-urban_traffic_data_transfers </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../../EA1/EA562.htm">«FRAME_User_Need» 2.1.4.1</a><br />
+						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1281,7 +1284,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA411.htm">«FRAME_User_Need» 7.5.1.3</a><br />
+						<a href="../../../EA1/EA686.htm">«FRAME_User_Need» 7.4.1.11</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -1304,7 +1307,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA880.htm">«FRAME_User_Need» 7.6.2.14</a><br />
+						<a href="../../../EA1/EA552.htm">«FRAME_User_Need» 7.6.2.14</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -1327,8 +1330,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA630.htm">«FRAME_User_Need» 2.1.1.3</a><br />
-						FRAME_User_Need «Servedby» 
+						<a href="../../EA3/EA2/EA2333.htm">«FRAME_Low_Level_Data_Flow» fors.iutms-inter-urban_data_updates </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1350,7 +1353,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA884.htm">«FRAME_User_Need» 7.6.2.4</a><br />
+						<a href="../../../EA1/EA533.htm">«FRAME_User_Need» 2.1.1.3</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -1373,8 +1376,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3013.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_static_data_for_traffic_conditions </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../../EA1/EA89.htm">«FRAME_User_Need» 7.1.2.1</a><br />
+						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1389,6 +1392,29 @@
 					<td class="TableRowBottomDashed"  colspan="3">
 						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink5847" /></button>Details:
 							<div id="detailsDIVLink5847" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../../EA1/EA91.htm">«FRAME_User_Need» 7.1.2.3</a><br />
+						FRAME_User_Need «Servedby» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink5848" /></button>Details:
+							<div id="detailsDIVLink5848" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -1417,8 +1443,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="6">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement5848" /></button>Details:
-							<div id="detailsDIVRequirement5848" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement5849" /></button>Details:
+							<div id="detailsDIVRequirement5849" class="DetailsDiv" >
 							<div class="ObjectDetailsNotes">(a) continuously monitor for receipt of any of the input data flows;&lt;br/&gt;(b) when any of the data flows containing data about traffic using the inter-urban road network is received, process the data, applying data fusion where the data relates to the same part of the road network;&lt;br/&gt;(c) use the data received in the inter-urban static data for traffic conditions data flow to determine the location and characteristics of the part of the inter-urban road network to which the received data applies;&lt;br/&gt;(d) convert the contents of data flow containing inter-urban infrastructure usage data into actual traffic flows and apply it to the correct part(s) of the inter-urban road network;&lt;br/&gt;(e) load the results of (b) to (d) into the store of Inter-urban Traffic Data, to provide the current traffic flow data and fusing it with data already in the store to provide a coherent set of historic traffic data for the inter-urban network;&lt;br/&gt;(f) also use the results of (b) to (d) to provide traffic data for other inter-urban traffic management systems;&lt;br/&gt;(g) analyse the results of (b) to (d) to determine where traffic queues are present and from use successive collections of data to determine the speed of propagation of the tail end of the queue;&lt;br/&gt;(h) use the data received in the inter-urban static data for traffic conditions data flow to determine the locations of the queues;&lt;br/&gt;(i) send the results of (g) and (h) to the output warnings to the driver in the vehicle functionality;&lt;br/&gt;(j) analyse the results of (b) to (d) to determine the current journey time for each segment of the inter-urban road network and store it in the store of Inter-urban Traffic Data, fusing it with similar data already in the store to provide a coherent historical record of journey times;&lt;br/&gt;(k) use the results of (b) to (d) and (j) to provide the output data flows containing current traffic data that shall be sent directly to other functionality and to the function for transmission to other entities and functionality in other functional areas;&lt;br/&gt;(l) periodically read the journey times from the store of Inter-urban Traffic Data and use them to update the default inter-urban road segment journey times using the default inter-urban journey time update data flow;&lt;br/&gt;(m) when the inter-urban data updates data flow is received in (a) from other inter-urban traffic systems, store it in its own part of the store of Inter-urban Traffic Data to provide a coherent historical record of inter-urban traffic data in other relevant geographic areas;&lt;br/&gt;(n) when the urban to inter-urban traffic data transfer data flow is received in (a), store it in its own part of the store of Inter-urban Traffic Data to provide a coherent historical record of urban traffic data in relevant urban areas;&lt;br/&gt;(o) when the data flow containing inter-urban traffic predicted data is received in (a), store it in its own part of the store of Inter-urban Traffic Data and delete any data that is no longer predicted, i.e. the time for which it is predicted in now current or in the past;&lt;br/&gt;(p) when the data flow containing service area occupancy data is received in (a) store its contents in the service area part of the store of Inter-urban Traffic Data to provide a coherent historical record of service area use;&lt;br/&gt;(q) when the data flow containing journey times from a cellular communications network provider is received, filter the data to remove travel times that are not between locations in the inter-urban road network, e.g. for pedestrian routes and the urban road network and check for consistency, i.e. does it fit with other data for road vehicles, or is it perhaps a cyclist;&lt;br/&gt;(r) add the data that does pass the tests in (q) to the store of journey times in the store of Inter-urban Traffic Data;&lt;br/&gt;(s) when the data flow containing the request current inter-urban traffic data is received, collect the requested data from the Store of Inter-urban Traffic Data and send it to the Predict Short &amp; Long Term Inter-urban Traffic function in the data flow containing requested current inter-urban traffic data;&lt;br/&gt;(t) as a result of (s) continuously monitor for receipt of the short &amp; medium predicted inter-urban traffic data flow(u) when the data flow in (t) is received, load its contents in the store of Inter-urban Traffic Data.&lt;br/&gt;</div>
 
 							</div>

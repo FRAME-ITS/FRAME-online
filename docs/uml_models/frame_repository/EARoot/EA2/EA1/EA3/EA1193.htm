@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -167,30 +193,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3138.htm">«FRAME_Low_Level_Data_Flow» mt_run_demand_strategy_simulation</a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink6231" /></button>Details:
-							<div id="detailsDIVLink6231" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA4141.htm">«FRAME_Low_Level_Data_Flow» ttp-requested_demand_data_output </a><br />
+						<a href="../../EA3/EA2/EA4140.htm">«FRAME_Low_Level_Data_Flow» ttp-new_demand_strategy </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -213,7 +216,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3139.htm">«FRAME_Low_Level_Data_Flow» mt_run_strategy_effectiveness_analysis</a><br />
+						<a href="../../EA3/EA2/EA3138.htm">«FRAME_Low_Level_Data_Flow» mt_run_demand_strategy_simulation</a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -236,7 +239,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3112.htm">«FRAME_Low_Level_Data_Flow» mt_request_demand_strategies</a><br />
+						<a href="../../EA3/EA2/EA2923.htm">«FRAME_Low_Level_Data_Flow» mt_create_new_demend_strategy</a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -259,7 +262,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA4138.htm">«FRAME_Low_Level_Data_Flow» ttp-demand_strategy_simulation_results </a><br />
+						<a href="../../EA3/EA2/EA4141.htm">«FRAME_Low_Level_Data_Flow» ttp-requested_demand_data_output </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -305,8 +308,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1238.htm">«FRAME_High_Level_Function» F3.3 Manage Demand</a><br />
-						FRAME_High_Level_Function «componentof» 
+						<a href="../../EA3/EA2/EA3112.htm">«FRAME_Low_Level_Data_Flow» mt_request_demand_strategies</a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -328,7 +331,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2923.htm">«FRAME_Low_Level_Data_Flow» mt_create_new_demend_strategy</a><br />
+						<a href="../../EA3/EA2/EA3139.htm">«FRAME_Low_Level_Data_Flow» mt_run_strategy_effectiveness_analysis</a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -351,8 +354,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA4140.htm">«FRAME_Low_Level_Data_Flow» ttp-new_demand_strategy </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="EA1238.htm">«FRAME_High_Level_Function» F3.3 Manage Demand</a><br />
+						FRAME_High_Level_Function «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -372,20 +375,10 @@
 						</div>
 					</td>
 				</tr>
-
-			</table>
-		</div>
-		<div class="ItemBody" id="AssociationsFromTable">
-			<table class="Table ea_table">
-				<tr>
-					<td width="40%" class="TableHeading">Element</td>
-					<td width="30%" class="TableHeading">Source Role</td>
-					<td width="30%" class="TableHeading">Target Role</td>
-				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3156.htm">«FRAME_Low_Level_Data_Flow» mt_strategy_effectiveness_results</a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../EA3/EA2/EA4138.htm">«FRAME_Low_Level_Data_Flow» ttp-demand_strategy_simulation_results </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -405,9 +398,19 @@
 						</div>
 					</td>
 				</tr>
+
+			</table>
+		</div>
+		<div class="ItemBody" id="AssociationsFromTable">
+			<table class="Table ea_table">
+				<tr>
+					<td width="40%" class="TableHeading">Element</td>
+					<td width="30%" class="TableHeading">Source Role</td>
+					<td width="30%" class="TableHeading">Target Role</td>
+				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2944.htm">«FRAME_Low_Level_Data_Flow» mt_demand_strategy_simulation_results</a><br />
+						<a href="../../EA3/EA2/EA2402.htm">«FRAME_Low_Level_Data_Flow» ftp-request_demand_strategy_analysis </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -430,7 +433,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2400.htm">«FRAME_Low_Level_Data_Flow» ftp-request_demand_data_output </a><br />
+						<a href="../../EA3/EA2/EA2403.htm">«FRAME_Low_Level_Data_Flow» ftp-request_new_demand_strategy </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -453,7 +456,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2924.htm">«FRAME_Low_Level_Data_Flow» mt_created_new_demand_strategy</a><br />
+						<a href="../../EA3/EA2/EA2944.htm">«FRAME_Low_Level_Data_Flow» mt_demand_strategy_simulation_results</a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -476,7 +479,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2401.htm">«FRAME_Low_Level_Data_Flow» ftp-request_demand_strataegy_simulation </a><br />
+						<a href="../../EA3/EA2/EA3131.htm">«FRAME_Low_Level_Data_Flow» mt_response_to_demand_strategy_request</a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -499,7 +502,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2402.htm">«FRAME_Low_Level_Data_Flow» ftp-request_demand_strategy_analysis </a><br />
+						<a href="../../EA3/EA2/EA2924.htm">«FRAME_Low_Level_Data_Flow» mt_created_new_demand_strategy</a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -522,7 +525,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3131.htm">«FRAME_Low_Level_Data_Flow» mt_response_to_demand_strategy_request</a><br />
+						<a href="../../EA3/EA2/EA2400.htm">«FRAME_Low_Level_Data_Flow» ftp-request_demand_data_output </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -545,7 +548,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2403.htm">«FRAME_Low_Level_Data_Flow» ftp-request_new_demand_strategy </a><br />
+						<a href="../../EA3/EA2/EA2401.htm">«FRAME_Low_Level_Data_Flow» ftp-request_demand_strataegy_simulation </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -561,6 +564,29 @@
 					<td class="TableRowBottomDashed"  colspan="3">
 						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink6247" /></button>Details:
 							<div id="detailsDIVLink6247" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA3/EA2/EA3156.htm">«FRAME_Low_Level_Data_Flow» mt_strategy_effectiveness_results</a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink6248" /></button>Details:
+							<div id="detailsDIVLink6248" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -589,8 +615,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="6">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement6248" /></button>Details:
-							<div id="detailsDIVRequirement6248" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement6249" /></button>Details:
+							<div id="detailsDIVRequirement6249" class="DetailsDiv" >
 							<div class="ObjectDetailsNotes">(a) continuously monitor for the arrival of any of the data flows from the transport planner;&lt;br/&gt;(b) when any of the data flows in (a) is received, process its contents and send the appropriate request data flow to its destination function;&lt;br/&gt;(c) wait for the data flow containing the response to (b) to arrive;&lt;br/&gt;(d) when the response data flow in (c) arrives output its contents to the transport planner in the appropriate output data flow.&lt;br/&gt;</div>
 
 							</div>

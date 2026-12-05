@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -92,31 +118,31 @@
 					</td>
 					<td class="contentcell"><div class="PageBody">
 	<div class="diagram_image"> 
-<img src="EA1325.png" usemap="#EA1325" border="0" />
+<img src="EA1325.png" usemap="#EA1325" width="813" height="548" border="0" />
 
 <MAP NAME="EA1325">
-<area shape="rect" coords="750,708,885,806" href="EA1358.htm" target="_self">
-<area shape="rect" coords="1068,380,1205,474" href="EA1392.htm" target="_self">
-<area shape="rect" coords="908,545,1041,645" href="EA1382.htm" target="_self">
-<area shape="rect" coords="590,383,725,491" href="EA1390.htm" target="_self">
-<area shape="rect" coords="1038,708,1175,806" href="EA1356.htm" target="_self">
-<area shape="rect" coords="894,708,1031,806" href="EA1357.htm" target="_self">
-<area shape="rect" coords="359,189,494,282" href="EA1386.htm" target="_self">
-<area shape="rect" coords="519,189,657,293" href="EA1387.htm" target="_self">
-<area shape="rect" coords="159,710,294,807" href="EA1362.htm" target="_self">
-<area shape="rect" coords="603,710,740,807" href="EA1359.htm" target="_self">
-<area shape="rect" coords="453,710,591,807" href="EA1360.htm" target="_self">
-<area shape="rect" coords="911,380,1046,474" href="EA1393.htm" target="_self">
-<area shape="rect" coords="692,189,827,288" href="EA1388.htm" target="_self">
-<area shape="rect" coords="476,15,612,108" href="EA1326.htm" target="_self">
-<area shape="rect" coords="306,710,443,807" href="EA1361.htm" target="_self">
-<area shape="rect" coords="747,545,884,623" href="EA1381.htm" target="_self">
-<area shape="rect" coords="755,380,888,467" href="EA1391.htm" target="_self">
-<area shape="rect" coords="864,189,999,282" href="EA1389.htm" target="_self">
-<area shape="rect" coords="1068,545,1205,645" href="EA1383.htm" target="_self">
-<area shape="rect" coords="192,191,327,293" href="EA1385.htm" target="_self">
-<area shape="rect" coords="15,710,150,797" href="EA1363.htm" target="_self">
-<area shape="rect" coords="24,191,159,284" href="EA1384.htm" target="_self">
+<area shape="rect" coords="1500,1416,1770,1611" href="EA1358.htm" target="_self">
+<area shape="rect" coords="2136,759,2409,948" href="EA1392.htm" target="_self">
+<area shape="rect" coords="1815,1089,2082,1290" href="EA1382.htm" target="_self">
+<area shape="rect" coords="1179,765,1449,981" href="EA1390.htm" target="_self">
+<area shape="rect" coords="2076,1416,2349,1611" href="EA1356.htm" target="_self">
+<area shape="rect" coords="1788,1416,2061,1611" href="EA1357.htm" target="_self">
+<area shape="rect" coords="717,378,987,564" href="EA1386.htm" target="_self">
+<area shape="rect" coords="1038,378,1314,585" href="EA1387.htm" target="_self">
+<area shape="rect" coords="318,1419,588,1614" href="EA1362.htm" target="_self">
+<area shape="rect" coords="1206,1419,1479,1614" href="EA1359.htm" target="_self">
+<area shape="rect" coords="906,1419,1182,1614" href="EA1360.htm" target="_self">
+<area shape="rect" coords="1821,759,2091,948" href="EA1393.htm" target="_self">
+<area shape="rect" coords="1383,378,1653,576" href="EA1388.htm" target="_self">
+<area shape="rect" coords="951,30,1224,216" href="EA1326.htm" target="_self">
+<area shape="rect" coords="612,1419,885,1614" href="EA1361.htm" target="_self">
+<area shape="rect" coords="1494,1089,1767,1245" href="EA1381.htm" target="_self">
+<area shape="rect" coords="1509,759,1776,933" href="EA1391.htm" target="_self">
+<area shape="rect" coords="1728,378,1998,564" href="EA1389.htm" target="_self">
+<area shape="rect" coords="2136,1089,2409,1290" href="EA1383.htm" target="_self">
+<area shape="rect" coords="384,381,654,585" href="EA1385.htm" target="_self">
+<area shape="rect" coords="30,1419,300,1593" href="EA1363.htm" target="_self">
+<area shape="rect" coords="48,381,318,567" href="EA1384.htm" target="_self">
 </MAP>
  </div>
 	<div class="ObjectTitle">Functional Tree of Area F5 - High-level Function F5.15 only : Logical diagram</div>

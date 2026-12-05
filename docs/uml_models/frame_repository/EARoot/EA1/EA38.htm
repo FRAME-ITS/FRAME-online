@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -91,27 +117,27 @@
 <li><img src="../../images/188.png" alt="Diagram"/> <a href="EA52.htm">User Need Group 7 Traffic Management - 7.4 C-ITS Traffic Safety</a></li>
 <li><img src="../../images/188.png" alt="Diagram"/> <a href="EA54.htm">User Need Group 7 Traffic Management - 7.5 C-ITS Traffic Efficiency</a></li>
 <li><img src="../../images/188.png" alt="Diagram"/> <a href="EA56.htm">User Need Group 7 Traffic Management - 7.6 C-ITS Vehicle Added and Other Services</a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA598.htm">7.1 Traffic Control</a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA599.htm">7.2 Incident Management</a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA600.htm">7.3 Demand Management</a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA601.htm">7.4 Cooperative Systems - Traffic Safety  </a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA602.htm">7.5 Cooperative Systems - Traffic Efficiency  </a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA603.htm">7.6 Cooperative Systems - Value-Added & Other Services  </a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA501.htm">7.1 Traffic Control</a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA502.htm">7.2 Incident Management</a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA503.htm">7.3 Demand Management</a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA504.htm">7.4 Cooperative Systems - Traffic Safety  </a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA505.htm">7.5 Cooperative Systems - Traffic Efficiency  </a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA506.htm">7.6 Cooperative Systems - Value-Added & Other Services  </a></li>
 </ul>
 
 					</td>
 					<td class="contentcell"><div class="PageBody">
 	<div class="diagram_image"> 
-<img src="EA39.png" usemap="#EA39" border="0" />
+<img src="EA39.png" usemap="#EA39" width="507" height="720" border="0" />
 
 <MAP NAME="EA39">
-<area shape="rect" coords="588,957,746,1065" href="EA603.htm" target="_self">
-<area shape="rect" coords="588,755,746,860" href="EA602.htm" target="_self">
-<area shape="rect" coords="585,567,743,672" href="EA601.htm" target="_self">
-<area shape="rect" coords="585,381,743,486" href="EA600.htm" target="_self">
-<area shape="rect" coords="585,194,743,299" href="EA599.htm" target="_self">
-<area shape="rect" coords="585,15,743,120" href="EA598.htm" target="_self">
-<area shape="rect" coords="15,513,173,618" href="EA65.htm" target="_self">
+<area shape="rect" coords="1176,1914,1491,2130" href="EA506.htm" target="_self">
+<area shape="rect" coords="1176,1509,1491,1719" href="EA505.htm" target="_self">
+<area shape="rect" coords="1170,1134,1485,1344" href="EA504.htm" target="_self">
+<area shape="rect" coords="1170,762,1485,972" href="EA503.htm" target="_self">
+<area shape="rect" coords="1170,387,1485,597" href="EA502.htm" target="_self">
+<area shape="rect" coords="1170,30,1485,240" href="EA501.htm" target="_self">
+<area shape="rect" coords="30,1026,345,1236" href="EA65.htm" target="_self">
 </MAP>
  </div>
 	<div class="ObjectTitle">User Need Group 7 Traffic Management - Topics : Requirements diagram</div>

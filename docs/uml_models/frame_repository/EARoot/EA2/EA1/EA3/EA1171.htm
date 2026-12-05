@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -167,30 +193,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1167.htm">«FRAME_High_Level_Function» F3.1.2.13 Manage Inter-urban Traffic Strategies</a><br />
-						FRAME_High_Level_Function «Componentof» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink5849" /></button>Details:
-							<div id="detailsDIVLink5849" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2998.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_operator_lane_override </a><br />
+						<a href="../../EA3/EA2/EA3068.htm">«FRAME_Low_Level_Data_Flow» mt_operator_inter-urban_management_request </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -213,7 +216,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA4049.htm">«FRAME_Low_Level_Data_Flow» to.rno-inter-urban_static_road_data </a><br />
+						<a href="../../EA3/EA2/EA3084.htm">«FRAME_Low_Level_Data_Flow» mt_planned_inter-urban_data_update </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -236,7 +239,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3068.htm">«FRAME_Low_Level_Data_Flow» mt_operator_inter-urban_management_request </a><br />
+						<a href="../../EA3/EA2/EA2998.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_operator_lane_override </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -259,7 +262,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3067.htm">«FRAME_Low_Level_Data_Flow» mt_operator_inter-urban_auxlane_check_response </a><br />
+						<a href="../../EA3/EA2/EA3070.htm">«FRAME_Low_Level_Data_Flow» mt_operator_inter-urban_road_static_data_request </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -282,7 +285,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3012.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_static_data_changes </a><br />
+						<a href="../../EA3/EA2/EA3067.htm">«FRAME_Low_Level_Data_Flow» mt_operator_inter-urban_auxlane_check_response </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -328,7 +331,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3070.htm">«FRAME_Low_Level_Data_Flow» mt_operator_inter-urban_road_static_data_request </a><br />
+						<a href="../../EA3/EA2/EA4050.htm">«FRAME_Low_Level_Data_Flow» to.rno-inter-urban_traffic_responses </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -351,7 +354,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3084.htm">«FRAME_Low_Level_Data_Flow» mt_planned_inter-urban_data_update </a><br />
+						<a href="../../EA3/EA2/EA4049.htm">«FRAME_Low_Level_Data_Flow» to.rno-inter-urban_static_road_data </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -374,7 +377,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA4050.htm">«FRAME_Low_Level_Data_Flow» to.rno-inter-urban_traffic_responses </a><br />
+						<a href="../../EA3/EA2/EA3012.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_static_data_changes </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -390,6 +393,29 @@
 					<td class="TableRowBottomDashed"  colspan="3">
 						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink5858" /></button>Details:
 							<div id="detailsDIVLink5858" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="EA1167.htm">«FRAME_High_Level_Function» F3.1.2.13 Manage Inter-urban Traffic Strategies</a><br />
+						FRAME_High_Level_Function «Componentof» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink5859" /></button>Details:
+							<div id="detailsDIVLink5859" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -421,29 +447,6 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink5859" /></button>Details:
-							<div id="detailsDIVLink5859" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3071.htm">«FRAME_Low_Level_Data_Flow» mt_operator_inter-urban_road_static_data_response </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
 						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink5860" /></button>Details:
 							<div id="detailsDIVLink5860" class="DetailsDiv" >
 							&nbsp;
@@ -453,7 +456,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3083.htm">«FRAME_Low_Level_Data_Flow» mt_planned_inter-urban_data_output </a><br />
+						<a href="../../EA3/EA2/EA2299.htm">«FRAME_Low_Level_Data_Flow» fo.rno-inter-urban_road_static_network_data </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -476,8 +479,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2299.htm">«FRAME_Low_Level_Data_Flow» fo.rno-inter-urban_road_static_network_data </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../../EA1/EA542.htm">«FRAME_User_Need» 7.4.3.5</a><br />
+						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -499,7 +502,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA807.htm">«FRAME_User_Need» 7.1.3.1</a><br />
+						<a href="../../../EA1/EA733.htm">«FRAME_User_Need» 7.1.3.1</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -522,8 +525,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA814.htm">«FRAME_User_Need» 7.1.3.8</a><br />
-						FRAME_User_Need «Servedby» 
+						<a href="../../EA3/EA2/EA3066.htm">«FRAME_Low_Level_Data_Flow» mt_operator_inter-urban_auxlane_check_request </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -545,8 +548,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA809.htm">«FRAME_User_Need» 7.1.3.3</a><br />
-						FRAME_User_Need «Servedby» 
+						<a href="../../EA3/EA2/EA3083.htm">«FRAME_Low_Level_Data_Flow» mt_planned_inter-urban_data_output </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -568,8 +571,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3066.htm">«FRAME_Low_Level_Data_Flow» mt_operator_inter-urban_auxlane_check_request </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../../EA1/EA737.htm">«FRAME_User_Need» 7.1.3.5</a><br />
+						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -591,7 +594,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA639.htm">«FRAME_User_Need» 7.4.3.5</a><br />
+						<a href="../../../EA1/EA735.htm">«FRAME_User_Need» 7.1.3.3</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -614,8 +617,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA811.htm">«FRAME_User_Need» 7.1.3.5</a><br />
-						FRAME_User_Need «Servedby» 
+						<a href="../../EA3/EA2/EA3069.htm">«FRAME_Low_Level_Data_Flow» mt_operator_inter-urban_management_response </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -637,8 +640,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3069.htm">«FRAME_Low_Level_Data_Flow» mt_operator_inter-urban_management_response </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../../EA1/EA740.htm">«FRAME_User_Need» 7.1.3.8</a><br />
+						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -660,7 +663,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA808.htm">«FRAME_User_Need» 7.1.3.2</a><br />
+						<a href="../../../EA1/EA734.htm">«FRAME_User_Need» 7.1.3.2</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -676,6 +679,29 @@
 					<td class="TableRowBottomDashed"  colspan="3">
 						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink5870" /></button>Details:
 							<div id="detailsDIVLink5870" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA3/EA2/EA3071.htm">«FRAME_Low_Level_Data_Flow» mt_operator_inter-urban_road_static_data_response </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink5871" /></button>Details:
+							<div id="detailsDIVLink5871" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -704,8 +730,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="6">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement5871" /></button>Details:
-							<div id="detailsDIVRequirement5871" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement5872" /></button>Details:
+							<div id="detailsDIVRequirement5872" class="DetailsDiv" >
 							<div class="ObjectDetailsNotes">(a) continuously monitor for receipt of the inter-urban road static network data and inter-urban traffic management commands data flows from the Road Network Operator plus the operator inter-urban auxlane check request data flow from the Manage Lanes in the Inter-urban Road Network function;&lt;br/&gt;(b) when the first data flow in (a) is received, check its contents and if it contains new and/or changes to the road network static data, send it to the Manage Inter-urban Static Road Data function in the inter-urban static data changes data flow;&lt;br/&gt;(c) if the contents of the data flow received in (b) contains a request for the current inter-urban road network static data, send this request to the Manage Inter-urban Static Road Data function in the inter-urban static data changes data flow;&lt;br/&gt;(d) as a result of (b) or (c), continuously monitor for receipt of the operator inter-urban road static data response data flow;&lt;br/&gt;(e) when the data flow in (d) is received, output its contents to the Road Network Operator in the data flow containing inter-urban static road data;&lt;br/&gt;(f) when the second data flow in (a) is received, check its contents and if they are an update, or a request for output, send them in the planned inter-urban data update data flow to the Manage Planned Inter-urban Strategy Changes function;&lt;br/&gt;(g) as a result of (f) continuously monitor for receipt of the planned inter-urban data output data flow;&lt;br/&gt;(h) when the data flow in (g) is received, output its contents to the Road Network Operator in the inter-urban traffic responses data flow;&lt;br/&gt;(i) if as a result of (f) the second data flow in (a) is found to contain command(s) for change(s) in the management of traffic, decide which function(s) should receive the commands;&lt;br/&gt;(j) if as a result of (i) the contents are a change to the current strategy, send the contents of the data flow in the operator inter-urban management request data flow to the Manage Inter-urban Traffic Commands &amp; Messages function;&lt;br/&gt;(k) if as a result of (i) the contents are other changes, send the contents of the data flow in either the inter-urban operator lane override data flow to the Manage Lanes in the Inter-urban Road Network function, or in the inter-urban road legal speeds data flow to the Manage Inter-urban Road Network Speeds &amp; Headways function;&lt;br/&gt;(l) as a result of (j) continuously monitor for the receipt of the operator inter-urban management response data flow and when it is received, output its contents to the Road Network Operator in the inter-urban traffic responses data flow;&lt;br/&gt;(m) if the third data flow in (a) is received, output its contents to the Road Network Operator in the inter-urban traffic responses data flow;&lt;br/&gt;(n) as a result of (m) continuously monitor for receipt of the inter-urban traffic management commands data flow from the Road Network Operator;&lt;br/&gt;(o) when the data flow in (n) is received, output its contents to the Manage Lanes in the Inter-urban Road Network function in the inter-urban auxlane check response data flow.&lt;br/&gt;</div>
 
 							</div>

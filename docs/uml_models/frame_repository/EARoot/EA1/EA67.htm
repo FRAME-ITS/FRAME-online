@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -85,9 +111,9 @@
 						<div class="projectBrowserTitle">Project: </div>
 						<ul>
 <li><img src="../../images/188.png" alt="Diagram"/> <a href="EA30.htm">User Need Group 9 Freight and Fleet Operations</a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA658.htm">9.5 Commercial Fleet Management</a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA659.htm">9.10 Provide Freight Transport Service</a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA660.htm">9.11 Manage Freight Transport Operations</a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA584.htm">9.5 Commercial Fleet Management</a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA585.htm">9.10 Provide Freight Transport Service</a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA586.htm">9.11 Manage Freight Transport Operations</a></li>
 </ul>
 
 					</td>
@@ -170,7 +196,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA660.htm">«FRAME_User_Need_Service» 9.11 Manage Freight Transport Operations</a><br />
+						<a href="EA585.htm">«FRAME_User_Need_Service» 9.10 Provide Freight Transport Service</a><br />
 						FRAME_User_Need_Service «belongsto» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -193,7 +219,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA659.htm">«FRAME_User_Need_Service» 9.10 Provide Freight Transport Service</a><br />
+						<a href="EA586.htm">«FRAME_User_Need_Service» 9.11 Manage Freight Transport Operations</a><br />
 						FRAME_User_Need_Service «belongsto» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -226,7 +252,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA658.htm">«FRAME_User_Need_Service» 9.5 Commercial Fleet Management</a><br />
+						<a href="EA584.htm">«FRAME_User_Need_Service» 9.5 Commercial Fleet Management</a><br />
 						FRAME_User_Need_Service «belongsto» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">

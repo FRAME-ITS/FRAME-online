@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -100,8 +126,8 @@
 <li><img src="../../../images/25.png" alt="Object"/> <a href="EA4299.htm">D3.12 Incident Strategies Data</a></li>
 <li><img src="../../../images/25.png" alt="Object"/> <a href="EA4300.htm">D3.13 Urban Traffic Data</a></li>
 <li><img src="../../../images/25.png" alt="Object"/> <a href="EA4301.htm">D3.14 Inter-urban Traffic Data</a></li>
-<li><img src="../../../images/25.png" alt="Object"/> <a href="EA4302.htm">D3.15 NAP Meta-Data</a></li>
-<li><img src="../../../images/25.png" alt="Object"/> <a href="EA4303.htm">D3.17 NAP Data Providers</a></li>
+<li><img src="../../../images/25.png" alt="Object"/> <a href="EA4302.htm">D3.15 NAP Metadata</a></li>
+<li><img src="../../../images/25.png" alt="Object"/> <a href="EA4303.htm">D3.17 NAP Users</a></li>
 <li><img src="../../../images/25.png" alt="Object"/> <a href="EA4304.htm">D3.3 Environmental Data</a></li>
 <li><img src="../../../images/25.png" alt="Object"/> <a href="EA4305.htm">D3.4 Incident Data</a></li>
 <li><img src="../../../images/25.png" alt="Object"/> <a href="EA4306.htm">D3.5 Demand Data</a></li>

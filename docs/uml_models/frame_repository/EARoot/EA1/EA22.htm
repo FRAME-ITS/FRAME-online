@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -85,28 +111,28 @@
 						<div class="projectBrowserTitle">Project: </div>
 						<ul>
 <li><img src="../../images/188.png" alt="Diagram"/> <a href="EA22.htm">User Need Group 3 Law Enforcement</a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA197.htm">3.1 Policing/Enforcing Traffic Regulations</a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA116.htm">3.1 Policing/Enforcing Traffic Regulations</a></li>
 </ul>
 
 					</td>
 					<td class="contentcell"><div class="PageBody">
 	<div class="diagram_image"> 
-<img src="EA23.png" usemap="#EA23" border="0" />
+<img src="EA23.png" usemap="#EA23" width="982" height="418" border="0" />
 
 <MAP NAME="EA23">
-<area shape="rect" coords="1175,507,1332,612" href="EA699.htm" target="_self">
-<area shape="rect" coords="1056,486,1214,591" href="EA698.htm" target="_self">
-<area shape="rect" coords="932,465,1089,570" href="EA697.htm" target="_self">
-<area shape="rect" coords="809,444,966,549" href="EA696.htm" target="_self">
-<area shape="rect" coords="1301,101,1458,206" href="EA247.htm" target="_self">
-<area shape="rect" coords="1175,80,1332,185" href="EA246.htm" target="_self">
-<area shape="rect" coords="1053,57,1211,162" href="EA245.htm" target="_self">
-<area shape="rect" coords="930,36,1088,141" href="EA244.htm" target="_self">
-<area shape="rect" coords="809,15,966,120" href="EA243.htm" target="_self">
-<area shape="rect" coords="564,501,722,606" href="EA208.htm" target="_self">
-<area shape="rect" coords="564,95,722,200" href="EA207.htm" target="_self">
-<area shape="rect" coords="312,338,470,443" href="EA197.htm" target="_self">
-<area shape="rect" coords="15,338,173,443" href="EA22.htm" target="_self">
+<area shape="rect" coords="2349,1014,2664,1224" href="EA625.htm" target="_self">
+<area shape="rect" coords="2112,972,2427,1182" href="EA624.htm" target="_self">
+<area shape="rect" coords="1863,930,2178,1140" href="EA623.htm" target="_self">
+<area shape="rect" coords="1617,888,1932,1098" href="EA622.htm" target="_self">
+<area shape="rect" coords="2601,201,2916,411" href="EA166.htm" target="_self">
+<area shape="rect" coords="2349,159,2664,369" href="EA165.htm" target="_self">
+<area shape="rect" coords="2106,114,2421,324" href="EA164.htm" target="_self">
+<area shape="rect" coords="1860,72,2175,282" href="EA163.htm" target="_self">
+<area shape="rect" coords="1617,30,1932,240" href="EA162.htm" target="_self">
+<area shape="rect" coords="1128,1002,1443,1212" href="EA127.htm" target="_self">
+<area shape="rect" coords="1128,189,1443,399" href="EA126.htm" target="_self">
+<area shape="rect" coords="624,675,939,885" href="EA116.htm" target="_self">
+<area shape="rect" coords="30,675,345,885" href="EA22.htm" target="_self">
 </MAP>
  </div>
 	<div class="ObjectTitle">User Need Group 3 Law Enforcement : Requirements diagram</div>
