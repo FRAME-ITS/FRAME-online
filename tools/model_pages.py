@@ -395,6 +395,7 @@ class Site:
                 out.append(f'{pad}- {label}: {page}')
         if self.terms:
             out.append(f'{ind}    - "Terminators":')
+            out.append(f'{ind}        - {base}/terminators/index.md')
             for t in self.term_tops():
                 add_term(t, 2)
         tops = sorted([n for n in self.un_nodes if len(n) == 1], key=lambda n: int(n[0]))
@@ -473,22 +474,35 @@ class Site:
             L += [f'## User Needs ({len(uns)})', '']
             L += self.table(['User Need', 'Text'], [[self.link(u, rel), first_sentence(clean(self.m.obj[u]['Note']), 200)] for u in uns])
         self.write(rel, '\n'.join(L))
+    def terminators_index(self):
+        """terminators/index: FRAME Context Diagram and the terminators at the top of the hierarchy."""
+        rel = 'terminators/index'
+        L = ['---', 'title: "Terminators"', '---', '', '# Terminators', '',
+             f'<small>FRAME {self.version} · the context of the system</small>', '']
+        ctx = self.diagram_named('FRAME Context Diagram')
+        if ctx:
+            L += self.image(ctx, rel)
+        L += ['Terminators are the people, systems and environment outside the system that exchange data with it. '
+              'A terminator can be divided into more specific ones; the mnemonic shows the hierarchy (e.g. esp > esp.b).', '']
+        tops = self.term_tops()
+        L += [f'## Terminators ({len(tops)})', '']
+        L += self.table(['Terminator', 'Description'], [[self.link(t, rel), first_sentence(clean(self.m.obj[t]['Note']), 220)] for t in tops])
+        self.write(rel, '\n'.join(L))
     def index(self):
         m = self.m
         L = ['---', f'title: "FRAME {self.version} – model"', '---', '', f'# FRAME {self.version} – browse the model', '',
              f'Generated from the model file of FRAME {self.version}. Every page has a stable address, e.g. '
              f'`functions/f3/1/1/14/` for F3.1.1.14, and the website search finds the elements.', '']
-        ctx = self.diagram_named('FRAME Context Diagram')
-        if ctx:
-            L += ['## Context', ''] + self.image(ctx, 'index')
+        dfd0 = next((d for d in self.m.dg.values() if '(DFD0)' in d['Name']), None)
+        if dfd0:
+            L += ['## Data flows between the Functional Areas (DFD0)', ''] + self.image(dfd0, 'index')
         if self.areas:
             L += ['!!! note "Prototype"', '', f'    Only the Functional Area(s) {", ".join(self.areas)} are generated so far.', '']
         L += ['## Functional Areas', '']
         for a in self.fa:
             L.append(f'- {self.link(a, "index.md")}')
         if self.terms:
-            L += ['', '## Terminators', '']
-            L += [f'- {self.link(t, "index.md")}' for t in self.term_tops()]
+            L += ['', '## Terminators', '', 'The context of the system: [Terminators](terminators/index.md).']
         cnt = collections.Counter(m.st(i) for i in self.selected)
         L += ['', '## Contents', '', '| Element type | Pages |', '|---|---|']
         L += [f'| {STEREO[k]} | {v} |' for k, v in sorted(cnt.items(), key=lambda kv: STEREO[kv[0]])]
@@ -512,6 +526,8 @@ class Site:
                 self.un_page(i)
         for n in self.un_nodes:
             self.un_node_page(n)
+        if self.terms:
+            self.terminators_index()
         self.index()
         return collections.Counter(self.m.st(i) for i in self.selected)
 
