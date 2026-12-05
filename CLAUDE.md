@@ -43,7 +43,8 @@ Read this first, then `MAINTAINING.md` (how the site and the model pages are bui
 5. **Licence:** the licence of FRAME content is being decided centrally (decision request FRAME-D3, voting until
    18.12.2026). Do not change `LICENSE` or licence statements until the decision is published.
 6. **Names of organisations / people** on the website only with their consent (open item: About page).
-7. Do not reintroduce removed things without asking: old WordPress pages are kept in `docs/unused/` (not in the menu).
+7. Do not reintroduce removed things without asking (e.g. the old WordPress pages, removed in December 2026;
+   they are in the git history).
 
 ## Typical tasks
 
@@ -98,6 +99,9 @@ Check a change on all areas (`--areas` empty), not only F3: about 3,400 pages, `
   ("F7 Provide…" vs "F1. Provide…"); ten terminators without a mnemonic; data store descriptions all start with the
   same sentence; terminator lists in descriptions lose their line breaks.
 - About page: names of the maintainer organisations (needs their consent).
+- Online HTML browsers (`docs/uml_models/`, EA HTML reports): Repository = release 5.2 (110 MB), Meta-model still 5.1.1.
+  After 5.3 decide whether to keep them next to the generated model pages; every replacement adds its size to the
+  git history.
 
 ## Environment notes (maintainer's Windows machine)
 
