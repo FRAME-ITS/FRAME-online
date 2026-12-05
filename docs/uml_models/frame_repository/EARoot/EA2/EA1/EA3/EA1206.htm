@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -167,30 +193,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3908.htm">«FRAME_Low_Level_Data_Flow» tesp.b-requested_incident_data </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink6447" /></button>Details:
-							<div id="detailsDIVLink6447" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3116.htm">«FRAME_Low_Level_Data_Flow» mt_request_incident_data</a><br />
+						<a href="../../EA3/EA2/EA3925.htm">«FRAME_Low_Level_Data_Flow» tesp.ttip-incident_strategy_information </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -213,8 +216,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1237.htm">«FRAME_High_Level_Function» F3.2 Manage Incidents</a><br />
-						FRAME_High_Level_Function «componentof» 
+						<a href="../../EA3/EA2/EA3104.htm">«FRAME_Low_Level_Data_Flow» mt_reqeust_incident_strategies_for_external</a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -236,7 +239,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3906.htm">«FRAME_Low_Level_Data_Flow» tesp.b-incident_strategy_information </a><br />
+						<a href="../../EA3/EA2/EA3908.htm">«FRAME_Low_Level_Data_Flow» tesp.b-requested_incident_data </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -259,7 +262,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3925.htm">«FRAME_Low_Level_Data_Flow» tesp.ttip-incident_strategy_information </a><br />
+						<a href="../../EA3/EA2/EA3116.htm">«FRAME_Low_Level_Data_Flow» mt_request_incident_data</a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -282,8 +285,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3104.htm">«FRAME_Low_Level_Data_Flow» mt_reqeust_incident_strategies_for_external</a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="EA1237.htm">«FRAME_High_Level_Function» F3.2 Manage Incidents</a><br />
+						FRAME_High_Level_Function «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -305,7 +308,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3927.htm">«FRAME_Low_Level_Data_Flow» tesp.ttip-requested_incident_data </a><br />
+						<a href="../../EA3/EA2/EA3906.htm">«FRAME_Low_Level_Data_Flow» tesp.b-incident_strategy_information </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -326,20 +329,10 @@
 						</div>
 					</td>
 				</tr>
-
-			</table>
-		</div>
-		<div class="ItemBody" id="AssociationsFromTable">
-			<table class="Table ea_table">
-				<tr>
-					<td width="40%" class="TableHeading">Element</td>
-					<td width="30%" class="TableHeading">Source Role</td>
-					<td width="30%" class="TableHeading">Target Role</td>
-				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2142.htm">«FRAME_Low_Level_Data_Flow» fesp.ttip-request_current_incident_strategies </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../EA3/EA2/EA3927.htm">«FRAME_Low_Level_Data_Flow» tesp.ttip-requested_incident_data </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -359,9 +352,19 @@
 						</div>
 					</td>
 				</tr>
+
+			</table>
+		</div>
+		<div class="ItemBody" id="AssociationsFromTable">
+			<table class="Table ea_table">
+				<tr>
+					<td width="40%" class="TableHeading">Element</td>
+					<td width="30%" class="TableHeading">Source Role</td>
+					<td width="30%" class="TableHeading">Target Role</td>
+				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA300.htm">«FRAME_User_Need» 7.2.0.3</a><br />
+						<a href="../../../EA1/EA377.htm">«FRAME_User_Need» 7.2.2.3</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -384,8 +387,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA298.htm">«FRAME_User_Need» 7.2.0.10</a><br />
-						FRAME_User_Need «Servedby» 
+						<a href="../../EA3/EA2/EA2101.htm">«FRAME_Low_Level_Data_Flow» fesp.b-request_current_incident_strategies </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -407,7 +410,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA474.htm">«FRAME_User_Need» 7.2.2.3</a><br />
+						<a href="../../../EA1/EA738.htm">«FRAME_User_Need» 7.1.3.6</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -430,7 +433,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA297.htm">«FRAME_User_Need» 7.2.0.1</a><br />
+						<a href="../../../EA1/EA219.htm">«FRAME_User_Need» 7.2.0.3</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -453,8 +456,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3127.htm">«FRAME_Low_Level_Data_Flow» mt_requested_incident_data</a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../../EA1/EA399.htm">«FRAME_User_Need» 7.2.5.2</a><br />
+						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -476,8 +479,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2966.htm">«FRAME_Low_Level_Data_Flow» mt_incident_strategy_for_external</a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../../EA1/EA217.htm">«FRAME_User_Need» 7.2.0.10</a><br />
+						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -499,7 +502,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2143.htm">«FRAME_Low_Level_Data_Flow» fesp.ttip-request_incident_data </a><br />
+						<a href="../../EA3/EA2/EA2142.htm">«FRAME_Low_Level_Data_Flow» fesp.ttip-request_current_incident_strategies </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -522,7 +525,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA299.htm">«FRAME_User_Need» 7.2.0.2</a><br />
+						<a href="../../../EA1/EA375.htm">«FRAME_User_Need» 7.2.2.1</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -545,7 +548,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2101.htm">«FRAME_Low_Level_Data_Flow» fesp.b-request_current_incident_strategies </a><br />
+						<a href="../../EA3/EA2/EA2102.htm">«FRAME_Low_Level_Data_Flow» fesp.b-request_incident_data </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -568,8 +571,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA472.htm">«FRAME_User_Need» 7.2.2.1</a><br />
-						FRAME_User_Need «Servedby» 
+						<a href="../../EA3/EA2/EA2143.htm">«FRAME_Low_Level_Data_Flow» fesp.ttip-request_incident_data </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -591,8 +594,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA496.htm">«FRAME_User_Need» 7.2.5.2</a><br />
-						FRAME_User_Need «Servedby» 
+						<a href="../../EA3/EA2/EA2966.htm">«FRAME_Low_Level_Data_Flow» mt_incident_strategy_for_external</a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -614,8 +617,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA812.htm">«FRAME_User_Need» 7.1.3.6</a><br />
-						FRAME_User_Need «Servedby» 
+						<a href="../../EA3/EA2/EA3127.htm">«FRAME_Low_Level_Data_Flow» mt_requested_incident_data</a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -637,7 +640,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA787.htm">«FRAME_User_Need» 7.4.1.36</a><br />
+						<a href="../../../EA1/EA216.htm">«FRAME_User_Need» 7.2.0.1</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -660,7 +663,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA884.htm">«FRAME_User_Need» 7.6.2.4</a><br />
+						<a href="../../../EA1/EA218.htm">«FRAME_User_Need» 7.2.0.2</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -683,8 +686,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2102.htm">«FRAME_Low_Level_Data_Flow» fesp.b-request_incident_data </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../../EA1/EA556.htm">«FRAME_User_Need» 7.6.2.4</a><br />
+						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -699,6 +702,29 @@
 					<td class="TableRowBottomDashed"  colspan="3">
 						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink6469" /></button>Details:
 							<div id="detailsDIVLink6469" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../../EA1/EA713.htm">«FRAME_User_Need» 7.4.1.36</a><br />
+						FRAME_User_Need «Servedby» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink6470" /></button>Details:
+							<div id="detailsDIVLink6470" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -727,8 +753,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="6">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement6470" /></button>Details:
-							<div id="detailsDIVRequirement6470" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement6471" /></button>Details:
+							<div id="detailsDIVRequirement6471" class="DetailsDiv" >
 							<div class="ObjectDetailsNotes">(a) continuously monitor for receipt of the fourth and/or fifth input trigger data flows:&lt;br/&gt;(b) when either of the data flows in (a) is received send the strategy for external data flow;&lt;br/&gt;(c) on completion of (b) continuously monitor for receipt of the incident strategy for externals data data flow:&lt;br/&gt;(d) when the data flow in (c) is received, send the fourth and/or fifth output data flows, depending on which data flows were received in (b);&lt;br/&gt;(e) continuously monitor for receipt of the third and/or sixth input trigger data flows;&lt;br/&gt;(f) on receipt of either or both of the data flows in (e), send the request incident data flow;&lt;br/&gt;(g) on completion of (f) continuously monitor for receipt of the requested incident data flow:&lt;br/&gt;(h) when the data flow in (g) has been received, send the third and/or fourth output data flows, depending on which data flows were received in (f).&lt;br/&gt;</div>
 
 							</div>

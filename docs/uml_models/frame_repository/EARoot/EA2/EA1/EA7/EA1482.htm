@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -167,7 +193,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3667.htm">«FRAME_Low_Level_Data_Flow» psle_instruction_notification_load</a><br />
+						<a href="../../EA3/EA2/EA3665.htm">«FRAME_Low_Level_Data_Flow» psle_check_instructions_results</a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -181,8 +207,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink11480" /></button>Details:
-							<div id="detailsDIVLink11480" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink11500" /></button>Details:
+							<div id="detailsDIVLink11500" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -204,8 +230,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink11481" /></button>Details:
-							<div id="detailsDIVLink11481" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink11501" /></button>Details:
+							<div id="detailsDIVLink11501" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -213,7 +239,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3665.htm">«FRAME_Low_Level_Data_Flow» psle_check_instructions_results</a><br />
+						<a href="../../EA3/EA2/EA3667.htm">«FRAME_Low_Level_Data_Flow» psle_instruction_notification_load</a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -227,8 +253,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink11482" /></button>Details:
-							<div id="detailsDIVLink11482" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink11502" /></button>Details:
+							<div id="detailsDIVLink11502" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -250,8 +276,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink11483" /></button>Details:
-							<div id="detailsDIVLink11483" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink11503" /></button>Details:
+							<div id="detailsDIVLink11503" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -269,29 +295,6 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3504.htm">«FRAME_Low_Level_Data_Flow» pshvs.psle_service_notification</a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink11484" /></button>Details:
-							<div id="detailsDIVLink11484" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
 						<a href="../../EA3/EA2/EA3668.htm">«FRAME_Low_Level_Data_Flow» psle_instruction_notification_read</a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
@@ -306,8 +309,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink11485" /></button>Details:
-							<div id="detailsDIVLink11485" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink11504" /></button>Details:
+							<div id="detailsDIVLink11504" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -329,8 +332,31 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink11486" /></button>Details:
-							<div id="detailsDIVLink11486" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink11505" /></button>Details:
+							<div id="detailsDIVLink11505" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA3/EA2/EA3504.htm">«FRAME_Low_Level_Data_Flow» pshvs.psle_service_notification</a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink11506" /></button>Details:
+							<div id="detailsDIVLink11506" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -359,8 +385,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="6">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement11487" /></button>Details:
-							<div id="detailsDIVRequirement11487" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement11507" /></button>Details:
+							<div id="detailsDIVRequirement11507" class="DetailsDiv" >
 							<div class="ObjectDetailsNotes">(a) continuously monitor for the receipt of the service acknowledgement data flow;&lt;br/&gt;(b) when the data flow in (a) is received, load its contents into the store of Instruction Notifications Data;&lt;br/&gt;(c) when the check instructions received data flow is received, check the store of Instruction Notifications Data to see if the vehicle was instructed to do something (lane use or speed) that would have caused a violation to be detected;&lt;br/&gt;(d) if the result of (c) is positive (an instruction was issued and is still valid) then return a positive indication in the check instructions results data flow to the Create File for use in Prosecution function.&lt;br/&gt;</div>
 
 							</div>

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-<title>F4.4.3 Control Vehicle Driving</title>
+<title>F4.1.14 Provide PT Passenger Vehicle Alarm Facility</title>
 <link href="../../../../css/ea.css" rel="stylesheet" type="text/css" />
 <script language="JavaScript" src="../../../../js/displayToc.js" type="text/javascript"></script>
 <script>
@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -64,12 +90,12 @@
 <div class="section group" >
 
 		<div class="col span_2_of_2 header_frame">
-			<h1> F4.4.3 Control Vehicle Driving </h1>
+			<h1> F4.1.14 Provide PT Passenger Vehicle Alarm Facility </h1>
 			<!-- <img class="header_image" src="../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
 			<img class="header_image" src="../../../../images/ea-banner.png" align="right" alt="Header Image" />
 		</div>
 		<div class="col span_2_of_2 breadcrumb_frame">
-			<p><a href="../../../EA3.htm">Frame Repository</a> / <a href="../../EA976.htm">Frame Functional View</a> / <a href="../EA985.htm">Functionality</a> / <a href="EA1269.htm">Functional Area F4 - Manage Public Transport Operations</a> / <a href="EA1270.htm">F4. Manage Public Transport Operations</a> / <a href="EA1283.htm">F4.4 Control PT Fleet</a> / <a href="EA1305.htm">F4.4.3 Control Vehicle Driving</a></p>
+			<p><a href="../../../EA3.htm">Frame Repository</a> / <a href="../../EA976.htm">Frame Functional View</a> / <a href="../EA985.htm">Functionality</a> / <a href="EA1269.htm">Functional Area F4 - Manage Public Transport Operations</a> / <a href="EA1270.htm">F4. Manage Public Transport Operations</a> / <a href="EA1285.htm">F4.1 Monitor PT fleet</a> / <a href="EA1305.htm">F4.1.14 Provide PT Passenger Vehicle Alarm Facility</a></p>
 		</div>
 			
 		<table class="contentmaintable">
@@ -84,20 +110,20 @@
 					<td class="indexcell">
 						<div class="projectBrowserTitle">Project: </div>
 						<ul>
-<a href="EA1283.htm">F4.4 Control PT Fleet</a></ul>
+<a href="EA1285.htm">F4.1 Monitor PT fleet</a></ul>
 
 					</td>
 					<td class="contentcell"><div class="pageHeader"></div>
 <div class="PageBody">
-	<span class="ObjectTitle">F4.4.3 Control Vehicle Driving  : Public  &lt;&lt;FRAME_Low_Level_Function&gt;&gt; FRAME_Low_Level_Function</span>
+	<span class="ObjectTitle">F4.1.14 Provide PT Passenger Vehicle Alarm Facility  : Public  &lt;&lt;FRAME_Low_Level_Function&gt;&gt; FRAME_Low_Level_Function</span>
 	<table border="0" class="ObjectDetails">
 		<tr>
 			<td width="15%" class="ObjectDetailsTopic">Created:</td>
-			<td width="85%" class="ObjectDetailsValue">24.10.2019 12:44:33</td>
+			<td width="85%" class="ObjectDetailsValue">24.10.2019 12:44:31</td>
 		</tr>
 		<tr>
 			<td class="ObjectDetailsTopic">Modified:</td>
-			<td class="ObjectDetailsValue">08.09.2021 11:24:41</td>
+			<td class="ObjectDetailsValue">08.09.2021 11:24:40</td>
 		</tr>
 		<tr style="height: 10px"><td colspan="2"></td></tr>
 		<tr>
@@ -142,14 +168,14 @@
 		</tr>
 		<tr id="adv00" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">UUID:</td>
-			<td class="ObjectDetailsValue">{22716786-7FB1-420c-BFBB-A9A994F3E2E1}</td>
+			<td class="ObjectDetailsValue">{CC5ED81F-A182-4b59-8725-CEF23BC2D321}</td>
 		</tr>
 		<tr id="adv01" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Appears In:</td>
-			<td class="ObjectDetailsValue"><a href="EA1261.htm">DFD F4.4  Control PT Fleet</a>, <a href="EA1253.htm">Functional Tree of Area F4 Manage Public Transport Operations</a></td>
+			<td class="ObjectDetailsValue"><a href="EA1253.htm">Functional Tree of Area F4 Manage Public Transport Operations</a>, <a href="EA1255.htm">DFD F4.1  Monitor PT fleet</a></td>
 		</tr>
 	</table>
-	<div class="ObjectDetailsNotes">This Function shall be capable of providing the following facilities:&lt;br/&gt;&lt;br/&gt;(1) The ability to convert the actions defined by the control strategies into commands to be acted upon directly by the controlled PT Vehicles or their Drivers.&lt;br/&gt;(2) The ability to control automatically driven PT Vehicles, if applicable and available.&lt;br/&gt;</div>
+	<div class="ObjectDetailsNotes">This Function shall be capable of providing the following facilities:&lt;br/&gt;&lt;br/&gt;(1) The ability to monitor for the receipt of alarms raised by PT Passengers on- board the PT Vehicle.&lt;br/&gt;(2) The ability to forward details of the alarms to the Monitor PT Vehicle functionality,&lt;br/&gt;(3) A suitable HMI through which the responses to alarms can be displayed to PT Passengers on- board the PT Vehicle.&lt;br/&gt;</div>
 
 	<div class="TableGroup" id="TableGroup">
 		<ul class="ItemTitle">
@@ -167,7 +193,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA4165.htm">«FRAME_Low_Level_Data_Flow» tv.ptv-commands </a><br />
+						<a href="../../EA3/EA2/EA4121.htm">«FRAME_Low_Level_Data_Flow» tt.ptp-passenger_emergency_response </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -181,8 +207,54 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink8385" /></button>Details:
-							<div id="detailsDIVLink8385" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink8454" /></button>Details:
+							<div id="detailsDIVLink8454" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="EA1285.htm">«FRAME_High_Level_Function» F4.1 Monitor PT fleet</a><br />
+						FRAME_High_Level_Function «componentof» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink8455" /></button>Details:
+							<div id="detailsDIVLink8455" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA3/EA2/EA2666.htm">«FRAME_Low_Level_Data_Flow» mpto_passenger_alarm_raised</a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink8456" /></button>Details:
+							<div id="detailsDIVLink8456" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -204,77 +276,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink8386" /></button>Details:
-							<div id="detailsDIVLink8386" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3891.htm">«FRAME_Low_Level_Data_Flow» td.ptd-commands </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink8387" /></button>Details:
-							<div id="detailsDIVLink8387" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2682.htm">«FRAME_Low_Level_Data_Flow» mpto_PT_vehicle_data</a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink8388" /></button>Details:
-							<div id="detailsDIVLink8388" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1283.htm">«FRAME_High_Level_Function» F4.4 Control PT Fleet</a><br />
-						FRAME_High_Level_Function «componentof» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink8389" /></button>Details:
-							<div id="detailsDIVLink8389" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink8457" /></button>Details:
+							<div id="detailsDIVLink8457" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -292,7 +295,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2084.htm">«FRAME_Low_Level_Data_Flow» fd.ptd-control_feedbk </a><br />
+						<a href="../../EA3/EA2/EA2375.htm">«FRAME_Low_Level_Data_Flow» ft.ptp-passenger_emergency </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -306,8 +309,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink8390" /></button>Details:
-							<div id="detailsDIVLink8390" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink8458" /></button>Details:
+							<div id="detailsDIVLink8458" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -315,30 +318,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2467.htm">«FRAME_Low_Level_Data_Flow» fv.ptv-control_feedbk </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink8391" /></button>Details:
-							<div id="detailsDIVLink8391" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA933.htm">«FRAME_User_Need» 10.1.0.1</a><br />
+						<a href="../../../EA1/EA144.htm">«FRAME_User_Need» 10.5.0.1</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -352,8 +332,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink8392" /></button>Details:
-							<div id="detailsDIVLink8392" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink8459" /></button>Details:
+							<div id="detailsDIVLink8459" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -361,7 +341,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2615.htm">«FRAME_Low_Level_Data_Flow» mpto_control_strategy </a><br />
+						<a href="../../EA3/EA2/EA2665.htm">«FRAME_Low_Level_Data_Flow» mpto_passenger_alarm_acknowledgement</a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -375,8 +355,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink8393" /></button>Details:
-							<div id="detailsDIVLink8393" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink8460" /></button>Details:
+							<div id="detailsDIVLink8460" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -405,9 +385,9 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="6">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement8394" /></button>Details:
-							<div id="detailsDIVRequirement8394" class="DetailsDiv" >
-							<div class="ObjectDetailsNotes">(a) continuously monitor for the arrival of control strategy to be implemented in the control strategy data flow;&lt;br/&gt;(b) transforms the strategy in a co-ordinated set of commands to PT vehicles and/or PT drivers and output them using the relevant data flows;&lt;br/&gt;(c) continuously monitor for the arrival of feedback through the control feedback data flows;&lt;br/&gt;(d) when the data flows in (c) arrive, send the data that they contain to the Optimise PT Fleet Control function in the data flow containing PT vehicle data.&lt;br/&gt;</div>
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement8461" /></button>Details:
+							<div id="detailsDIVRequirement8461" class="DetailsDiv" >
+							<div class="ObjectDetailsNotes">(a) continuously monitor for receipt of the passenger emergency data flow;&lt;br/&gt;(b) when the data flow in (a) is received, check for authenticity and if OK, output the details to the Monitor PT Vehicle Status function using the passenger alarm raised data flow;&lt;br/&gt;(c) as a result of (b), continuously monitor for receipt of the passenger alarm acknowledgement data flow;&lt;br/&gt;(d) when the data flow in (c) is received, output its contents to the PT Passengers in the passenger emergency response data flow.&lt;br/&gt;</div>
 
 							</div>
 						</div>

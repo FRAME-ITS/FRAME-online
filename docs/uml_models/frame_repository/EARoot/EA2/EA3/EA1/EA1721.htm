@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -146,7 +172,7 @@
 		</tr>
 		<tr id="adv01" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Appears In:</td>
-			<td class="ObjectDetailsValue">DFD F9 Provide Support for Cooperative Systems, <a href="../../EA1/EA9/EA1518.htm">DFD F9 Provide Support for Cooperative Systems</a></td>
+			<td class="ObjectDetailsValue"><a href="../../EA1/EA9/EA1518.htm">DFD F9 Provide Support for Cooperative Systems</a>, DFD F9 Provide Support for Cooperative Systems</td>
 		</tr>
 	</table>
 	<div class="ObjectDetailsNotes">It contains input from Traffic from which data objects are created that provide an indication of the presence of a Freight Vehicle from which its identity can be determined as it approached a loading or unloading zone, or a holding zone to which the Freight Vehicle is being directed because the zone is not available at the requested date/time, or duration.&lt;br/&gt;</div>
@@ -166,8 +192,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA1/EA9/EA1559.htm">«FRAME_High_Level_Function» F9.5 Manage Urban Un/Loading Zones</a><br />
-						FRAME_High_Level_Function «OUT» 
+						<a href="EA1725.htm">«FRAME_High_Level_Data_Flow» ftrfc-pscs_inputs </a><br />
+						FRAME_High_Level_Data_Flow «Componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -180,8 +206,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink13833" /></button>Details:
-							<div id="detailsDIVLink13833" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink13861" /></button>Details:
+							<div id="detailsDIVLink13861" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -203,8 +229,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink13834" /></button>Details:
-							<div id="detailsDIVLink13834" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink13862" /></button>Details:
+							<div id="detailsDIVLink13862" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -212,8 +238,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1725.htm">«FRAME_High_Level_Data_Flow» ftrfc-pscs_inputs </a><br />
-						FRAME_High_Level_Data_Flow «Componentof» 
+						<a href="../../EA1/EA9/EA1559.htm">«FRAME_High_Level_Function» F9.5 Manage Urban Un/Loading Zones</a><br />
+						FRAME_High_Level_Function «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -226,8 +252,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink13835" /></button>Details:
-							<div id="detailsDIVLink13835" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink13863" /></button>Details:
+							<div id="detailsDIVLink13863" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -245,6 +271,29 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
+						<a href="../EA2/EA2410.htm">«FRAME_Low_Level_Data_Flow» ftrfc-freight_vehicle_identity_for_holding_zone </a><br />
+						FRAME_Low_Level_Data_Flow «Componentof» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink13864" /></button>Details:
+							<div id="detailsDIVLink13864" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
 						<a href="../EA2/EA2412.htm">«FRAME_Low_Level_Data_Flow» ftrfc-freight_vehicle_identity_for_un/loading_zone </a><br />
 						FRAME_Low_Level_Data_Flow «Componentof» 
 					</td>
@@ -259,8 +308,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink13836" /></button>Details:
-							<div id="detailsDIVLink13836" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink13865" /></button>Details:
+							<div id="detailsDIVLink13865" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -282,31 +331,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink13837" /></button>Details:
-							<div id="detailsDIVLink13837" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../EA2/EA2410.htm">«FRAME_Low_Level_Data_Flow» ftrfc-freight_vehicle_identity_for_holding_zone </a><br />
-						FRAME_Low_Level_Data_Flow «Componentof» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink13838" /></button>Details:
-							<div id="detailsDIVLink13838" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink13866" /></button>Details:
+							<div id="detailsDIVLink13866" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>

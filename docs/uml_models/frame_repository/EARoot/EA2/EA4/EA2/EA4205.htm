@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -84,8 +110,8 @@
 					<td class="indexcell">
 						<div class="projectBrowserTitle">Project: </div>
 						<ul>
-<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4261.htm">Road Maintenance Organisation</a></li>
-<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4260.htm">Public Transport Maintenance Organisation</a></li>
+<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4282.htm">Road Maintenance Organisation</a></li>
+<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4281.htm">Public Transport Maintenance Organisation</a></li>
 </ul>
 
 					</td>
@@ -168,29 +194,6 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1637.htm">«FRAME_High_Level_Data_Flow» fmo-pshvs_inputs </a><br />
-						FRAME_High_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink24045" /></button>Details:
-							<div id="detailsDIVLink24045" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
 						<a href="../../EA3/EA1/EA1635.htm">«FRAME_High_Level_Data_Flow» fmo-mpto_inputs </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
@@ -214,7 +217,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1687.htm">«FRAME_High_Level_Data_Flow» From Maintenance Organisation </a><br />
+						<a href="../../EA3/EA1/EA1637.htm">«FRAME_High_Level_Data_Flow» fmo-pshvs_inputs </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -237,7 +240,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1636.htm">«FRAME_High_Level_Data_Flow» fmo-mt_inputs </a><br />
+						<a href="../../EA3/EA1/EA1687.htm">«FRAME_High_Level_Data_Flow» From Maintenance Organisation </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -258,20 +261,10 @@
 						</div>
 					</td>
 				</tr>
-
-			</table>
-		</div>
-		<div class="ItemBody" id="AssociationsFromTable">
-			<table class="Table ea_table">
-				<tr>
-					<td width="40%" class="TableHeading">Element</td>
-					<td width="30%" class="TableHeading">Source Role</td>
-					<td width="30%" class="TableHeading">Target Role</td>
-				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1963.htm">«FRAME_High_Level_Data_Flow» tmo-mpto_outputs </a><br />
-						FRAME_High_Level_Data_Flow «OUT» 
+						<a href="../../EA3/EA1/EA1636.htm">«FRAME_High_Level_Data_Flow» fmo-mt_inputs </a><br />
+						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -291,10 +284,20 @@
 						</div>
 					</td>
 				</tr>
+
+			</table>
+		</div>
+		<div class="ItemBody" id="AssociationsFromTable">
+			<table class="Table ea_table">
+				<tr>
+					<td width="40%" class="TableHeading">Element</td>
+					<td width="30%" class="TableHeading">Source Role</td>
+					<td width="30%" class="TableHeading">Target Role</td>
+				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1964.htm">«FRAME_High_Level_Data_Flow» tmo-mt_outputs </a><br />
-						FRAME_High_Level_Data_Flow «OUT» 
+						<a href="EA4282.htm">«FRAME_Terminator» Road Maintenance Organisation</a><br />
+						FRAME_Terminator «component of» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -316,8 +319,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA4261.htm">«FRAME_Terminator» Road Maintenance Organisation</a><br />
-						FRAME_Terminator «component of» 
+						<a href="../../EA3/EA1/EA1964.htm">«FRAME_High_Level_Data_Flow» tmo-mt_outputs </a><br />
+						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -362,8 +365,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA4260.htm">«FRAME_Terminator» Public Transport Maintenance Organisation</a><br />
-						FRAME_Terminator «component of» 
+						<a href="../../EA3/EA1/EA1963.htm">«FRAME_High_Level_Data_Flow» tmo-mpto_outputs </a><br />
+						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -378,6 +381,29 @@
 					<td class="TableRowBottomDashed"  colspan="3">
 						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink24053" /></button>Details:
 							<div id="detailsDIVLink24053" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="EA4281.htm">«FRAME_Terminator» Public Transport Maintenance Organisation</a><br />
+						FRAME_Terminator «component of» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink24054" /></button>Details:
+							<div id="detailsDIVLink24054" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>

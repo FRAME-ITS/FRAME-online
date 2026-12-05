@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -92,23 +118,23 @@
 					</td>
 					<td class="contentcell"><div class="PageBody">
 	<div class="diagram_image"> 
-<img src="EA1416.png" usemap="#EA1416" border="0" />
+<img src="EA1416.png" usemap="#EA1416" width="506" height="414" border="0" />
 
 <MAP NAME="EA1416">
-<area shape="rect" coords="374,284,464,369" href="../../EA5/EA4325.htm" target="_self">
-<area shape="rect" coords="323,537,338,552" href="../../EA3/EA2/EA2319.htm" target="_self">
-<area shape="rect" coords="320,57,335,72" href="../../EA3/EA2/EA3721.htm" target="_self">
-<area shape="rect" coords="320,125,335,140" href="../../EA3/EA2/EA3789.htm" target="_self">
-<area shape="rect" coords="428,428,443,443" href="../../EA3/EA2/EA3788.htm" target="_self">
-<area shape="rect" coords="320,89,335,104" href="../../EA3/EA2/EA3767.htm" target="_self">
-<area shape="rect" coords="503,537,518,552" href="../../EA3/EA2/EA4063.htm" target="_self">
-<area shape="rect" coords="383,192,398,207" href="../../EA3/EA2/EA3737.htm" target="_self">
-<area shape="rect" coords="500,63,515,78" href="../../EA3/EA2/EA3791.htm" target="_self">
-<area shape="rect" coords="440,231,455,246" href="../../EA3/EA2/EA3726.htm" target="_self">
-<area shape="rect" coords="500,23,515,38" href="../../EA3/EA2/EA3790.htm" target="_self">
-<area shape="rect" coords="320,30,335,45" href="../../EA3/EA2/EA3792.htm" target="_self">
-<area shape="rect" coords="365,497,473,606" href="EA1443.htm" target="_self">
-<area shape="rect" coords="369,15,462,155" href="EA1442.htm" target="_self">
+<area shape="rect" coords="747,567,927,738" href="../../EA5/EA4325.htm" target="_self">
+<area shape="rect" coords="645,1074,675,1104" href="../../EA3/EA2/EA2319.htm" target="_self">
+<area shape="rect" coords="639,114,669,144" href="../../EA3/EA2/EA3721.htm" target="_self">
+<area shape="rect" coords="639,249,669,279" href="../../EA3/EA2/EA3789.htm" target="_self">
+<area shape="rect" coords="855,855,885,885" href="../../EA3/EA2/EA3788.htm" target="_self">
+<area shape="rect" coords="639,177,669,207" href="../../EA3/EA2/EA3767.htm" target="_self">
+<area shape="rect" coords="1005,1074,1035,1104" href="../../EA3/EA2/EA4063.htm" target="_self">
+<area shape="rect" coords="765,384,795,414" href="../../EA3/EA2/EA3737.htm" target="_self">
+<area shape="rect" coords="999,126,1029,156" href="../../EA3/EA2/EA3791.htm" target="_self">
+<area shape="rect" coords="879,462,909,492" href="../../EA3/EA2/EA3726.htm" target="_self">
+<area shape="rect" coords="999,45,1029,75" href="../../EA3/EA2/EA3790.htm" target="_self">
+<area shape="rect" coords="639,60,669,90" href="../../EA3/EA2/EA3792.htm" target="_self">
+<area shape="rect" coords="729,993,945,1212" href="EA1443.htm" target="_self">
+<area shape="rect" coords="738,30,924,309" href="EA1442.htm" target="_self">
 </MAP>
  </div>
 	<div class="ObjectTitle">DFD F6.8 Manage Trip Plan Store : Logical diagram</div>

@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -92,16 +118,16 @@
 					</td>
 					<td class="contentcell"><div class="PageBody">
 	<div class="diagram_image"> 
-<img src="EA2.png" usemap="#EA2" border="0" />
+<img src="EA2.png" usemap="#EA2" width="526" height="449" border="0" />
 
 <MAP NAME="EA2">
-<area shape="rect" coords="410,143,765,254" href="./EA2/EA974.htm" target="_self">
-<area shape="rect" coords="27,143,366,246" href="./EA1/EA18.htm" target="_self">
-<area shape="rect" coords="15,390,387,659" href="EA4.htm" target="_self">
-<area shape="rect" coords="15,335,152,369" href="EA5.htm" target="_self">
-<area shape="rect" coords="410,390,774,659" href="EA9.htm" target="_self">
-<area shape="rect" coords="410,335,500,369" href="EA11.htm" target="_self">
-<area shape="rect" coords="80,15,590,69" href="EA10.htm" target="_self">
+<area shape="rect" coords="819,285,1530,507" href="./EA2/EA974.htm" target="_self">
+<area shape="rect" coords="54,285,732,492" href="./EA1/EA18.htm" target="_self">
+<area shape="rect" coords="30,780,774,1317" href="EA4.htm" target="_self">
+<area shape="rect" coords="30,669,303,738" href="EA5.htm" target="_self">
+<area shape="rect" coords="819,780,1548,1317" href="EA9.htm" target="_self">
+<area shape="rect" coords="819,669,999,738" href="EA11.htm" target="_self">
+<area shape="rect" coords="159,30,1179,138" href="EA10.htm" target="_self">
 </MAP>
  </div>
 	<div class="ObjectTitle">FRAME Repository : FRAME_Diagram diagram</div>

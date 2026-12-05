@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -86,10 +112,10 @@
 						<ul>
 <li><img src="../../../../images/175.png" alt="Diagram"/> <a href="EA1121.htm">DFD F3.6 Operate National Access Point</a></li>
 <li><img src="../../../../images/175.png" alt="Diagram"/> <a href="EA1123.htm">Functional Tree of F3.6 Operate National Access Point</a></li>
-<li><img src="../../../../images/21.png" alt="Activity"/> <a href="EA1212.htm">F3.6.1 Manage NAP Meta-Data Repository</a></li>
-<li><img src="../../../../images/21.png" alt="Activity"/> <a href="EA1213.htm">F3.6.2 Manage Content Provider Registrations</a></li>
-<li><img src="../../../../images/21.png" alt="Activity"/> <a href="EA1214.htm">F3.6.3 Provide Interface for Content Providers</a></li>
-<li><img src="../../../../images/21.png" alt="Activity"/> <a href="EA1215.htm">F3.6.4 Provide Access for NAP Meta-Data Retrieval</a></li>
+<li><img src="../../../../images/21.png" alt="Activity"/> <a href="EA1212.htm">F3.6.1 Manage NAP Metadata Repository</a></li>
+<li><img src="../../../../images/21.png" alt="Activity"/> <a href="EA1213.htm">F3.6.2 Manage Registrations and Provide Authorisation Service</a></li>
+<li><img src="../../../../images/21.png" alt="Activity"/> <a href="EA1214.htm">F3.6.3 Manage Content Providers Metadata</a></li>
+<li><img src="../../../../images/21.png" alt="Activity"/> <a href="EA1215.htm">F3.6.4 Manage Metadata Retrieval</a></li>
 <li><img src="../../../../images/21.png" alt="Activity"/> <a href="EA1216.htm">F3.6.5 Provide NAP User Support</a></li>
 </ul>
 
@@ -187,8 +213,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7176" /></button>Details:
-							<div id="detailsDIVLink7176" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7195" /></button>Details:
+							<div id="detailsDIVLink7195" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -196,7 +222,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3992.htm">«FRAME_Low_Level_Data_Flow» tnap.cp-authorisation_credentials</a><br />
+						<a href="../../EA3/EA2/EA3990.htm">«FRAME_Low_Level_Data_Flow» tnap.cc-metadata_search_result</a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -210,8 +236,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7177" /></button>Details:
-							<div id="detailsDIVLink7177" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7196" /></button>Details:
+							<div id="detailsDIVLink7196" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -219,7 +245,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3990.htm">«FRAME_Low_Level_Data_Flow» tnap.cc-meta-data_search_result</a><br />
+						<a href="../../EA3/EA2/EA3992.htm">«FRAME_Low_Level_Data_Flow» tnap.cp-registration_response</a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -233,31 +259,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7178" /></button>Details:
-							<div id="detailsDIVLink7178" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3991.htm">«FRAME_Low_Level_Data_Flow» tnap.cc-support_response</a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7179" /></button>Details:
-							<div id="detailsDIVLink7179" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7197" /></button>Details:
+							<div id="detailsDIVLink7197" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -279,8 +282,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7180" /></button>Details:
-							<div id="detailsDIVLink7180" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7198" /></button>Details:
+							<div id="detailsDIVLink7198" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -288,7 +291,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3993.htm">«FRAME_Low_Level_Data_Flow» tnap.cp-success_report</a><br />
+						<a href="../../EA3/EA2/EA3993.htm">«FRAME_Low_Level_Data_Flow» tnap.cp-metadata_&_success_report</a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -302,8 +305,31 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7181" /></button>Details:
-							<div id="detailsDIVLink7181" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7199" /></button>Details:
+							<div id="detailsDIVLink7199" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA3/EA2/EA3991.htm">«FRAME_Low_Level_Data_Flow» tnap.cc-support_response</a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7200" /></button>Details:
+							<div id="detailsDIVLink7200" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -321,7 +347,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1216.htm">«FRAME_Low_Level_Function» F3.6.5 Provide NAP User Support</a><br />
+						<a href="EA1214.htm">«FRAME_Low_Level_Function» F3.6.3 Manage Content Providers Metadata</a><br />
 						FRAME_Low_Level_Function «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -335,8 +361,31 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7182" /></button>Details:
-							<div id="detailsDIVLink7182" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7201" /></button>Details:
+							<div id="detailsDIVLink7201" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA3/EA2/EA2232.htm">«FRAME_Low_Level_Data_Flow» fnap.cc-metadata_search_request</a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7202" /></button>Details:
+							<div id="detailsDIVLink7202" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -358,8 +407,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7183" /></button>Details:
-							<div id="detailsDIVLink7183" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7203" /></button>Details:
+							<div id="detailsDIVLink7203" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -367,53 +416,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2235.htm">«FRAME_Low_Level_Data_Flow» fnap.cp-registrationt_request</a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7184" /></button>Details:
-							<div id="detailsDIVLink7184" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2234.htm">«FRAME_Low_Level_Data_Flow» fnap.cp-meta-data_&_authorisation_credentials</a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7185" /></button>Details:
-							<div id="detailsDIVLink7185" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1212.htm">«FRAME_Low_Level_Function» F3.6.1 Manage NAP Meta-Data Repository</a><br />
+						<a href="EA1212.htm">«FRAME_Low_Level_Function» F3.6.1 Manage NAP Metadata Repository</a><br />
 						FRAME_Low_Level_Function «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -427,8 +430,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7186" /></button>Details:
-							<div id="detailsDIVLink7186" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7204" /></button>Details:
+							<div id="detailsDIVLink7204" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -436,7 +439,53 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1215.htm">«FRAME_Low_Level_Function» F3.6.4 Provide Access for NAP Meta-Data Retrieval</a><br />
+						<a href="../../EA3/EA2/EA2235.htm">«FRAME_Low_Level_Data_Flow» fnap.cp-registration_request</a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7205" /></button>Details:
+							<div id="detailsDIVLink7205" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						«FRAME_Low_Level_Function» F3.6.2 Manage Registrations and Provide Authorisation Service<br />
+						Activity «componentof» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7206" /></button>Details:
+							<div id="detailsDIVLink7206" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="EA1216.htm">«FRAME_Low_Level_Function» F3.6.5 Provide NAP User Support</a><br />
 						FRAME_Low_Level_Function «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -450,8 +499,31 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7187" /></button>Details:
-							<div id="detailsDIVLink7187" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7207" /></button>Details:
+							<div id="detailsDIVLink7207" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="EA1213.htm">«FRAME_Low_Level_Function» F3.6.2 Manage Registrations and Provide Authorisation Service</a><br />
+						FRAME_Low_Level_Function «componentof» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7208" /></button>Details:
+							<div id="detailsDIVLink7208" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -473,8 +545,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7188" /></button>Details:
-							<div id="detailsDIVLink7188" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7209" /></button>Details:
+							<div id="detailsDIVLink7209" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -482,7 +554,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1213.htm">«FRAME_Low_Level_Function» F3.6.2 Manage Content Provider Registrations</a><br />
+						<a href="EA1215.htm">«FRAME_Low_Level_Function» F3.6.4 Manage Metadata Retrieval</a><br />
 						FRAME_Low_Level_Function «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -496,8 +568,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7189" /></button>Details:
-							<div id="detailsDIVLink7189" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7210" /></button>Details:
+							<div id="detailsDIVLink7210" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -505,30 +577,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1214.htm">«FRAME_Low_Level_Function» F3.6.3 Provide Interface for Content Providers</a><br />
-						FRAME_Low_Level_Function «componentof» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7190" /></button>Details:
-							<div id="detailsDIVLink7190" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2232.htm">«FRAME_Low_Level_Data_Flow» fnap.cc-search_request</a><br />
+						<a href="../../EA3/EA2/EA2234.htm">«FRAME_Low_Level_Data_Flow» fnap.cp-metadata_&_authorisation_credentials</a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -542,8 +591,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7191" /></button>Details:
-							<div id="detailsDIVLink7191" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7211" /></button>Details:
+							<div id="detailsDIVLink7211" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>

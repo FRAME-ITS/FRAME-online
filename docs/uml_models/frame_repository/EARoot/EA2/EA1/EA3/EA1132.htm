@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -181,8 +207,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink4635" /></button>Details:
-							<div id="detailsDIVLink4635" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink4636" /></button>Details:
+							<div id="detailsDIVLink4636" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -200,31 +226,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2979.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_data_for_approaching_vehicles </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink4636" /></button>Details:
-							<div id="detailsDIVLink4636" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2417.htm">«FRAME_Low_Level_Data_Flow» ftrfc-inter-urban_vehicle_presence_for_messages </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../../EA1/EA724.htm">«FRAME_User_Need» 7.4.1.46</a><br />
+						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -246,7 +249,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA794.htm">«FRAME_User_Need» 7.4.1.42</a><br />
+						<a href="../../../EA1/EA720.htm">«FRAME_User_Need» 7.4.1.42</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -269,8 +272,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1168.htm">«FRAME_High_Level_Function» F3.1.2.14 Implement Inter-urban Management Traffic Strategy</a><br />
-						FRAME_High_Level_Function &nbsp;
+						<a href="../../EA3/EA2/EA2417.htm">«FRAME_Low_Level_Data_Flow» ftrfc-inter-urban_vehicle_presence_for_messages </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -292,8 +295,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA798.htm">«FRAME_User_Need» 7.4.1.46</a><br />
-						FRAME_User_Need «Servedby» 
+						<a href="../../EA3/EA2/EA2979.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_data_for_approaching_vehicles </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -308,6 +311,29 @@
 					<td class="TableRowBottomDashed"  colspan="3">
 						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink4640" /></button>Details:
 							<div id="detailsDIVLink4640" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="EA1168.htm">«FRAME_High_Level_Function» F3.1.2.14 Implement Inter-urban Management Traffic Strategy</a><br />
+						FRAME_High_Level_Function &nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink4641" /></button>Details:
+							<div id="detailsDIVLink4641" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -336,8 +362,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="6">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement4641" /></button>Details:
-							<div id="detailsDIVRequirement4641" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement4642" /></button>Details:
+							<div id="detailsDIVRequirement4642" class="DetailsDiv" >
 							<div class="ObjectDetailsNotes">(a) continuously monitor for receipt of the urban data for approaching vehicles data flow from the Output Messages &amp; Commands to Inter-urban Roads function;&lt;br/&gt;(b) using internal sensors to detect the presence of approaching vehicles, putting the data in the inter-urban vehicle presence for messages data flow from the traffic entity;&lt;br/&gt;(c) when the data flow is received in (a) store its contents;&lt;br/&gt;(d) an approach vehicle is detected in (b), output the data stored in (c) in the data flow containing approaching vehicles inter-urban messages;&lt;br/&gt;(e) repeat (c) for every approaching vehicle, unless there is no data to output;&lt;br/&gt;(f) if the data flow received in (b) contains no data, clear the stored message data.&lt;br/&gt;</div>
 
 							</div>

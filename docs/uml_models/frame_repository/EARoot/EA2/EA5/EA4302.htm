@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-<title>D3.15 NAP Meta-Data</title>
+<title>D3.15 NAP Metadata</title>
 <link href="../../../css/ea.css" rel="stylesheet" type="text/css" />
 <script language="JavaScript" src="../../../js/displayToc.js" type="text/javascript"></script>
 <script>
@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -64,12 +90,12 @@
 <div class="section group" >
 
 		<div class="col span_2_of_2 header_frame">
-			<h1> D3.15 NAP Meta-Data </h1>
+			<h1> D3.15 NAP Metadata </h1>
 			<!-- <img class="header_image" src="../../../images/ea-banner.png" align="right" alt="Header Image" />-->
 			<img class="header_image" src="../../../images/ea-banner.png" align="right" alt="Header Image" />
 		</div>
 		<div class="col span_2_of_2 breadcrumb_frame">
-			<p><a href="../../EA3.htm">Frame Repository</a> / <a href="../EA976.htm">Frame Functional View</a> / <a href="EA4285.htm">Data Store</a> / <a href="EA4302.htm">D3.15 NAP Meta-Data</a></p>
+			<p><a href="../../EA3.htm">Frame Repository</a> / <a href="../EA976.htm">Frame Functional View</a> / <a href="EA4285.htm">Data Store</a> / <a href="EA4302.htm">D3.15 NAP Metadata</a></p>
 		</div>
 			
 		<table class="contentmaintable">
@@ -89,7 +115,7 @@
 					</td>
 					<td class="contentcell"><div class="pageHeader"></div>
 <div class="PageBody">
-	<span class="ObjectTitle">D3.15 NAP Meta-Data  : Public  &lt;&lt;FRAME_Datastore&gt;&gt; FRAME_Datastore</span>
+	<span class="ObjectTitle">D3.15 NAP Metadata  : Public  &lt;&lt;FRAME_Datastore&gt;&gt; FRAME_Datastore</span>
 	<table border="0" class="ObjectDetails">
 		<tr>
 			<td width="15%" class="ObjectDetailsTopic">Created:</td>
@@ -97,7 +123,7 @@
 		</tr>
 		<tr>
 			<td class="ObjectDetailsTopic">Modified:</td>
-			<td class="ObjectDetailsValue">10.09.2021 10:38:53</td>
+			<td class="ObjectDetailsValue">29.09.2024 1:07:22</td>
 		</tr>
 		<tr style="height: 10px"><td colspan="2"></td></tr>
 		<tr>
@@ -106,15 +132,15 @@
 		</tr>
 		<tr id="proj00" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
-			<td class="ObjectDetailsValue">Updae after transfer</td>
+			<td class="ObjectDetailsValue">bures</td>
 		</tr>
 		<tr id="proj01" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
-			<td class="ObjectDetailsValue">5.0</td>
+			<td class="ObjectDetailsValue"></td>
 		</tr>
 		<tr id="proj02" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Phase:</td>
-			<td class="ObjectDetailsValue">1.0</td>
+			<td class="ObjectDetailsValue"></td>
 		</tr>
 		<tr id="proj03" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Status:</td>
@@ -146,10 +172,10 @@
 		</tr>
 		<tr id="adv01" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Appears In:</td>
-			<td class="ObjectDetailsValue">SSTP Function Allocation, 02 NAP Functional View, 02 NAP Functional View with data exchange, 04 NAP Physical View, <a href="../EA1/EA3/EA1121.htm">DFD F3.6 Operate National Access Point</a>, 04 NAP Physical View with data exchange, 05 NAP Communication View  with data exchange, 05 NAP Communication View</td>
+			<td class="ObjectDetailsValue">SSTP Function Allocation, <a href="../EA1/EA3/EA1121.htm">DFD F3.6 Operate National Access Point</a></td>
 		</tr>
 	</table>
-	<div class="ObjectDetailsNotes">This Data Store shall be used within the Manage Traffic Functional Area.&#160;&#160;It shall contain information objects that provide meta-data about traffic and travel data which includes pointers to Internet locations from which this traffic and travel data can be obtained.&#160;&#160;The required and optional elements of meta-data have been harmonised and can be found in a meta-data catalogue: https://eip.its-platform.eu/highlights/harmonised-metadata-national-access-points&lt;br/&gt;&lt;br/&gt;Each information object in the Store for each pointer/link shall contain the following data objects:&lt;br/&gt;(1) Road network links and their physical attributes, such as: geometry; road width;&#160;&#160;&#160;&#160;&#160;number of lanes; gradients and junctions,&lt;br/&gt;(2) Road classification,&lt;br/&gt;(3) Traffic signs reflecting traffic regulations and identifying dangers, such as: access conditions for tunnels; access conditions for bridges; permanent access restrictions and other traffic regulations,&lt;br/&gt;(4) Speed limits,&lt;br/&gt;(5) Traffic circulation plans,&lt;br/&gt;(6) Freight delivery regulations,&lt;br/&gt;(7) Location of tolling stations;&lt;br/&gt;(8) Identification of tolled roads, applicable fixed road user charges and available payment methods,&lt;br/&gt;(9) Location of parking places and service areas,&lt;br/&gt;(10) Location of charging points for electric vehicles and the conditions for their use,&lt;br/&gt;(11) Location of compressed natural gas, liquefied natural gas, liquefied petroleum gas stations,&lt;br/&gt;(12) Location of public transport stops and interchanges,&lt;br/&gt;(13) Location of delivery areas.&lt;br/&gt;&lt;br/&gt;The complete list of types of traffic and travel data can be found in the Delegated Regulations 2013/885 Art. 4 (1) and (2), 2015/962 Annex 1, 2017/1926 Annex 1.&lt;br/&gt;</div>
+	<div class="ObjectDetailsNotes">This Data Store shall be used within the Manage Traffic Functional Area.&#160;&#160;It shall contain information objects that provide metadata about traffic, travel data and any other relevant information. The required and optional elements of metadata have been harmonised and can be found in a metadata catalogue: https://mobilitydcat-ap.github.io/mobilityDCAT-AP/releases/index.html. &lt;br/&gt;&lt;br/&gt;Metadata is structured in the data store to: &lt;br/&gt;(1) describe data provider, where each data provider may list multiple of&#160;&#160;&lt;br/&gt;(2) data sets or services and each of such can be provided by more than one way by specifying its &lt;br/&gt;(3) distribution parameters.&#160;&#160;&lt;br/&gt;&lt;br/&gt;The content and the structure are governed by the mobilityDCAT-AP. &lt;br/&gt;Further on the data store also contains: &lt;br/&gt;(4) log of events with respect of metadata creation, update and&#160;&#160;&lt;br/&gt;(5) quality information per data set. &lt;br/&gt;&lt;br/&gt;========== &lt;br/&gt;&lt;br/&gt;TODO: &lt;br/&gt;&lt;br/&gt;- decide what detail of mobilityDCAT-AP to include &lt;br/&gt;- IMPORTANT: investigate where to log in data and user events, where to hold information about active subscription &lt;br/&gt;- IMPORTANT: decide how to connect metadata data base and data database &lt;br/&gt;</div>
 
 	<div class="TableGroup" id="TableGroup">
 		<ul class="ItemTitle">
@@ -168,31 +194,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../EA3/EA2/EA3099.htm">«FRAME_Low_Level_Data_Flow» mt_read_NAP_meta-data </a><br />
+						<a href="../EA3/EA2/EA3099.htm">«FRAME_Low_Level_Data_Flow» mt_read_NAP_metadata </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink25151" /></button>Details:
-							<div id="detailsDIVLink25151" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../EA3/EA2/EA3056.htm">«FRAME_Low_Level_Data_Flow» mt_meta-data_search_result</a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -212,9 +215,19 @@
 						</div>
 					</td>
 				</tr>
+
+			</table>
+		</div>
+		<div class="ItemBody" id="AssociationsFromTable">
+			<table class="Table ea_table">
+				<tr>
+					<td width="40%" class="TableHeading">Element</td>
+					<td width="30%" class="TableHeading">Source Role</td>
+					<td width="30%" class="TableHeading">Target Role</td>
+				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../EA3/EA2/EA3157.htm">«FRAME_Low_Level_Data_Flow» mt_success_report</a><br />
+						<a href="../EA3/EA2/EA3047.htm">«FRAME_Low_Level_Data_Flow» mt_load_NAP_metadata</a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -230,85 +243,6 @@
 					<td class="TableRowBottomDashed"  colspan="3">
 						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink25153" /></button>Details:
 							<div id="detailsDIVLink25153" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-
-			</table>
-		</div>
-		<div class="ItemBody" id="AssociationsFromTable">
-			<table class="Table ea_table">
-				<tr>
-					<td width="40%" class="TableHeading">Element</td>
-					<td width="30%" class="TableHeading">Source Role</td>
-					<td width="30%" class="TableHeading">Target Role</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../EA3/EA2/EA3057.htm">«FRAME_Low_Level_Data_Flow» mt_NAP_meta-data</a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink25154" /></button>Details:
-							<div id="detailsDIVLink25154" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../EA3/EA2/EA3047.htm">«FRAME_Low_Level_Data_Flow» mt_load_NAP_meta-data</a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink25155" /></button>Details:
-							<div id="detailsDIVLink25155" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../EA3/EA2/EA3058.htm">«FRAME_Low_Level_Data_Flow» mt_NAP_search_request</a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink25156" /></button>Details:
-							<div id="detailsDIVLink25156" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -444,13 +378,6 @@
 				</tr>
 				<tr>
 					<td width="30%" class="TableRow" valign="top">EU NAP Central Application</td>
-					<td width="10%" class="TableRow" valign="top">Object</td>
-					<td width="10%" class="TableRow" valign="top">Usage</td>
-					<td width="10%" class="TableRow" valign="top">From</td>
-					<td width="40%" class="TableRow" valign="top">&nbsp;</td>
-				</tr>
-				<tr>
-					<td width="30%" class="TableRow" valign="top">Metadata respository application</td>
 					<td width="10%" class="TableRow" valign="top">Object</td>
 					<td width="10%" class="TableRow" valign="top">Usage</td>
 					<td width="10%" class="TableRow" valign="top">From</td>

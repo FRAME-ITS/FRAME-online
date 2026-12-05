@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -146,7 +172,7 @@
 		</tr>
 		<tr id="adv01" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Appears In:</td>
-			<td class="ObjectDetailsValue">SSTP Function Allocation, High Level Function Information Service, <a href="EA1334.htm">DFD F5.14 Provide In-vehicle Trip Planning & Implementation</a>, <a href="EA1322.htm">Functional Tree of Area F5 Provide Support for Host Vehicle Services</a></td>
+			<td class="ObjectDetailsValue">High Level Function Information Service, SSTP Function Allocation, <a href="EA1334.htm">DFD F5.14 Provide In-vehicle Trip Planning & Implementation</a>, <a href="EA1322.htm">Functional Tree of Area F5 Provide Support for Host Vehicle Services</a></td>
 		</tr>
 	</table>
 	<div class="ObjectDetailsNotes">This Function shall be capable of providing the following facilities:&lt;br/&gt;&lt;br/&gt;(1) The ability to manage the store of Vehicle Trip Plans Data.&lt;br/&gt;(2) The ability to ensure that all data sent to the store is stored in a coherent and logical manner.&lt;br/&gt;(3) The ability to read data from the store as and when requested.&lt;br/&gt;(4) The ability to enable Trip Plans to be created in advance of their use and for the same Trip Plan to be used whenever the Host Vehicle is used on the same journey, even though it may be driven by a different Driver.&lt;br/&gt;(5) The ability to carry out its activities in such a way that they do not interfere with one another and that the integrity of the data being stored and read is preserved.&lt;br/&gt;</div>
@@ -168,7 +194,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3583.htm">«FRAME_Low_Level_Data_Flow» pshvs_requested_data_from_stored_vehicle_trip_plan</a><br />
+						<a href="../../EA3/EA2/EA3651.htm">«FRAME_Low_Level_Data_Flow» pshvs_vehicle_trip_plan_for_monitoring</a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -182,8 +208,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9139" /></button>Details:
-							<div id="detailsDIVLink9139" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9159" /></button>Details:
+							<div id="detailsDIVLink9159" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -205,8 +231,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9140" /></button>Details:
-							<div id="detailsDIVLink9140" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9160" /></button>Details:
+							<div id="detailsDIVLink9160" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -214,7 +240,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3651.htm">«FRAME_Low_Level_Data_Flow» pshvs_vehicle_trip_plan_for_monitoring</a><br />
+						<a href="../../EA3/EA2/EA3583.htm">«FRAME_Low_Level_Data_Flow» pshvs_requested_data_from_stored_vehicle_trip_plan</a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -228,31 +254,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9141" /></button>Details:
-							<div id="detailsDIVLink9141" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3654.htm">«FRAME_Low_Level_Data_Flow» pshvs_vehicle_trip_plan_load</a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9142" /></button>Details:
-							<div id="detailsDIVLink9142" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9161" /></button>Details:
+							<div id="detailsDIVLink9161" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -274,8 +277,31 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9143" /></button>Details:
-							<div id="detailsDIVLink9143" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9162" /></button>Details:
+							<div id="detailsDIVLink9162" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA3/EA2/EA3654.htm">«FRAME_Low_Level_Data_Flow» pshvs_vehicle_trip_plan_load</a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9163" /></button>Details:
+							<div id="detailsDIVLink9163" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -307,31 +333,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9144" /></button>Details:
-							<div id="detailsDIVLink9144" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3655.htm">«FRAME_Low_Level_Data_Flow» pshvs_vehicle_trip_plan_read</a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9145" /></button>Details:
-							<div id="detailsDIVLink9145" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9164" /></button>Details:
+							<div id="detailsDIVLink9164" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -353,8 +356,31 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9146" /></button>Details:
-							<div id="detailsDIVLink9146" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9165" /></button>Details:
+							<div id="detailsDIVLink9165" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA3/EA2/EA3655.htm">«FRAME_Low_Level_Data_Flow» pshvs_vehicle_trip_plan_read</a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9166" /></button>Details:
+							<div id="detailsDIVLink9166" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -376,8 +402,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9147" /></button>Details:
-							<div id="detailsDIVLink9147" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink9167" /></button>Details:
+							<div id="detailsDIVLink9167" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -406,8 +432,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="6">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement9148" /></button>Details:
-							<div id="detailsDIVRequirement9148" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement9168" /></button>Details:
+							<div id="detailsDIVRequirement9168" class="DetailsDiv" >
 							<div class="ObjectDetailsNotes">(a) continuously monitor for receipt of either the request data for stored vehicle trip plans, vehicle trip plan for store, or request vehicle trip plan for implementation data flows;&lt;br/&gt;(b) when the first data flow in (a) is received, extract the requested vehicle trip plan data from the store of Vehicle Trip Plans Data using the vehicle trip plan load and vehicle trip plan read data flows;&lt;br/&gt;(c) as a result of (b) put the extracted data in the requested data from stored vehicle trip plan data flow and send it to the Prepare and Revise Trip Plans function;&lt;br/&gt;(d) when the second data flow is received in (a), load the vehicle trip plan data that it contains into the store of Vehicle Trip Plans Data using the vehicle trip plan load data flow;&lt;br/&gt;(e) when the third data flow is received in (a) extract the requested vehicle trip plan from the store of Vehicle Trip Plans Data using the vehicle trip plan read data flow;&lt;br/&gt;(f) as a result of (e) put the vehicle trip plan data in the vehicle trip plan for implementation and vehicle trip plan for monitoring data flows and send them to the Implement Vehicle Trip Plan and Track Vehicle and Monitor Vehicle Trip Plan functions respectively.&lt;br/&gt;</div>
 
 							</div>

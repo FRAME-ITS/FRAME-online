@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -167,30 +193,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2947.htm">«FRAME_Low_Level_Data_Flow» mt_environmental_conditions_operator_requests </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink6283" /></button>Details:
-							<div id="detailsDIVLink6283" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3114.htm">«FRAME_Low_Level_Data_Flow» mt_request_environmental_data_analysis</a><br />
+						<a href="../../EA3/EA2/EA2911.htm">«FRAME_Low_Level_Data_Flow» mt_confirm_environmental_actions</a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -213,8 +216,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1239.htm">«FRAME_High_Level_Function» F3.4 Provide Environmental Information</a><br />
-						FRAME_High_Level_Function «componentof» 
+						<a href="../../EA3/EA2/EA2947.htm">«FRAME_Low_Level_Data_Flow» mt_environmental_conditions_operator_requests </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -236,8 +239,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2950.htm">«FRAME_Low_Level_Data_Flow» mt_environmental_conditions_static_data_update </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="EA1239.htm">«FRAME_High_Level_Function» F3.4 Provide Environmental Information</a><br />
+						FRAME_High_Level_Function «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -259,7 +262,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA4043.htm">«FRAME_Low_Level_Data_Flow» to.rno-environmental_data_analysis_results </a><br />
+						<a href="../../EA3/EA2/EA3114.htm">«FRAME_Low_Level_Data_Flow» mt_request_environmental_data_analysis</a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -282,7 +285,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2911.htm">«FRAME_Low_Level_Data_Flow» mt_confirm_environmental_actions</a><br />
+						<a href="../../EA3/EA2/EA2950.htm">«FRAME_Low_Level_Data_Flow» mt_environmental_conditions_static_data_update </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -303,20 +306,10 @@
 						</div>
 					</td>
 				</tr>
-
-			</table>
-		</div>
-		<div class="ItemBody" id="AssociationsFromTable">
-			<table class="Table ea_table">
-				<tr>
-					<td width="40%" class="TableHeading">Element</td>
-					<td width="30%" class="TableHeading">Source Role</td>
-					<td width="30%" class="TableHeading">Target Role</td>
-				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2303.htm">«FRAME_Low_Level_Data_Flow» fo.rno-request_environmental_data_analysis </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../EA3/EA2/EA4043.htm">«FRAME_Low_Level_Data_Flow» to.rno-environmental_data_analysis_results </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -336,9 +329,19 @@
 						</div>
 					</td>
 				</tr>
+
+			</table>
+		</div>
+		<div class="ItemBody" id="AssociationsFromTable">
+			<table class="Table ea_table">
+				<tr>
+					<td width="40%" class="TableHeading">Element</td>
+					<td width="30%" class="TableHeading">Source Role</td>
+					<td width="30%" class="TableHeading">Target Role</td>
+				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2289.htm">«FRAME_Low_Level_Data_Flow» fo.rno-confirm_environmental_actions </a><br />
+						<a href="../../EA3/EA2/EA3158.htm">«FRAME_Low_Level_Data_Flow» mt_suggest_environmental_actions</a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -384,7 +387,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3158.htm">«FRAME_Low_Level_Data_Flow» mt_suggest_environmental_actions</a><br />
+						<a href="../../EA3/EA2/EA2289.htm">«FRAME_Low_Level_Data_Flow» fo.rno-confirm_environmental_actions </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -400,6 +403,29 @@
 					<td class="TableRowBottomDashed"  colspan="3">
 						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink6292" /></button>Details:
 							<div id="detailsDIVLink6292" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA3/EA2/EA2303.htm">«FRAME_Low_Level_Data_Flow» fo.rno-request_environmental_data_analysis </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink6293" /></button>Details:
+							<div id="detailsDIVLink6293" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -428,8 +454,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="6">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement6293" /></button>Details:
-							<div id="detailsDIVRequirement6293" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement6294" /></button>Details:
+							<div id="detailsDIVRequirement6294" class="DetailsDiv" >
 							<div class="ObjectDetailsNotes">(a) when the input data flows from the operator are received, check them for validity;&lt;br/&gt;(b) if anything is found in (a) the operator shall be prompted for corrections;&lt;br/&gt;(c) when (b) is completed, the action required shall be determined;&lt;br/&gt;(d) if the result of (c) is that the static data used by the prediction algorithm is to be updated, the second trigger output data flow shall be sent to the Manage Environmental Conditions Data Store function so that the data can be loaded into the store;&lt;br/&gt;(e) if the result of (c) is that the Manage Environmental Conditions Data Store function must carry out an action, send the request in the first trigger output data flow;&lt;br/&gt;(f) as a result of (e), the arrival of the second input trigger data flow shall be awaited;&lt;br/&gt;(g) when the data flow in (f) arrives, the response shall be sent to the operator using the other output data flow;&lt;br/&gt;(h) if the suggest environmental actions data flow arrives, output its contents to the operator and await the arrival of confirmation or alternative actions in one of the input data flows being monitored in (a);&lt;br/&gt;(i) when the operator provides a response to the data output in (h) send it in the confirm environmental actions data flow to the Determine Environmental Actions function.&lt;br/&gt;</div>
 
 							</div>

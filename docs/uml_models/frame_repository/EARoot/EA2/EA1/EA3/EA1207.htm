@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -181,29 +207,6 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink6471" /></button>Details:
-							<div id="detailsDIVLink6471" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2963.htm">«FRAME_Low_Level_Data_Flow» mt_incident_statistics_response </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
 						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink6472" /></button>Details:
 							<div id="detailsDIVLink6472" class="DetailsDiv" >
 							&nbsp;
@@ -236,7 +239,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2960.htm">«FRAME_Low_Level_Data_Flow» mt_incident_data_for_assessment </a><br />
+						<a href="../../EA3/EA2/EA2963.htm">«FRAME_Low_Level_Data_Flow» mt_incident_statistics_response </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -280,20 +283,10 @@
 						</div>
 					</td>
 				</tr>
-
-			</table>
-		</div>
-		<div class="ItemBody" id="AssociationsFromTable">
-			<table class="Table ea_table">
-				<tr>
-					<td width="40%" class="TableHeading">Element</td>
-					<td width="30%" class="TableHeading">Source Role</td>
-					<td width="30%" class="TableHeading">Target Role</td>
-				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA472.htm">«FRAME_User_Need» 7.2.2.1</a><br />
-						FRAME_User_Need «Servedby» 
+						<a href="../../EA3/EA2/EA2960.htm">«FRAME_Low_Level_Data_Flow» mt_incident_data_for_assessment </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -313,10 +306,20 @@
 						</div>
 					</td>
 				</tr>
+
+			</table>
+		</div>
+		<div class="ItemBody" id="AssociationsFromTable">
+			<table class="Table ea_table">
+				<tr>
+					<td width="40%" class="TableHeading">Element</td>
+					<td width="30%" class="TableHeading">Source Role</td>
+					<td width="30%" class="TableHeading">Target Role</td>
+				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA741.htm">«FRAME_User_Need» 6.2.2.11</a><br />
-						FRAME_User_Need «Servedby» 
+						<a href="../../EA3/EA2/EA2962.htm">«FRAME_Low_Level_Data_Flow» mt_incident_statistics_request </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -338,8 +341,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3095.htm">«FRAME_Low_Level_Data_Flow» mt_read_incident_data </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../../EA1/EA721.htm">«FRAME_User_Need» 7.4.1.43</a><br />
+						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -361,8 +364,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3171.htm">«FRAME_Low_Level_Data_Flow» mt_updated_incident_data </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../../EA1/EA74.htm">«FRAME_User_Need» 9.5.6.5</a><br />
+						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -384,8 +387,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA327.htm">«FRAME_User_Need» 9.5.6.5</a><br />
-						FRAME_User_Need «Servedby» 
+						<a href="../../EA3/EA2/EA3115.htm">«FRAME_Low_Level_Data_Flow» mt_request_for_stored_incident_data </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -407,7 +410,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA795.htm">«FRAME_User_Need» 7.4.1.43</a><br />
+						<a href="../../../EA1/EA375.htm">«FRAME_User_Need» 7.2.2.1</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -430,7 +433,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3115.htm">«FRAME_Low_Level_Data_Flow» mt_request_for_stored_incident_data </a><br />
+						<a href="../../EA3/EA2/EA3171.htm">«FRAME_Low_Level_Data_Flow» mt_updated_incident_data </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -476,7 +479,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2962.htm">«FRAME_Low_Level_Data_Flow» mt_incident_statistics_request </a><br />
+						<a href="../../EA3/EA2/EA3095.htm">«FRAME_Low_Level_Data_Flow» mt_read_incident_data </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -499,8 +502,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3116.htm">«FRAME_Low_Level_Data_Flow» mt_request_incident_data</a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../../EA1/EA667.htm">«FRAME_User_Need» 6.2.2.11</a><br />
+						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -515,6 +518,29 @@
 					<td class="TableRowBottomDashed"  colspan="3">
 						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink6485" /></button>Details:
 							<div id="detailsDIVLink6485" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA3/EA2/EA3116.htm">«FRAME_Low_Level_Data_Flow» mt_request_incident_data</a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink6486" /></button>Details:
+							<div id="detailsDIVLink6486" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -543,8 +569,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="6">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement6486" /></button>Details:
-							<div id="detailsDIVRequirement6486" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement6487" /></button>Details:
+							<div id="detailsDIVRequirement6487" class="DetailsDiv" >
 							<div class="ObjectDetailsNotes">(a) when the first trigger input data flow is received, the data that it contains shall be loaded into the store of Incident Data;&lt;br/&gt;(b) when the second trigger input data flow arrives, if the request is for incident data the required data shall be obtained from the store of Incident Data;&lt;br/&gt;(c) as a result of (b) the data shall be sent to the Operator interface Function in the first trigger output data flow;&lt;br/&gt;(d) if the second trigger input data flow in (b) contains revised incident data, the data in the store of Incident Data shall be updated;&lt;br/&gt;(e) if the second trigger input data flow in (b) requests a report, the required data shall be retrieved from the store of Incident Data;&lt;br/&gt;(f) the data produced in (e) shall be processed into statistical form, and sent to the Operator interface Function in the first trigger output data flow;&lt;br/&gt;(g) when the third trigger input data flow is received, the data it contains shall be loaded into the store of Incident Data;&lt;br/&gt;(h) when the fourth trigger input data flow is received, the data about current and future incidents from the store of Incident Data shall be retrieved;&lt;br/&gt;(i) the data retrieved in (f) shall be sent to the assessment Function in the second trigger output data flow;&lt;br/&gt;(j) when the fifth trigger input data flow is received, the data it contains shall be loaded into the store of Incident Data;&lt;br/&gt;(k) loading and obtaining data from the store of Incident Data shall use the other output and input data flows respectively;&lt;br/&gt;(l) of the above, the activities in (h) and (a) shall take absolute priority over all other activities within the Function;&lt;br/&gt;(m) the integrity and contents of the store of Incident Data shall be maintained and managed to make most efficient use of the space available whilst optimising data access time.&lt;br/&gt;</div>
 
 							</div>

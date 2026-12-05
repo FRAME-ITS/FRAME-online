@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -101,12 +127,12 @@
 					</td>
 					<td class="contentcell"><div class="PageBody">
 	<div class="diagram_image"> 
-<img src="EA4183.png" usemap="#EA4183" border="0" />
+<img src="EA4183.png" usemap="#EA4183" width="361" height="296" border="0" />
 
 <MAP NAME="EA4183">
-<area shape="rect" coords="338,209,473,314" href="../EA2/EA4263.htm" target="_self">
-<area shape="rect" coords="68,209,203,314" href="../EA2/EA4262.htm" target="_self">
-<area shape="rect" coords="203,15,338,83" href="../EA2/EA4207.htm" target="_self">
+<area shape="rect" coords="675,417,945,627" href="../EA2/EA4284.htm" target="_self">
+<area shape="rect" coords="135,417,405,627" href="../EA2/EA4283.htm" target="_self">
+<area shape="rect" coords="405,30,675,165" href="../EA2/EA4207.htm" target="_self">
 </MAP>
  </div>
 	<div class="ObjectTitle">NAP Actors : Logical diagram</div>

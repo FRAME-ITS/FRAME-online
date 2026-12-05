@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -146,7 +172,7 @@
 		</tr>
 		<tr id="adv01" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Appears In:</td>
-			<td class="ObjectDetailsValue">Functional Tree of Area F9 Provide Support for Cooperative Systems, <a href="EA1520.htm">Functional Tree of Area F9 Provide Support for Cooperative Systems</a>, <a href="EA1530.htm">DFD F9.5 Manage Use of Loading or Unloading Zones</a></td>
+			<td class="ObjectDetailsValue"><a href="EA1520.htm">Functional Tree of Area F9 Provide Support for Cooperative Systems</a>, <a href="EA1530.htm">DFD F9.5 Manage Use of Loading or Unloading Zones</a>, Functional Tree of Area F9 Provide Support for Cooperative Systems</td>
 		</tr>
 	</table>
 	<div class="ObjectDetailsNotes">This Function shall be capable of providing the following facilities:&lt;br/&gt;&lt;br/&gt;(1) The ability to continuously monitor the use of each parking place in a Holding Zone.&lt;br/&gt;(2) The ability for its sensors to detect that a Vehicle is occupying a parking place and to use the data from the sensors to determine the Vehicle identity.&lt;br/&gt;(3) The ability to send the determined identity to the Manage Loading or Unloading Zone Bookings Function. &lt;br/&gt;</div>
@@ -167,29 +193,6 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1533.htm">«FRAME_Functional_Area» F9. Provide Support for Cooperative Systems</a><br />
-						FRAME_Functional_Area «componentof» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink12217" /></button>Details:
-							<div id="detailsDIVLink12217" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
 						<a href="EA1559.htm">«FRAME_High_Level_Function» F9.5 Manage Urban Un/Loading Zones</a><br />
 						FRAME_High_Level_Function «componentof» 
 					</td>
@@ -204,8 +207,31 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink12218" /></button>Details:
-							<div id="detailsDIVLink12218" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink12237" /></button>Details:
+							<div id="detailsDIVLink12237" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="EA1533.htm">«FRAME_Functional_Area» F9. Provide Support for Cooperative Systems</a><br />
+						FRAME_Functional_Area «componentof» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink12238" /></button>Details:
+							<div id="detailsDIVLink12238" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -227,8 +253,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink12219" /></button>Details:
-							<div id="detailsDIVLink12219" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink12239" /></button>Details:
+							<div id="detailsDIVLink12239" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -260,8 +286,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink12220" /></button>Details:
-							<div id="detailsDIVLink12220" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink12240" /></button>Details:
+							<div id="detailsDIVLink12240" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -283,8 +309,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink12221" /></button>Details:
-							<div id="detailsDIVLink12221" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink12241" /></button>Details:
+							<div id="detailsDIVLink12241" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -292,7 +318,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA920.htm">«FRAME_User_Need» 9.5.8.6</a><br />
+						<a href="../../../EA1/EA823.htm">«FRAME_User_Need» 9.5.8.6</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -306,8 +332,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink12222" /></button>Details:
-							<div id="detailsDIVLink12222" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink12242" /></button>Details:
+							<div id="detailsDIVLink12242" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -336,8 +362,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="6">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement12223" /></button>Details:
-							<div id="detailsDIVRequirement12223" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement12243" /></button>Details:
+							<div id="detailsDIVRequirement12243" class="DetailsDiv" >
 							<div class="ObjectDetailsNotes">(a) continuously monitor for receipt of either of the input data flows;&lt;br/&gt;(b) when either of the data flows in (a) is received, use its contents to determine the identity of the vehicle has changed;&lt;br/&gt;(c) if a change is detected in (b) store the new vehicle identity locally and send it to the Manage Loading or Unloading Zone Bookings function in the freight vehicle identity for holding zone data flow.&lt;br/&gt;</div>
 
 							</div>

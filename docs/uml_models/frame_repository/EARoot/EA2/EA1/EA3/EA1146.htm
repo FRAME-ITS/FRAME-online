@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -167,30 +193,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3228.htm">«FRAME_Low_Level_Data_Flow» mt_urban_traffic_management_l&s_response </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink4882" /></button>Details:
-							<div id="detailsDIVLink4882" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3867.htm">«FRAME_Low_Level_Data_Flow» td-vehicle_above_required_urban_speeds </a><br />
+						<a href="../../EA3/EA2/EA3863.htm">«FRAME_Low_Level_Data_Flow» td-urban_traffic_indications </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -213,7 +216,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2842.htm">«FRAME_Low_Level_Data_Flow» mt.pshvs_urban_speed_commands </a><br />
+						<a href="../../EA3/EA2/EA3867.htm">«FRAME_Low_Level_Data_Flow» td-vehicle_above_required_urban_speeds </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -236,7 +239,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA4107.htm">«FRAME_Low_Level_Data_Flow» tt.c-urban_traffic_indications </a><br />
+						<a href="../../EA3/EA2/EA3190.htm">«FRAME_Low_Level_Data_Flow» mt_urban_l&s_device_status </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -259,7 +262,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3190.htm">«FRAME_Low_Level_Data_Flow» mt_urban_l&s_device_status </a><br />
+						<a href="../../EA3/EA2/EA2842.htm">«FRAME_Low_Level_Data_Flow» mt.pshvs_urban_speed_commands </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -282,7 +285,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3863.htm">«FRAME_Low_Level_Data_Flow» td-urban_traffic_indications </a><br />
+						<a href="../../EA3/EA2/EA3228.htm">«FRAME_Low_Level_Data_Flow» mt_urban_traffic_management_l&s_response </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -326,20 +329,10 @@
 						</div>
 					</td>
 				</tr>
-
-			</table>
-		</div>
-		<div class="ItemBody" id="AssociationsFromTable">
-			<table class="Table ea_table">
-				<tr>
-					<td width="40%" class="TableHeading">Element</td>
-					<td width="30%" class="TableHeading">Source Role</td>
-					<td width="30%" class="TableHeading">Target Role</td>
-				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA445.htm">«FRAME_User_Need» 7.1.0.5</a><br />
-						FRAME_User_Need «Servedby» 
+						<a href="../../EA3/EA2/EA4107.htm">«FRAME_Low_Level_Data_Flow» tt.c-urban_traffic_indications </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -359,9 +352,19 @@
 						</div>
 					</td>
 				</tr>
+
+			</table>
+		</div>
+		<div class="ItemBody" id="AssociationsFromTable">
+			<table class="Table ea_table">
+				<tr>
+					<td width="40%" class="TableHeading">Element</td>
+					<td width="30%" class="TableHeading">Source Role</td>
+					<td width="30%" class="TableHeading">Target Role</td>
+				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA716.htm">«FRAME_User_Need» 7.4.4.6</a><br />
+						<a href="../../../EA1/EA631.htm">«FRAME_User_Need» 7.4.4.12</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -384,7 +387,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3482.htm">«FRAME_Low_Level_Data_Flow» pshvs.mt_urban_speed_being_exceeded </a><br />
+						<a href="../../EA3/EA2/EA3208.htm">«FRAME_Low_Level_Data_Flow» mt_urban_speed_limit_l&s_commands </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -407,7 +410,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA719.htm">«FRAME_User_Need» 7.4.4.9</a><br />
+						<a href="../../../EA1/EA316.htm">«FRAME_User_Need» 7.5.1.5</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -430,8 +433,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA542.htm">«FRAME_User_Need» 7.4.8.9</a><br />
-						FRAME_User_Need «Servedby» 
+						<a href="../../EA3/EA2/EA3483.htm">«FRAME_Low_Level_Data_Flow» pshvs.mt_urban_speed_display_error </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -453,7 +456,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3483.htm">«FRAME_Low_Level_Data_Flow» pshvs.mt_urban_speed_display_error </a><br />
+						<a href="../../EA3/EA2/EA3477.htm">«FRAME_Low_Level_Data_Flow» pshvs.mt_urban_l&s_display_error </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -476,7 +479,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA438.htm">«FRAME_User_Need» 7.1.0.10</a><br />
+						<a href="../../../EA1/EA346.htm">«FRAME_User_Need» 7.1.0.3</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -499,7 +502,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA443.htm">«FRAME_User_Need» 7.1.0.3</a><br />
+						<a href="../../../EA1/EA629.htm">«FRAME_User_Need» 7.4.4.10</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -522,7 +525,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA442.htm">«FRAME_User_Need» 7.1.0.2</a><br />
+						<a href="../../../EA1/EA633.htm">«FRAME_User_Need» 7.4.4.14</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -545,8 +548,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA705.htm">«FRAME_User_Need» 7.4.4.12</a><br />
-						FRAME_User_Need «Servedby» 
+						<a href="../../EA3/EA2/EA3482.htm">«FRAME_Low_Level_Data_Flow» pshvs.mt_urban_speed_being_exceeded </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -568,8 +571,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3191.htm">«FRAME_Low_Level_Data_Flow» mt_urban_lane_commands </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../../EA1/EA345.htm">«FRAME_User_Need» 7.1.0.2</a><br />
+						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -591,8 +594,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3208.htm">«FRAME_Low_Level_Data_Flow» mt_urban_speed_limit_l&s_commands </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../../EA1/EA348.htm">«FRAME_User_Need» 7.1.0.5</a><br />
+						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -614,7 +617,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA703.htm">«FRAME_User_Need» 7.4.4.10</a><br />
+						<a href="../../../EA1/EA642.htm">«FRAME_User_Need» 7.4.4.6</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -637,7 +640,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA413.htm">«FRAME_User_Need» 7.5.1.5</a><br />
+						<a href="../../../EA1/EA645.htm">«FRAME_User_Need» 7.4.4.9</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -660,7 +663,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3477.htm">«FRAME_Low_Level_Data_Flow» pshvs.mt_urban_l&s_display_error </a><br />
+						<a href="../../EA3/EA2/EA3191.htm">«FRAME_Low_Level_Data_Flow» mt_urban_lane_commands </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -683,7 +686,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA718.htm">«FRAME_User_Need» 7.4.4.8</a><br />
+						<a href="../../../EA1/EA736.htm">«FRAME_User_Need» 7.1.3.4</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -706,7 +709,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA707.htm">«FRAME_User_Need» 7.4.4.14</a><br />
+						<a href="../../../EA1/EA445.htm">«FRAME_User_Need» 7.4.8.9</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -729,7 +732,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA810.htm">«FRAME_User_Need» 7.1.3.4</a><br />
+						<a href="../../../EA1/EA644.htm">«FRAME_User_Need» 7.4.4.8</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -745,6 +748,29 @@
 					<td class="TableRowBottomDashed"  colspan="3">
 						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink4906" /></button>Details:
 							<div id="detailsDIVLink4906" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../../EA1/EA341.htm">«FRAME_User_Need» 7.1.0.10</a><br />
+						FRAME_User_Need «Servedby» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink4907" /></button>Details:
+							<div id="detailsDIVLink4907" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -773,8 +799,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="6">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement4907" /></button>Details:
-							<div id="detailsDIVRequirement4907" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement4908" /></button>Details:
+							<div id="detailsDIVRequirement4908" class="DetailsDiv" >
 							<div class="ObjectDetailsNotes">(a) continuously monitor for the arrival of the urban speed and lane commands data flows, plus the display error and speed being exceeded data flows;&lt;br/&gt;(b) when either the urban speed limit l&amp;s comments or urban lane comments data flows in (a) is received, output its contents to drivers and cyclists in the appropriate traffic indications data flow and to the Manage Vehicle Communication to Driver function in the urban speed commands data flow;&lt;br/&gt;(c) also send the urban l&amp;s device status data flow to the Detect Urban Traffic Violations function;&lt;br/&gt;(d) if the urban speed being exceeded data flow is received in (a), output its contents including the identity of the vehicle to which the message applies in the vehicle above required urban speeds data flow;&lt;br/&gt;(e) if for any reason the actions in (b) or (d) fail then send a device failed indication in the urban l&amp;s device status data flow to the Detect Urban Traffic Violations function and in the urban traffic management l&amp;s response data flow to the Implement Urban Traffic Commands function;&lt;br/&gt;(f) if either of the urban l&amp;s display error or urban speed display error data flows is received, check their contents to see if a difference has been found;&lt;br/&gt;(g) if a difference has been found then again send a device failed indication in the urban l&amp;s device status data flow to the Detect Urban Traffic Violations function and in the urban traffic management l&amp;s response data flow to the Implement Urban Traffic Commands function.&lt;br/&gt;</div>
 
 							</div>

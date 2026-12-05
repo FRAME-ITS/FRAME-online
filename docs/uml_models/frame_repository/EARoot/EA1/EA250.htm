@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-<title>7.4.2 Ghost Driver Management</title>
+<title>7.1.5 Exceptions Management</title>
 <link href="../../css/ea.css" rel="stylesheet" type="text/css" />
 <script language="JavaScript" src="../../js/displayToc.js" type="text/javascript"></script>
 <script>
@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -64,12 +90,12 @@
 <div class="section group" >
 
 		<div class="col span_2_of_2 header_frame">
-			<h1> 7.4.2 Ghost Driver Management </h1>
+			<h1> 7.1.5 Exceptions Management </h1>
 			<!-- <img class="header_image" src="../../images/ea-banner.png" align="right" alt="Header Image" />-->
 			<img class="header_image" src="../../images/ea-banner.png" align="right" alt="Header Image" />
 		</div>
 		<div class="col span_2_of_2 breadcrumb_frame">
-			<p><a href="../EA3.htm">Frame Repository</a> / <a href="EA58.htm">FRAME User Needs</a> / <a href="EA65.htm">7 Traffic Management</a> / <a href="EA601.htm">7.4 Cooperative Systems - Traffic Safety  </a> / <a href="EA250.htm">7.4.2 Ghost Driver Management</a></p>
+			<p><a href="../EA3.htm">Frame Repository</a> / <a href="EA58.htm">FRAME User Needs</a> / <a href="EA65.htm">7 Traffic Management</a> / <a href="EA501.htm">7.1 Traffic Control</a> / <a href="EA250.htm">7.1.5 Exceptions Management</a></p>
 		</div>
 			
 		<table class="contentmaintable">
@@ -84,26 +110,29 @@
 					<td class="indexcell">
 						<div class="projectBrowserTitle">Project: </div>
 						<ul>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA234.htm">7.4.2.2</a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA236.htm">7.4.2.4</a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA233.htm">7.4.2.1</a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA237.htm">7.4.2.5</a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA238.htm">7.4.2.6</a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA235.htm">7.4.2.3</a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA401.htm">7.1.5.2</a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA404.htm">7.1.5.5</a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA407.htm">7.1.5.8</a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA402.htm">7.1.5.3</a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA408.htm">7.1.5.9</a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA403.htm">7.1.5.4</a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA405.htm">7.1.5.6</a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA400.htm">7.1.5.1</a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA406.htm">7.1.5.7</a></li>
 </ul>
 
 					</td>
 					<td class="contentcell"><div class="pageHeader"></div>
 <div class="PageBody">
-	<span class="ObjectTitle">7.4.2 Ghost Driver Management 7.4.2 : Public  &lt;&lt;FRAME_User_Need_Topic&gt;&gt; FRAME_User_Need_Topic</span>
+	<span class="ObjectTitle">7.1.5 Exceptions Management 7.1.5 : Public  &lt;&lt;FRAME_User_Need_Topic&gt;&gt; FRAME_User_Need_Topic</span>
 	<table border="0" class="ObjectDetails">
 		<tr>
 			<td width="15%" class="ObjectDetailsTopic">Created:</td>
-			<td width="85%" class="ObjectDetailsValue">24.10.2019 12:47:14</td>
+			<td width="85%" class="ObjectDetailsValue">24.10.2019 12:47:12</td>
 		</tr>
 		<tr>
 			<td class="ObjectDetailsTopic">Modified:</td>
-			<td class="ObjectDetailsValue">08.09.2021 10:53:51</td>
+			<td class="ObjectDetailsValue">08.09.2021 10:53:46</td>
 		</tr>
 		<tr style="height: 10px"><td colspan="2"></td></tr>
 		<tr>
@@ -116,7 +145,7 @@
 		</tr>
 		<tr id="proj01" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
-			<td class="ObjectDetailsValue">7.0.7</td>
+			<td class="ObjectDetailsValue">6.0</td>
 		</tr>
 		<tr id="proj02" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Phase:</td>
@@ -148,15 +177,14 @@
 		</tr>
 		<tr id="adv00" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">UUID:</td>
-			<td class="ObjectDetailsValue">{21235AA5-106A-42cb-8C00-69CA52D06BCC}</td>
+			<td class="ObjectDetailsValue">{79A26075-47CA-4d4f-ABA9-6F4E69227540}</td>
 		</tr>
 		<tr id="adv01" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Appears In:</td>
-			<td class="ObjectDetailsValue"><a href="EA52.htm">User Need Group 7 Traffic Management - 7.4 C-ITS Traffic Safety</a></td>
+			<td class="ObjectDetailsValue"><a href="EA44.htm">User Need Group 7 Traffic Management - 7.1 Traffic Control</a></td>
 		</tr>
 	</table>
-	<div class="ObjectDetailsNotes">The activities associated with the management of the situation when a vehicle is being driven the wrong way along a road or carriageway.&lt;br/&gt;</div>
-
+	
 	<div class="TableGroup" id="TableGroup">
 		<ul class="ItemTitle">
 			<li onClick="parent != null ? parent.toggleItem('AssociationsTo') : toggleItem('AssociationsTo');" id="AssociationsToTitle">Associations To</li>
@@ -172,7 +200,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA601.htm">«FRAME_User_Need_Service» 7.4 Cooperative Systems - Traffic Safety  </a><br />
+						<a href="EA501.htm">«FRAME_User_Need_Service» 7.1 Traffic Control</a><br />
 						FRAME_User_Need_Service «belongsto» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -186,8 +214,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink377" /></button>Details:
-							<div id="detailsDIVLink377" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink863" /></button>Details:
+							<div id="detailsDIVLink863" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -205,7 +233,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA233.htm">«FRAME_User_Need» 7.4.2.1</a><br />
+						<a href="EA402.htm">«FRAME_User_Need» 7.1.5.3</a><br />
 						FRAME_User_Need «belongsto» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -219,8 +247,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink378" /></button>Details:
-							<div id="detailsDIVLink378" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink864" /></button>Details:
+							<div id="detailsDIVLink864" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -228,7 +256,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA234.htm">«FRAME_User_Need» 7.4.2.2</a><br />
+						<a href="EA405.htm">«FRAME_User_Need» 7.1.5.6</a><br />
 						FRAME_User_Need «belongsto» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -242,8 +270,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink379" /></button>Details:
-							<div id="detailsDIVLink379" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink865" /></button>Details:
+							<div id="detailsDIVLink865" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -251,7 +279,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA237.htm">«FRAME_User_Need» 7.4.2.5</a><br />
+						<a href="EA406.htm">«FRAME_User_Need» 7.1.5.7</a><br />
 						FRAME_User_Need «belongsto» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -265,8 +293,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink380" /></button>Details:
-							<div id="detailsDIVLink380" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink866" /></button>Details:
+							<div id="detailsDIVLink866" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -274,7 +302,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA235.htm">«FRAME_User_Need» 7.4.2.3</a><br />
+						<a href="EA403.htm">«FRAME_User_Need» 7.1.5.4</a><br />
 						FRAME_User_Need «belongsto» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -288,8 +316,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink381" /></button>Details:
-							<div id="detailsDIVLink381" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink867" /></button>Details:
+							<div id="detailsDIVLink867" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -297,7 +325,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA236.htm">«FRAME_User_Need» 7.4.2.4</a><br />
+						<a href="EA401.htm">«FRAME_User_Need» 7.1.5.2</a><br />
 						FRAME_User_Need «belongsto» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -311,8 +339,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink382" /></button>Details:
-							<div id="detailsDIVLink382" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink868" /></button>Details:
+							<div id="detailsDIVLink868" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -320,7 +348,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA238.htm">«FRAME_User_Need» 7.4.2.6</a><br />
+						<a href="EA408.htm">«FRAME_User_Need» 7.1.5.9</a><br />
 						FRAME_User_Need «belongsto» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -334,8 +362,77 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink383" /></button>Details:
-							<div id="detailsDIVLink383" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink869" /></button>Details:
+							<div id="detailsDIVLink869" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="EA404.htm">«FRAME_User_Need» 7.1.5.5</a><br />
+						FRAME_User_Need «belongsto» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink870" /></button>Details:
+							<div id="detailsDIVLink870" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="EA407.htm">«FRAME_User_Need» 7.1.5.8</a><br />
+						FRAME_User_Need «belongsto» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink871" /></button>Details:
+							<div id="detailsDIVLink871" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="EA400.htm">«FRAME_User_Need» 7.1.5.1</a><br />
+						FRAME_User_Need «belongsto» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink872" /></button>Details:
+							<div id="detailsDIVLink872" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>

@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -146,7 +172,7 @@
 		</tr>
 		<tr id="adv01" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Appears In:</td>
-			<td class="ObjectDetailsValue"><a href="../../EA974.htm">FRAME Context Diagram</a>, 02 SSTPIS Functional View, High Level Function Parking Area Management , 04 SSTPIS Physical View</td>
+			<td class="ObjectDetailsValue">02 SSTPIS Functional View, High Level Function Parking Area Management , 04 SSTPIS Physical View, <a href="../../EA974.htm">FRAME Context Diagram</a></td>
 		</tr>
 	</table>
 	<div class="ObjectDetailsNotes">This Terminator shall represent the movement of Vehicles at discrete points within the road network.&#160;&#160;Functionality in the system shall be able to use its sensors to create data objects that indicate the presence of Vehicles.&#160;&#160;The functionality shall be able to distinguish different types of Vehicle and the numbers of each type that are pass the discrete points. The sensors used by the functionality shall be able to detect Vehicles in different ways such as video, laser or infra-red images, magnetic signature or any other way in which the presence of a vehicle can be determined.&lt;br/&gt;&lt;br/&gt;Mnemonic: trfc&lt;br/&gt;</div>
@@ -166,53 +192,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2412.htm">«FRAME_Low_Level_Data_Flow» ftrfc-freight_vehicle_identity_for_un/loading_zone </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink24137" /></button>Details:
-							<div id="detailsDIVLink24137" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2425.htm">«FRAME_Low_Level_Data_Flow» ftrfc-urban_vehicle_identity_for_violations </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink24138" /></button>Details:
-							<div id="detailsDIVLink24138" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2430.htm">«FRAME_Low_Level_Data_Flow» ftrfc-vehicle_entering_urban_zone </a><br />
+						<a href="../../EA3/EA2/EA2419.htm">«FRAME_Low_Level_Data_Flow» ftrfc-presence_indication </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -235,8 +215,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2420.htm">«FRAME_Low_Level_Data_Flow» ftrfc-service_area_vehicle_data </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA1/EA1726.htm">«FRAME_High_Level_Data_Flow» ftrfc-pshvs_inputs </a><br />
+						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -258,7 +238,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2426.htm">«FRAME_Low_Level_Data_Flow» ftrfc-urban_vehicle_presence_for_messages </a><br />
+						<a href="../../EA3/EA2/EA2428.htm">«FRAME_Low_Level_Data_Flow» ftrfc-vehicle_approaching_urban_zone</a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -281,8 +261,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2424.htm">«FRAME_Low_Level_Data_Flow» ftrfc-urban_traffic_flow_data </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA1/EA1728.htm">«FRAME_High_Level_Data_Flow» ftrfc-urban_data </a><br />
+						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -304,7 +284,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1723.htm">«FRAME_High_Level_Data_Flow» ftrfc-inter-urban_traffic_vehicle_identities </a><br />
+						<a href="../../EA3/EA1/EA1724.htm">«FRAME_High_Level_Data_Flow» ftrfc-mt_inputs </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -327,7 +307,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2410.htm">«FRAME_Low_Level_Data_Flow» ftrfc-freight_vehicle_identity_for_holding_zone </a><br />
+						<a href="../../EA3/EA2/EA2413.htm">«FRAME_Low_Level_Data_Flow» ftrfc-inter-urban_fcd_source_vehicle_image </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -350,7 +330,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2408.htm">«FRAME_Low_Level_Data_Flow» ftrfc-carpark_space_occupancy_data </a><br />
+						<a href="../../EA3/EA2/EA2420.htm">«FRAME_Low_Level_Data_Flow» ftrfc-service_area_vehicle_data </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -373,8 +353,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1724.htm">«FRAME_High_Level_Data_Flow» ftrfc-mt_inputs </a><br />
-						FRAME_High_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA2/EA2416.htm">«FRAME_Low_Level_Data_Flow» ftrfc-inter-urban_vehicle_identity_for_violations </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -396,7 +376,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2418.htm">«FRAME_Low_Level_Data_Flow» ftrfc-local_traffic_presence_data </a><br />
+						<a href="../../EA3/EA2/EA2424.htm">«FRAME_Low_Level_Data_Flow» ftrfc-urban_traffic_flow_data </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -419,7 +399,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1721.htm">«FRAME_High_Level_Data_Flow» ftrfc-freight_vehicle_identity_for_zones </a><br />
+						<a href="../../EA3/EA1/EA1727.htm">«FRAME_High_Level_Data_Flow» ftrfc-traffic_data_input </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -442,7 +422,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2427.htm">«FRAME_Low_Level_Data_Flow» ftrfc-vehicle_approaching_inter-urban_zone </a><br />
+						<a href="../../EA3/EA2/EA2429.htm">«FRAME_Low_Level_Data_Flow» ftrfc-vehicle_entering_inter-urban_zone </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -465,7 +445,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2419.htm">«FRAME_Low_Level_Data_Flow» ftrfc-presence_indication </a><br />
+						<a href="../../EA3/EA2/EA2408.htm">«FRAME_Low_Level_Data_Flow» ftrfc-carpark_space_occupancy_data </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -488,7 +468,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2428.htm">«FRAME_Low_Level_Data_Flow» ftrfc-vehicle_approaching_urban_zone</a><br />
+						<a href="../../EA3/EA2/EA2427.htm">«FRAME_Low_Level_Data_Flow» ftrfc-vehicle_approaching_inter-urban_zone </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -511,7 +491,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2416.htm">«FRAME_Low_Level_Data_Flow» ftrfc-inter-urban_vehicle_identity_for_violations </a><br />
+						<a href="../../EA3/EA2/EA2426.htm">«FRAME_Low_Level_Data_Flow» ftrfc-urban_vehicle_presence_for_messages </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -534,7 +514,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2415.htm">«FRAME_Low_Level_Data_Flow» ftrfc-inter-urban_traffic_flow_data </a><br />
+						<a href="../../EA3/EA2/EA2410.htm">«FRAME_Low_Level_Data_Flow» ftrfc-freight_vehicle_identity_for_holding_zone </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -557,7 +537,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1727.htm">«FRAME_High_Level_Data_Flow» ftrfc-traffic_data_input </a><br />
+						<a href="../../EA3/EA1/EA1722.htm">«FRAME_High_Level_Data_Flow» ftrfc-inter-urban_data </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -603,8 +583,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2413.htm">«FRAME_Low_Level_Data_Flow» ftrfc-inter-urban_fcd_source_vehicle_image </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA1/EA1694.htm">«FRAME_High_Level_Data_Flow» From Traffic </a><br />
+						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -626,8 +606,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1722.htm">«FRAME_High_Level_Data_Flow» ftrfc-inter-urban_data </a><br />
-						FRAME_High_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA2/EA2415.htm">«FRAME_Low_Level_Data_Flow» ftrfc-inter-urban_traffic_flow_data </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -649,8 +629,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1729.htm">«FRAME_High_Level_Data_Flow» ftrfc-urban_local_traffic_data </a><br />
-						FRAME_High_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA2/EA2422.htm">«FRAME_Low_Level_Data_Flow» ftrfc-traffic_data </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -672,8 +652,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2414.htm">«FRAME_Low_Level_Data_Flow» ftrfc-inter-urban_local_data_for_ramp_metering </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA1/EA1721.htm">«FRAME_High_Level_Data_Flow» ftrfc-freight_vehicle_identity_for_zones </a><br />
+						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -695,7 +675,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2422.htm">«FRAME_Low_Level_Data_Flow» ftrfc-traffic_data </a><br />
+						<a href="../../EA3/EA2/EA2417.htm">«FRAME_Low_Level_Data_Flow» ftrfc-inter-urban_vehicle_presence_for_messages </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -718,7 +698,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2423.htm">«FRAME_Low_Level_Data_Flow» ftrfc-urban_fcd_source_vehicle_image </a><br />
+						<a href="../../EA3/EA2/EA2414.htm">«FRAME_Low_Level_Data_Flow» ftrfc-inter-urban_local_data_for_ramp_metering </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -741,8 +721,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1726.htm">«FRAME_High_Level_Data_Flow» ftrfc-pshvs_inputs </a><br />
-						FRAME_High_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA2/EA2425.htm">«FRAME_Low_Level_Data_Flow» ftrfc-urban_vehicle_identity_for_violations </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -764,7 +744,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2429.htm">«FRAME_Low_Level_Data_Flow» ftrfc-vehicle_entering_inter-urban_zone </a><br />
+						<a href="../../EA3/EA2/EA2421.htm">«FRAME_Low_Level_Data_Flow» ftrfc-traffic_conditions_in_tunnel </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -787,7 +767,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2421.htm">«FRAME_Low_Level_Data_Flow» ftrfc-traffic_conditions_in_tunnel </a><br />
+						<a href="../../EA3/EA2/EA2418.htm">«FRAME_Low_Level_Data_Flow» ftrfc-local_traffic_presence_data </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -810,8 +790,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2417.htm">«FRAME_Low_Level_Data_Flow» ftrfc-inter-urban_vehicle_presence_for_messages </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA1/EA1729.htm">«FRAME_High_Level_Data_Flow» ftrfc-urban_local_traffic_data </a><br />
+						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -833,7 +813,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1728.htm">«FRAME_High_Level_Data_Flow» ftrfc-urban_data </a><br />
+						<a href="../../EA3/EA1/EA1723.htm">«FRAME_High_Level_Data_Flow» ftrfc-inter-urban_traffic_vehicle_identities </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -856,7 +836,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2409.htm">«FRAME_Low_Level_Data_Flow» ftrfc-carpark_vehicle_data </a><br />
+						<a href="../../EA3/EA2/EA2423.htm">«FRAME_Low_Level_Data_Flow» ftrfc-urban_fcd_source_vehicle_image </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -879,8 +859,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1694.htm">«FRAME_High_Level_Data_Flow» From Traffic </a><br />
-						FRAME_High_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA2/EA2409.htm">«FRAME_Low_Level_Data_Flow» ftrfc-carpark_vehicle_data </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -895,6 +875,52 @@
 					<td class="TableRowBottomDashed"  colspan="3">
 						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink24168" /></button>Details:
 							<div id="detailsDIVLink24168" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA3/EA2/EA2430.htm">«FRAME_Low_Level_Data_Flow» ftrfc-vehicle_entering_urban_zone </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink24169" /></button>Details:
+							<div id="detailsDIVLink24169" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA3/EA2/EA2412.htm">«FRAME_Low_Level_Data_Flow» ftrfc-freight_vehicle_identity_for_un/loading_zone </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink24170" /></button>Details:
+							<div id="detailsDIVLink24170" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>

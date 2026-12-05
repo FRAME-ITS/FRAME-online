@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -86,31 +112,31 @@
 						<ul>
 <li><img src="../../../../images/175.png" alt="Diagram"/> <a href="EA1121.htm">DFD F3.6 Operate National Access Point</a></li>
 <li><img src="../../../../images/175.png" alt="Diagram"/> <a href="EA1123.htm">Functional Tree of F3.6 Operate National Access Point</a></li>
-<li><img src="../../../../images/21.png" alt="Activity"/> <a href="EA1212.htm">F3.6.1 Manage NAP Meta-Data Repository</a></li>
-<li><img src="../../../../images/21.png" alt="Activity"/> <a href="EA1213.htm">F3.6.2 Manage Content Provider Registrations</a></li>
-<li><img src="../../../../images/21.png" alt="Activity"/> <a href="EA1214.htm">F3.6.3 Provide Interface for Content Providers</a></li>
-<li><img src="../../../../images/21.png" alt="Activity"/> <a href="EA1215.htm">F3.6.4 Provide Access for NAP Meta-Data Retrieval</a></li>
+<li><img src="../../../../images/21.png" alt="Activity"/> <a href="EA1212.htm">F3.6.1 Manage NAP Metadata Repository</a></li>
+<li><img src="../../../../images/21.png" alt="Activity"/> <a href="EA1213.htm">F3.6.2 Manage Registrations and Provide Authorisation Service</a></li>
+<li><img src="../../../../images/21.png" alt="Activity"/> <a href="EA1214.htm">F3.6.3 Manage Content Providers Metadata</a></li>
+<li><img src="../../../../images/21.png" alt="Activity"/> <a href="EA1215.htm">F3.6.4 Manage Metadata Retrieval</a></li>
 <li><img src="../../../../images/21.png" alt="Activity"/> <a href="EA1216.htm">F3.6.5 Provide NAP User Support</a></li>
 </ul>
 
 					</td>
 					<td class="contentcell"><div class="PageBody">
 	<div class="diagram_image"> 
-<img src="EA1124.png" usemap="#EA1124" border="0" />
+<img src="EA1124.png" usemap="#EA1124" width="669" height="325" border="0" />
 
 <MAP NAME="EA1124">
-<area shape="rect" coords="426,15,555,93" href="EA1073.htm" target="_self">
-<area shape="rect" coords="15,192,150,284" href="EA1236.htm" target="_self">
-<area shape="rect" coords="182,192,317,269" href="EA1237.htm" target="_self">
-<area shape="rect" coords="353,192,488,269" href="EA1238.htm" target="_self">
-<area shape="rect" coords="516,192,651,297" href="EA1239.htm" target="_self">
-<area shape="rect" coords="683,192,818,284" href="EA1240.htm" target="_self">
-<area shape="rect" coords="845,368,966,449" href="EA1216.htm" target="_self">
-<area shape="rect" coords="261,368,369,473" href="EA1213.htm" target="_self">
-<area shape="rect" coords="461,368,581,473" href="EA1214.htm" target="_self">
-<area shape="rect" coords="645,368,767,473" href="EA1215.htm" target="_self">
-<area shape="rect" coords="57,368,177,473" href="EA1212.htm" target="_self">
-<area shape="rect" coords="854,192,989,269" href="EA1241.htm" target="_self">
+<area shape="rect" coords="852,30,1110,186" href="EA1073.htm" target="_self">
+<area shape="rect" coords="30,384,300,567" href="EA1236.htm" target="_self">
+<area shape="rect" coords="363,384,633,537" href="EA1237.htm" target="_self">
+<area shape="rect" coords="705,384,975,537" href="EA1238.htm" target="_self">
+<area shape="rect" coords="1032,384,1302,594" href="EA1239.htm" target="_self">
+<area shape="rect" coords="1365,384,1635,567" href="EA1240.htm" target="_self">
+<area shape="rect" coords="1689,735,1932,897" href="EA1216.htm" target="_self">
+<area shape="rect" coords="522,735,738,945" href="EA1213.htm" target="_self">
+<area shape="rect" coords="921,735,1161,945" href="EA1214.htm" target="_self">
+<area shape="rect" coords="1290,735,1533,945" href="EA1215.htm" target="_self">
+<area shape="rect" coords="114,735,354,945" href="EA1212.htm" target="_self">
+<area shape="rect" coords="1707,384,1977,537" href="EA1241.htm" target="_self">
 </MAP>
  </div>
 	<div class="ObjectTitle">Functional Tree of F3.6 Operate National Access Point : Logical diagram</div>

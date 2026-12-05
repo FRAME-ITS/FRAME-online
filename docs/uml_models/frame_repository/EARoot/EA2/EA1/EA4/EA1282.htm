@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-<title>F4.3 Provide PT Management</title>
+<title>F4.2.8 Plan New PT Service Schedule</title>
 <link href="../../../../css/ea.css" rel="stylesheet" type="text/css" />
 <script language="JavaScript" src="../../../../js/displayToc.js" type="text/javascript"></script>
 <script>
@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -64,12 +90,12 @@
 <div class="section group" >
 
 		<div class="col span_2_of_2 header_frame">
-			<h1> F4.3 Provide PT Management </h1>
+			<h1> F4.2.8 Plan New PT Service Schedule </h1>
 			<!-- <img class="header_image" src="../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
 			<img class="header_image" src="../../../../images/ea-banner.png" align="right" alt="Header Image" />
 		</div>
 		<div class="col span_2_of_2 breadcrumb_frame">
-			<p><a href="../../../EA3.htm">Frame Repository</a> / <a href="../../EA976.htm">Frame Functional View</a> / <a href="../EA985.htm">Functionality</a> / <a href="EA1269.htm">Functional Area F4 - Manage Public Transport Operations</a> / <a href="EA1270.htm">F4. Manage Public Transport Operations</a> / <a href="EA1282.htm">F4.3 Provide PT Management</a></p>
+			<p><a href="../../../EA3.htm">Frame Repository</a> / <a href="../../EA976.htm">Frame Functional View</a> / <a href="../EA985.htm">Functionality</a> / <a href="EA1269.htm">Functional Area F4 - Manage Public Transport Operations</a> / <a href="EA1270.htm">F4. Manage Public Transport Operations</a> / <a href="EA1286.htm">F4.2 Plan PT Service</a> / <a href="EA1282.htm">F4.2.8 Plan New PT Service Schedule</a></p>
 		</div>
 			
 		<table class="contentmaintable">
@@ -84,18 +110,12 @@
 					<td class="indexcell">
 						<div class="projectBrowserTitle">Project: </div>
 						<ul>
-<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="EA1259.htm">DFD F4.3  Provide PT Management</a></li>
-<li><img src="../../../../images/21.png" alt="Activity"/> <a href="EA1287.htm">F4.3.2 Provide PT Maintenance Co-ordination</a></li>
-<li><img src="../../../../images/21.png" alt="Activity"/> <a href="EA1288.htm">F4.3.6 Monitor PT Infrastructure</a></li>
-<li><img src="../../../../images/21.png" alt="Activity"/> <a href="EA1289.htm">F4.3.8 Provide PT Driver management PT Operator interface</a></li>
-<li><img src="../../../../images/21.png" alt="Activity"/> <a href="EA1290.htm">F4.3.9 Provide PT Driver interface for management</a></li>
-<li><img src="../../../../images/21.png" alt="Activity"/> <a href="EA1291.htm">F4.3.10 Provide PT Driver Management</a></li>
-</ul>
+<a href="EA1286.htm">F4.2 Plan PT Service</a></ul>
 
 					</td>
 					<td class="contentcell"><div class="pageHeader"></div>
 <div class="PageBody">
-	<span class="ObjectTitle">F4.3 Provide PT Management  : Public  &lt;&lt;FRAME_High_Level_Function&gt;&gt; FRAME_High_Level_Function</span>
+	<span class="ObjectTitle">F4.2.8 Plan New PT Service Schedule  : Public  &lt;&lt;FRAME_Low_Level_Function&gt;&gt; FRAME_Low_Level_Function</span>
 	<table border="0" class="ObjectDetails">
 		<tr>
 			<td width="15%" class="ObjectDetailsTopic">Created:</td>
@@ -103,7 +123,7 @@
 		</tr>
 		<tr>
 			<td class="ObjectDetailsTopic">Modified:</td>
-			<td class="ObjectDetailsValue">12.11.2021 13:03:03</td>
+			<td class="ObjectDetailsValue">08.09.2021 11:24:40</td>
 		</tr>
 		<tr style="height: 10px"><td colspan="2"></td></tr>
 		<tr>
@@ -148,19 +168,20 @@
 		</tr>
 		<tr id="adv00" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">UUID:</td>
-			<td class="ObjectDetailsValue">{29AD1A4E-431A-4a7c-BE08-C8D119466A60}</td>
+			<td class="ObjectDetailsValue">{6646E43B-CB56-4531-A39F-0D4D27299BFC}</td>
 		</tr>
 		<tr id="adv01" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Appears In:</td>
-			<td class="ObjectDetailsValue"><a href="EA1253.htm">Functional Tree of Area F4 Manage Public Transport Operations</a>, <a href="EA1251.htm">DFD F4  Manage Public Transport Operations</a></td>
+			<td class="ObjectDetailsValue"><a href="EA1253.htm">Functional Tree of Area F4 Manage Public Transport Operations</a>, <a href="EA1257.htm">DFD F4.2  Plan PT Service</a></td>
 		</tr>
 	</table>
-	<div class="ObjectDetailsNotes">This High-level Function shall provide operation management functionality by managing drivers, crew and vehicles. It shall cover the provision of on-demand transport services to individual travellers and car sharing services. The Function shall continuously monitor the status of the infrastructure and vehicles and then deal with routine and non-routine maintenance.&lt;br/&gt;</div>
+	<div class="ObjectDetailsNotes">This Function shall be capable of providing the following facilities:&lt;br/&gt;&lt;br/&gt;(1) The ability to prepare new PT Service Plans at the request of the PT Operator, taking account of constraints such as, the geographic area to be served, quality of service parameters (e.g. frequency of Vehicles, required routes), timetables, synchronisation, PT Driver duty scheduling, co-ordination with other modes of transport, etc.&lt;br/&gt;(2) The ability to also prepare new PT Service Plans that are variations in the normal service provision when input is received about such things as special events, unusual traffic conditions, changes in the services provided by other PT operations, the occurrence of incidents that affect the flow of traffic in the road network and requests resulting from the implementation of a demand management strategy. &lt;br/&gt;(3) The ability to send the newly prepared PT Service Plans to the Manage PT Service Plan Data function for use by other PT functionality and to other Functional Areas, such Provide Traveller Journey Assistance, where it will be used to plan Travellers&#39; trips.&lt;br/&gt;(4) The ability to also send newly prepared PT Service Plans to other instances of this functionality such as different PT service providers and the operators of other transport modes.&lt;br/&gt;</div>
 
 	<div class="TableGroup" id="TableGroup">
 		<ul class="ItemTitle">
 			<li onClick="parent != null ? parent.toggleItem('AssociationsTo') : toggleItem('AssociationsTo');" id="AssociationsToTitle">Associations To</li>
 			<li onClick="parent != null ? parent.toggleItem('AssociationsFrom') : toggleItem('AssociationsFrom');" id="AssociationsFromTitle">Associations From</li>
+			<li onClick="parent != null ? parent.toggleItem('Requirements') : toggleItem('Requirements');" id="RequirementsTitle">Requirements</li>
 			<li onClick="parent != null ? parent.toggleItem('CustomProperties') : toggleItem('CustomProperties');" id="CustomPropertiesTitle">Advanced</li>
 		</ul>
 		<div class="ItemBody" id="AssociationsToTable">
@@ -172,7 +193,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2617.htm">«FRAME_Low_Level_Data_Flow» mpto_current_driver_availability</a><br />
+						<a href="../../EA3/EA2/EA4080.htm">«FRAME_Low_Level_Data_Flow» tors.ptms-pt_planning </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -186,8 +207,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7888" /></button>Details:
-							<div id="detailsDIVLink7888" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7813" /></button>Details:
+							<div id="detailsDIVLink7813" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -195,7 +216,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA4079.htm">«FRAME_Low_Level_Data_Flow» tors.ptms-plans </a><br />
+						<a href="../../EA3/EA2/EA2676.htm">«FRAME_Low_Level_Data_Flow» mpto_PT_schdeules_for_demand_services </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -209,8 +230,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7889" /></button>Details:
-							<div id="detailsDIVLink7889" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7814" /></button>Details:
+							<div id="detailsDIVLink7814" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -218,7 +239,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2281.htm">«FRAME_Low_Level_Data_Flow» fo.pto-update_driver_details </a><br />
+						<a href="../../EA3/EA2/EA2597.htm">«FRAME_Low_Level_Data_Flow» mpto.ptja_pt_services_for_trip_monitoring </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -232,8 +253,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7890" /></button>Details:
-							<div id="detailsDIVLink7890" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7815" /></button>Details:
+							<div id="detailsDIVLink7815" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -241,7 +262,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2618.htm">«FRAME_Low_Level_Data_Flow» mpto_current_driver_statistics</a><br />
+						<a href="../../EA3/EA2/EA2582.htm">«FRAME_Low_Level_Data_Flow» mpto.mt_current_services </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -255,8 +276,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7891" /></button>Details:
-							<div id="detailsDIVLink7891" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7816" /></button>Details:
+							<div id="detailsDIVLink7816" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -264,7 +285,30 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2632.htm">«FRAME_Low_Level_Data_Flow» mpto_driver_statistics_request</a><br />
+						<a href="EA1286.htm">«FRAME_High_Level_Function» F4.2 Plan PT Service</a><br />
+						FRAME_High_Level_Function «componentof» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7817" /></button>Details:
+							<div id="detailsDIVLink7817" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA3/EA2/EA2591.htm">«FRAME_Low_Level_Data_Flow» mpto.pscs_PT_services_and_schedules </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -278,8 +322,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7892" /></button>Details:
-							<div id="detailsDIVLink7892" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7818" /></button>Details:
+							<div id="detailsDIVLink7818" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -287,7 +331,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2653.htm">«FRAME_Low_Level_Data_Flow» mpto_maintenance_plans</a><br />
+						<a href="../../EA3/EA2/EA2594.htm">«FRAME_Low_Level_Data_Flow» mpto.ptja_available_pt_services </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -301,8 +345,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7893" /></button>Details:
-							<div id="detailsDIVLink7893" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7819" /></button>Details:
+							<div id="detailsDIVLink7819" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -310,7 +354,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA4020.htm">«FRAME_Low_Level_Data_Flow» to.pto-driver_scheduking_failed </a><br />
+						<a href="../../EA3/EA2/EA2716.htm">«FRAME_Low_Level_Data_Flow» mpto_revised_services_and_schedules</a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -324,8 +368,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7894" /></button>Details:
-							<div id="detailsDIVLink7894" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7820" /></button>Details:
+							<div id="detailsDIVLink7820" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -333,7 +377,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3896.htm">«FRAME_Low_Level_Data_Flow» td.ptd-scheduling </a><br />
+						<a href="../../EA3/EA2/EA2744.htm">«FRAME_Low_Level_Data_Flow» mpto_updated_scheduling</a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -347,8 +391,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7895" /></button>Details:
-							<div id="detailsDIVLink7895" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7821" /></button>Details:
+							<div id="detailsDIVLink7821" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -356,7 +400,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2275.htm">«FRAME_Low_Level_Data_Flow» fo.pto-request_driver_statistics </a><br />
+						<a href="../../EA3/EA2/EA2639.htm">«FRAME_Low_Level_Data_Flow» mpto_fare_strategies </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -370,123 +414,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7896" /></button>Details:
-							<div id="detailsDIVLink7896" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2742.htm">«FRAME_Low_Level_Data_Flow» mpto_updated_driver_status</a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7897" /></button>Details:
-							<div id="detailsDIVLink7897" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2660.htm">«FRAME_Low_Level_Data_Flow» mpto_new_driver_schedule</a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7898" /></button>Details:
-							<div id="detailsDIVLink7898" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2631.htm">«FRAME_Low_Level_Data_Flow» mpto_driver_scheduling_failed</a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7899" /></button>Details:
-							<div id="detailsDIVLink7899" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1995.htm">«FRAME_High_Level_Data_Flow» to.pto-PT_driver_management_outputs </a><br />
-						FRAME_High_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7900" /></button>Details:
-							<div id="detailsDIVLink7900" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3985.htm">«FRAME_Low_Level_Data_Flow» tmo.ptmo-plans </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7901" /></button>Details:
-							<div id="detailsDIVLink7901" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7822" /></button>Details:
+							<div id="detailsDIVLink7822" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -508,8 +437,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7902" /></button>Details:
-							<div id="detailsDIVLink7902" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7823" /></button>Details:
+							<div id="detailsDIVLink7823" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -517,7 +446,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2741.htm">«FRAME_Low_Level_Data_Flow» mpto_updated_driver_details</a><br />
+						<a href="../../EA3/EA2/EA2677.htm">«FRAME_Low_Level_Data_Flow» mpto_PT_schedules_for_vehicle_sharing </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -531,8 +460,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7903" /></button>Details:
-							<div id="detailsDIVLink7903" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7824" /></button>Details:
+							<div id="detailsDIVLink7824" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -540,7 +469,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2629.htm">«FRAME_Low_Level_Data_Flow» mpto_demand_vehicle_repaired</a><br />
+						<a href="../../EA3/EA2/EA2710.htm">«FRAME_Low_Level_Data_Flow» mpto_requested_schedule_for_vehicle </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -554,8 +483,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7904" /></button>Details:
-							<div id="detailsDIVLink7904" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7825" /></button>Details:
+							<div id="detailsDIVLink7825" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -563,7 +492,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA4021.htm">«FRAME_Low_Level_Data_Flow» to.pto-driver_statistics </a><br />
+						<a href="../../EA3/EA2/EA3975.htm">«FRAME_Low_Level_Data_Flow» tmms.mms-plannings </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -577,8 +506,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7905" /></button>Details:
-							<div id="detailsDIVLink7905" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7826" /></button>Details:
+							<div id="detailsDIVLink7826" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -596,8 +525,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1653.htm">«FRAME_High_Level_Data_Flow» fo.pto-PT_driver_management_inputs </a><br />
-						FRAME_High_Level_Data_Flow «OUT» 
+						<a href="../../../EA1/EA804.htm">«FRAME_User_Need» 10.1.1.1</a><br />
+						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -610,8 +539,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7906" /></button>Details:
-							<div id="detailsDIVLink7906" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7827" /></button>Details:
+							<div id="detailsDIVLink7827" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -619,7 +548,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2604.htm">«FRAME_Low_Level_Data_Flow» mpto_available_services </a><br />
+						<a href="../../EA3/EA2/EA2770.htm">«FRAME_Low_Level_Data_Flow» mt.mpto_request_incident_service_change </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -633,8 +562,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7907" /></button>Details:
-							<div id="detailsDIVLink7907" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7828" /></button>Details:
+							<div id="detailsDIVLink7828" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -642,30 +571,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2085.htm">«FRAME_Low_Level_Data_Flow» fd.ptd-driver_status </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7908" /></button>Details:
-							<div id="detailsDIVLink7908" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2337.htm">«FRAME_Low_Level_Data_Flow» fors.ptms-plans </a><br />
+						<a href="../../EA3/EA2/EA2338.htm">«FRAME_Low_Level_Data_Flow» fors.ptms-pt_planning </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -679,8 +585,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7909" /></button>Details:
-							<div id="detailsDIVLink7909" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7829" /></button>Details:
+							<div id="detailsDIVLink7829" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -688,53 +594,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1289.htm">«FRAME_Low_Level_Function» F4.3.8 Provide PT Driver management PT Operator interface</a><br />
-						FRAME_Low_Level_Function «componentof» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7910" /></button>Details:
-							<div id="detailsDIVLink7910" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1291.htm">«FRAME_Low_Level_Function» F4.3.10 Provide PT Driver Management</a><br />
-						FRAME_Low_Level_Function «componentof» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7911" /></button>Details:
-							<div id="detailsDIVLink7911" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2628.htm">«FRAME_Low_Level_Data_Flow» mpto_demand_vehicle_faulty</a><br />
+						<a href="../../EA3/EA2/EA2215.htm">«FRAME_Low_Level_Data_Flow» fmms.mms-plannings </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -748,8 +608,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7912" /></button>Details:
-							<div id="detailsDIVLink7912" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7830" /></button>Details:
+							<div id="detailsDIVLink7830" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -757,8 +617,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1290.htm">«FRAME_Low_Level_Function» F4.3.9 Provide PT Driver interface for management</a><br />
-						FRAME_Low_Level_Function «componentof» 
+						<a href="../../../EA1/EA806.htm">«FRAME_User_Need» 10.1.1.3</a><br />
+						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -771,8 +631,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7913" /></button>Details:
-							<div id="detailsDIVLink7913" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7831" /></button>Details:
+							<div id="detailsDIVLink7831" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -780,7 +640,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2609.htm">«FRAME_Low_Level_Data_Flow» mpto_complete_scheduling </a><br />
+						<a href="../../EA3/EA2/EA2774.htm">«FRAME_Low_Level_Data_Flow» mt.mpto_traffic_management_strategies </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -794,8 +654,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7914" /></button>Details:
-							<div id="detailsDIVLink7914" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7832" /></button>Details:
+							<div id="detailsDIVLink7832" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -803,8 +663,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1287.htm">«FRAME_Low_Level_Function» F4.3.2 Provide PT Maintenance Co-ordination</a><br />
-						FRAME_Low_Level_Function «componentof» 
+						<a href="../../../EA1/EA838.htm">«FRAME_User_Need» 10.1.0.3</a><br />
+						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -817,8 +677,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7915" /></button>Details:
-							<div id="detailsDIVLink7915" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7833" /></button>Details:
+							<div id="detailsDIVLink7833" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -826,7 +686,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2714.htm">«FRAME_Low_Level_Data_Flow» mpto_revised_driver_servce_instructions</a><br />
+						<a href="../../EA3/EA2/EA2773.htm">«FRAME_Low_Level_Data_Flow» mt.mpto_road_network_traffic_predictions </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -840,8 +700,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7916" /></button>Details:
-							<div id="detailsDIVLink7916" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7834" /></button>Details:
+							<div id="detailsDIVLink7834" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -849,7 +709,30 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2226.htm">«FRAME_Low_Level_Data_Flow» fmo.ptmo-plans </a><br />
+						<a href="../../../EA1/EA839.htm">«FRAME_User_Need» 10.1.0.4</a><br />
+						FRAME_User_Need «Servedby» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7835" /></button>Details:
+							<div id="detailsDIVLink7835" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA3/EA2/EA2706.htm">«FRAME_Low_Level_Data_Flow» mpto_request_schedule_for_vehicle </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -863,8 +746,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7917" /></button>Details:
-							<div id="detailsDIVLink7917" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7836" /></button>Details:
+							<div id="detailsDIVLink7836" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -872,8 +755,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1757.htm">«FRAME_High_Level_Data_Flow» mpto_alarms_and_faults </a><br />
-						FRAME_High_Level_Data_Flow «OUT» 
+						<a href="../../../EA1/EA784.htm">«FRAME_User_Need» 2.1.0.1</a><br />
+						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -886,8 +769,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7918" /></button>Details:
-							<div id="detailsDIVLink7918" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7837" /></button>Details:
+							<div id="detailsDIVLink7837" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -895,8 +778,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1288.htm">«FRAME_Low_Level_Function» F4.3.6 Monitor PT Infrastructure</a><br />
-						FRAME_Low_Level_Function «componentof» 
+						<a href="../../EA3/EA2/EA2731.htm">«FRAME_Low_Level_Data_Flow» mpto_service_planning_strategies</a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -909,9 +792,201 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7919" /></button>Details:
-							<div id="detailsDIVLink7919" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7838" /></button>Details:
+							<div id="detailsDIVLink7838" class="DetailsDiv" >
 							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA3/EA2/EA2653.htm">«FRAME_Low_Level_Data_Flow» mpto_maintenance_plans</a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7839" /></button>Details:
+							<div id="detailsDIVLink7839" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA3/EA2/EA2138.htm">«FRAME_Low_Level_Data_Flow» fesp.peo-planned_events </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7840" /></button>Details:
+							<div id="detailsDIVLink7840" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA3/EA2/EA2717.htm">«FRAME_Low_Level_Data_Flow» mpto_route_data_for_planning </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7841" /></button>Details:
+							<div id="detailsDIVLink7841" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA3/EA2/EA2736.htm">«FRAME_Low_Level_Data_Flow» mpto_typical_travel_times</a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7842" /></button>Details:
+							<div id="detailsDIVLink7842" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA3/EA2/EA2678.htm">«FRAME_Low_Level_Data_Flow» mpto_PT_scheduling </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7843" /></button>Details:
+							<div id="detailsDIVLink7843" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../../EA1/EA836.htm">«FRAME_User_Need» 10.1.0.1</a><br />
+						FRAME_User_Need «Servedby» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7844" /></button>Details:
+							<div id="detailsDIVLink7844" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA3/EA2/EA2768.htm">«FRAME_Low_Level_Data_Flow» mt.mpto_request_demand_service_change </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink7845" /></button>Details:
+							<div id="detailsDIVLink7845" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+
+			</table>
+		</div>
+		<div class="ItemBody" id="RequirementsTable">
+			<table class="Table ea_table">
+				<tr>
+					<td width="60%" class="TableHeading">Requirement</td>
+					<td width="10%" class="TableHeading">Type</td>
+					<td width="10%" class="TableHeading">Status</td>
+					<td width="10%" class="TableHeading">Difficulty</td>
+					<td width="10%" class="TableHeading">Priority</td>
+					<td width="10%" class="TableHeading">Stability</td>
+				</tr>
+				<tr>
+					<td width="60%" class="TableRow">Functional</td>
+					<td width="10%" class="TableRow">Functional</td>
+					<td width="10%" class="TableRow">Proposed</td>
+					<td width="10%" class="TableRow">Medium</td>
+					<td width="10%" class="TableRow">Medium</td>
+					<td width="10%" class="TableRow">Moderate</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="6">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement7846" /></button>Details:
+							<div id="detailsDIVRequirement7846" class="DetailsDiv" >
+							<div class="ObjectDetailsNotes">(a) collect planning strategies, plans for road works, other (Multi-Modal and similar, i.e. Road Related) services planning, plans for special events, predicted traffic conditions, historic journey times and specific service requests using the relevant input data flows;&lt;br/&gt;(b) obtain the details of the existing PT Service Plans from the Manage PT Service Plan Data Store using the updated scheduling data flow to request and the PT scheduling data flow to provide the details;&lt;br/&gt;(c) enable the PT Operator to combine the above information and requirements and initiate the definition of a new PT Service Plans including fares strategies, using the service planning strategies data flow;&lt;br/&gt;(d) make the selected the new PT Service Plans available to other functions in the Manage PT and Manage Traffic Functional Areas using the relevant output data flows;&lt;br/&gt;(e) also make the new PT Service Plans available to other (Multi-Modal and similar, i.e. Road Related) systems using the planning output data flows&lt;br/&gt;(f) send the new PT Service Plans to the Manage PT Service Plan Data Store function for loading into that Data Store the updated scheduling data flow;&lt;br/&gt;(g) send the new PT Service Plans to the Provide PT Operator Interface to PT Schedule Plans function using the revised services and schedules data flow.&lt;br/&gt;</div>
+
 							</div>
 						</div>
 					</td>

@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -85,11 +111,11 @@
 						<div class="projectBrowserTitle">Project: </div>
 						<ul>
 <li><img src="../../images/188.png" alt="Diagram"/> <a href="EA28.htm">User Need Group 6 Travel Information</a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA228.htm">6.1 Pre-trip Information</a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA229.htm">6.2 On-trip Information  </a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA230.htm">6.3 Personal Information Services  </a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA231.htm">6.4 Route Guidance and Navigation</a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA232.htm">6.5 Public Information Services  </a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA147.htm">6.1 Pre-trip Information</a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA148.htm">6.2 On-trip Information  </a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA149.htm">6.3 Personal Information Services  </a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA150.htm">6.4 Route Guidance and Navigation</a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA151.htm">6.5 Public Information Services  </a></li>
 </ul>
 
 					</td>
@@ -171,7 +197,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA229.htm">«FRAME_User_Need_Service» 6.2 On-trip Information  </a><br />
+						<a href="EA150.htm">«FRAME_User_Need_Service» 6.4 Route Guidance and Navigation</a><br />
 						FRAME_User_Need_Service «belongsto» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -194,7 +220,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA231.htm">«FRAME_User_Need_Service» 6.4 Route Guidance and Navigation</a><br />
+						<a href="EA149.htm">«FRAME_User_Need_Service» 6.3 Personal Information Services  </a><br />
 						FRAME_User_Need_Service «belongsto» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -217,7 +243,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA228.htm">«FRAME_User_Need_Service» 6.1 Pre-trip Information</a><br />
+						<a href="EA151.htm">«FRAME_User_Need_Service» 6.5 Public Information Services  </a><br />
 						FRAME_User_Need_Service «belongsto» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -240,7 +266,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA230.htm">«FRAME_User_Need_Service» 6.3 Personal Information Services  </a><br />
+						<a href="EA147.htm">«FRAME_User_Need_Service» 6.1 Pre-trip Information</a><br />
 						FRAME_User_Need_Service «belongsto» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -263,7 +289,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA232.htm">«FRAME_User_Need_Service» 6.5 Public Information Services  </a><br />
+						<a href="EA148.htm">«FRAME_User_Need_Service» 6.2 On-trip Information  </a><br />
 						FRAME_User_Need_Service «belongsto» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">

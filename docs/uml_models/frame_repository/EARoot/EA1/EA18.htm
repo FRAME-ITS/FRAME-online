@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -101,19 +127,19 @@
 					</td>
 					<td class="contentcell"><div class="PageBody">
 	<div class="diagram_image"> 
-<img src="EA19.png" usemap="#EA19" border="0" />
+<img src="EA19.png" usemap="#EA19" width="620" height="725" border="0" />
 
 <MAP NAME="EA19">
-<area shape="rect" coords="15,8,285,218" href="EA59.htm" target="_self">
-<area shape="rect" coords="15,818,279,1044" href="EA32.htm" target="_self">
-<area shape="rect" coords="650,530,915,774" href="EA30.htm" target="_self">
-<area shape="rect" coords="330,533,596,777" href="EA34.htm" target="_self">
-<area shape="rect" coords="15,533,279,773" href="EA65.htm" target="_self">
-<area shape="rect" coords="645,263,911,488" href="EA28.htm" target="_self">
-<area shape="rect" coords="330,263,596,488" href="EA26.htm" target="_self">
-<area shape="rect" coords="15,263,279,488" href="EA24.htm" target="_self">
-<area shape="rect" coords="650,8,915,218" href="EA22.htm" target="_self">
-<area shape="rect" coords="330,8,596,218" href="EA20.htm" target="_self">
+<area shape="rect" coords="30,15,570,435" href="EA59.htm" target="_self">
+<area shape="rect" coords="30,1635,558,2088" href="EA32.htm" target="_self">
+<area shape="rect" coords="1299,1059,1830,1548" href="EA30.htm" target="_self">
+<area shape="rect" coords="660,1065,1191,1554" href="EA34.htm" target="_self">
+<area shape="rect" coords="30,1065,558,1545" href="EA65.htm" target="_self">
+<area shape="rect" coords="1290,525,1821,975" href="EA28.htm" target="_self">
+<area shape="rect" coords="660,525,1191,975" href="EA26.htm" target="_self">
+<area shape="rect" coords="30,525,558,975" href="EA24.htm" target="_self">
+<area shape="rect" coords="1299,15,1830,435" href="EA22.htm" target="_self">
+<area shape="rect" coords="660,15,1191,435" href="EA20.htm" target="_self">
 </MAP>
  </div>
 	<div class="ObjectTitle">FRAME User Needs : Requirements diagram</div>

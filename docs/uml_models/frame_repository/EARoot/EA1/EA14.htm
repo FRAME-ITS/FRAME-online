@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -85,23 +111,23 @@
 						<div class="projectBrowserTitle">Project: </div>
 						<ul>
 <li><img src="../../images/175.png" alt="Diagram"/> <a href="EA14.htm">01 C-ITS User Needs</a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA162.htm">11 C-ITS</a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA163.htm">FRAME_User_Need Service 1 Road Safety</a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA164.htm">FRAME_User_Need_Group1</a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA165.htm">FRAME_User_Need_Service 2 Traffic Efficiency</a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA166.htm">FRAME_User_Need_Service 3 Driving Comfort</a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA969.htm">11 C-ITS</a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA970.htm">FRAME_User_Need Service 1 Road Safety</a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA971.htm">FRAME_User_Need_Group1</a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA972.htm">FRAME_User_Need_Service 2 Traffic Efficiency</a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA973.htm">FRAME_User_Need_Service 3 Driving Comfort</a></li>
 </ul>
 
 					</td>
 					<td class="contentcell"><div class="PageBody">
 	<div class="diagram_image"> 
-<img src="EA15.png" usemap="#EA15" border="0" />
+<img src="EA15.png" usemap="#EA15" width="2158" height="1865" border="0" />
 
 <MAP NAME="EA15">
-<area shape="rect" coords="1217,15,1532,119" href="EA162.htm" target="_self">
-<area shape="rect" coords="546,296,756,401" href="EA163.htm" target="_self">
-<area shape="rect" coords="1206,279,1416,384" href="EA165.htm" target="_self">
-<area shape="rect" coords="2063,296,2273,401" href="EA166.htm" target="_self">
+<area shape="rect" coords="2433,30,3063,237" href="EA969.htm" target="_self">
+<area shape="rect" coords="1092,591,1512,801" href="EA970.htm" target="_self">
+<area shape="rect" coords="2412,558,2832,768" href="EA972.htm" target="_self">
+<area shape="rect" coords="4125,591,4545,801" href="EA973.htm" target="_self">
 </MAP>
  </div>
 	<div class="ObjectTitle">01 C-ITS User Needs : FRAME_Diagram diagram</div>

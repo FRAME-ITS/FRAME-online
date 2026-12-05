@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -101,12 +127,12 @@
 					</td>
 					<td class="contentcell"><div class="PageBody">
 	<div class="diagram_image"> 
-<img src="EA4179.png" usemap="#EA4179" border="0" />
+<img src="EA4179.png" usemap="#EA4179" width="360" height="295" border="0" />
 
 <MAP NAME="EA4179">
-<area shape="rect" coords="338,207,473,312" href="../EA2/EA4260.htm" target="_self">
-<area shape="rect" coords="68,207,203,312" href="../EA2/EA4261.htm" target="_self">
-<area shape="rect" coords="203,15,338,110" href="EA4178.htm" target="_self">
+<area shape="rect" coords="675,414,945,624" href="../EA2/EA4281.htm" target="_self">
+<area shape="rect" coords="135,414,405,624" href="../EA2/EA4282.htm" target="_self">
+<area shape="rect" coords="405,30,675,219" href="EA4178.htm" target="_self">
 </MAP>
  </div>
 	<div class="ObjectTitle">Maintenance Organisation :  diagram</div>

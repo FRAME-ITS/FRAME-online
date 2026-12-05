@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -168,30 +194,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3412.htm">«FRAME_Low_Level_Data_Flow» psef_eCall_responses </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink4346" /></button>Details:
-							<div id="detailsDIVLink4346" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3446.htm">«FRAME_Low_Level_Data_Flow» psef_roadside_emergency_call_full_response</a><br />
+						<a href="../../EA3/EA2/EA3407.htm">«FRAME_Low_Level_Data_Flow» psef_control_progress_report_processing_response </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -237,7 +240,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3407.htm">«FRAME_Low_Level_Data_Flow» psef_control_progress_report_processing_response </a><br />
+						<a href="../../EA3/EA2/EA3423.htm">«FRAME_Low_Level_Data_Flow» psef_global_emergency_progress_report </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -260,7 +263,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3423.htm">«FRAME_Low_Level_Data_Flow» psef_global_emergency_progress_report </a><br />
+						<a href="../../EA3/EA2/EA3412.htm">«FRAME_Low_Level_Data_Flow» psef_eCall_responses </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -306,8 +309,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1066.htm">«FRAME_High_Level_Function» F2.1.2 Manage Emergency Intervention</a><br />
-						FRAME_High_Level_Function «componentof» 
+						<a href="../../EA3/EA2/EA3446.htm">«FRAME_Low_Level_Data_Flow» psef_roadside_emergency_call_full_response</a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -352,7 +355,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3419.htm">«FRAME_Low_Level_Data_Flow» psef_emergency_id_for_re-classification </a><br />
+						<a href="../../EA3/EA2/EA3387.htm">«FRAME_Low_Level_Data_Flow» psef.mt_incident_data_update </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -375,8 +378,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3387.htm">«FRAME_Low_Level_Data_Flow» psef.mt_incident_data_update </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="EA1066.htm">«FRAME_High_Level_Function» F2.1.2 Manage Emergency Intervention</a><br />
+						FRAME_High_Level_Function «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -396,20 +399,10 @@
 						</div>
 					</td>
 				</tr>
-
-			</table>
-		</div>
-		<div class="ItemBody" id="AssociationsFromTable">
-			<table class="Table ea_table">
-				<tr>
-					<td width="40%" class="TableHeading">Element</td>
-					<td width="30%" class="TableHeading">Source Role</td>
-					<td width="30%" class="TableHeading">Target Role</td>
-				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA493.htm">«FRAME_User_Need» 7.6.1.1</a><br />
-						FRAME_User_Need «Servedby» 
+						<a href="../../EA3/EA2/EA3419.htm">«FRAME_Low_Level_Data_Flow» psef_emergency_id_for_re-classification </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -429,10 +422,20 @@
 						</div>
 					</td>
 				</tr>
+
+			</table>
+		</div>
+		<div class="ItemBody" id="AssociationsFromTable">
+			<table class="Table ea_table">
+				<tr>
+					<td width="40%" class="TableHeading">Element</td>
+					<td width="30%" class="TableHeading">Source Role</td>
+					<td width="30%" class="TableHeading">Target Role</td>
+				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3406.htm">«FRAME_Low_Level_Data_Flow» psef_control_progress_report_processing </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../../EA1/EA396.htm">«FRAME_User_Need» 7.6.1.1</a><br />
+						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -454,7 +457,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2097.htm">«FRAME_Low_Level_Data_Flow» fes-emergency_progress_report </a><br />
+						<a href="../../EA3/EA2/EA3415.htm">«FRAME_Low_Level_Data_Flow» psef_emergency_description_for_progress_reports </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -477,7 +480,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA275.htm">«FRAME_User_Need» 7.2.1.3</a><br />
+						<a href="../../../EA1/EA194.htm">«FRAME_User_Need» 7.2.1.3</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -500,7 +503,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3415.htm">«FRAME_Low_Level_Data_Flow» psef_emergency_description_for_progress_reports </a><br />
+						<a href="../../EA3/EA2/EA3426.htm">«FRAME_Low_Level_Data_Flow» psef_individual_emergency_progress_report </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -523,8 +526,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA274.htm">«FRAME_User_Need» 7.2.1.2</a><br />
-						FRAME_User_Need «Servedby» 
+						<a href="../../EA3/EA2/EA2097.htm">«FRAME_Low_Level_Data_Flow» fes-emergency_progress_report </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -546,8 +549,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3426.htm">«FRAME_Low_Level_Data_Flow» psef_individual_emergency_progress_report </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../../EA1/EA193.htm">«FRAME_User_Need» 7.2.1.2</a><br />
+						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -569,8 +572,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3418.htm">«FRAME_Low_Level_Data_Flow» psef_emergency_id_for_processing </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../../EA1/EA796.htm">«FRAME_User_Need» 5.1.0.4</a><br />
+						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -592,8 +595,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA870.htm">«FRAME_User_Need» 5.1.0.4</a><br />
-						FRAME_User_Need «Servedby» 
+						<a href="../../EA3/EA2/EA3418.htm">«FRAME_Low_Level_Data_Flow» psef_emergency_id_for_processing </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -608,6 +611,29 @@
 					<td class="TableRowBottomDashed"  colspan="3">
 						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink4364" /></button>Details:
 							<div id="detailsDIVLink4364" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA3/EA2/EA3406.htm">«FRAME_Low_Level_Data_Flow» psef_control_progress_report_processing </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink4365" /></button>Details:
+							<div id="detailsDIVLink4365" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -636,8 +662,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="6">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement4365" /></button>Details:
-							<div id="detailsDIVRequirement4365" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement4366" /></button>Details:
+							<div id="detailsDIVRequirement4366" class="DetailsDiv" >
 							<div class="ObjectDetailsNotes">(a) wait for an emergency to process;&lt;br/&gt;(b) load all information on emergency;&lt;br/&gt;(c) send fully informed acknowledgement to Traveller and authorities;&lt;br/&gt;(d) receive progress reports from Emergency Services;&lt;br/&gt;(e) analyse reports in order to verify that process is OK;&lt;br/&gt;(f) collate reports and send a global progress report to Emergency Services and relevant authorities;&lt;br/&gt;(g) in case of any problem request for e-classification or re-planning;&lt;br/&gt;(h) store all information on process.&lt;br/&gt;</div>
 
 							</div>

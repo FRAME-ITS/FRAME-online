@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-<title>9.5.7.1</title>
+<title>6.1.2.11</title>
 <link href="../../css/ea.css" rel="stylesheet" type="text/css" />
 <script language="JavaScript" src="../../js/displayToc.js" type="text/javascript"></script>
 <script>
@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -64,12 +90,12 @@
 <div class="section group" >
 
 		<div class="col span_2_of_2 header_frame">
-			<h1> 9.5.7.1 </h1>
+			<h1> 6.1.2.11 </h1>
 			<!-- <img class="header_image" src="../../images/ea-banner.png" align="right" alt="Header Image" />-->
 			<img class="header_image" src="../../images/ea-banner.png" align="right" alt="Header Image" />
 		</div>
 		<div class="col span_2_of_2 breadcrumb_frame">
-			<p><a href="../EA3.htm">Frame Repository</a> / <a href="EA58.htm">FRAME User Needs</a> / <a href="EA67.htm">9 Freight and Fleet Operations</a> / <a href="EA658.htm">9.5 Commercial Fleet Management</a> / <a href="EA184.htm">9.5.7 Driver Rest Areas  </a> / <a href="EA844.htm">9.5.7.1</a></p>
+			<p><a href="../EA3.htm">Frame Repository</a> / <a href="EA58.htm">FRAME User Needs</a> / <a href="EA64.htm">6 Travel Information</a> / <a href="EA147.htm">6.1 Pre-trip Information</a> / <a href="EA208.htm">6.1.2 Information Handling</a> / <a href="EA844.htm">6.1.2.11</a></p>
 		</div>
 			
 		<table class="contentmaintable">
@@ -84,20 +110,20 @@
 					<td class="indexcell">
 						<div class="projectBrowserTitle">Project: </div>
 						<ul>
-<a href="EA184.htm">9.5.7 Driver Rest Areas  </a></ul>
+<a href="EA208.htm">6.1.2 Information Handling</a></ul>
 
 					</td>
 					<td class="contentcell"><div class="pageHeader"></div>
 <div class="PageBody">
-	<span class="ObjectTitle">9.5.7.1  : Public  &lt;&lt;FRAME_User_Need&gt;&gt; FRAME_User_Need</span>
+	<span class="ObjectTitle">6.1.2.11  : Public  &lt;&lt;FRAME_User_Need&gt;&gt; FRAME_User_Need</span>
 	<table border="0" class="ObjectDetails">
 		<tr>
 			<td width="15%" class="ObjectDetailsTopic">Created:</td>
-			<td width="85%" class="ObjectDetailsValue">24.10.2019 12:47:19</td>
+			<td width="85%" class="ObjectDetailsValue">24.10.2019 12:47:10</td>
 		</tr>
 		<tr>
 			<td class="ObjectDetailsTopic">Modified:</td>
-			<td class="ObjectDetailsValue">08.09.2021 10:56:05</td>
+			<td class="ObjectDetailsValue">08.09.2021 10:55:39</td>
 		</tr>
 		<tr style="height: 10px"><td colspan="2"></td></tr>
 		<tr>
@@ -110,7 +136,7 @@
 		</tr>
 		<tr id="proj01" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
-			<td class="ObjectDetailsValue">7.0.7</td>
+			<td class="ObjectDetailsValue">6.1</td>
 		</tr>
 		<tr id="proj02" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Phase:</td>
@@ -142,14 +168,14 @@
 		</tr>
 		<tr id="adv00" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">UUID:</td>
-			<td class="ObjectDetailsValue">{74BBE656-6FFE-4fdd-82DD-8B0A46332098}</td>
+			<td class="ObjectDetailsValue">{A5D22C1F-EB55-4837-8E8C-BFCD01E6B252}</td>
 		</tr>
 		<tr id="adv01" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Appears In:</td>
-			<td class="ObjectDetailsValue"><a href="EA30.htm">User Need Group 9 Freight and Fleet Operations</a>, 01 SSTPIS User Needs, SSTP User Needs Allocation</td>
+			<td class="ObjectDetailsValue">01 SSTPIS User Needs, SSTP User Needs Allocation, <a href="EA28.htm">User Need Group 6 Travel Information</a></td>
 		</tr>
 	</table>
-	<div class="ObjectDetailsNotes">The system shall enable the driver to store data relating to the characteristics of the host vehicle for that trip (e.g. loaded weight, hazardous goods and (trailer) dimensions).&lt;br/&gt;&lt;br/&gt;&lt;br/&gt;</div>
+	<div class="ObjectDetailsNotes"> The system shall be able to provide information about &quot;Points of Interest&quot;, e.g. location, opening times, price of service, nearest transport service points.&lt;br/&gt;&lt;br/&gt;&lt;br/&gt;</div>
 
 	<div class="TableGroup" id="TableGroup">
 		<ul class="ItemTitle">
@@ -166,7 +192,30 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA184.htm">«FRAME_User_Need_Topic» 9.5.7 Driver Rest Areas  </a><br />
+						<a href="../EA2/EA1/EA6/EA1447.htm">«FRAME_Low_Level_Function» F6.5.10 Provide Traveller Trip Planning Interface</a><br />
+						FRAME_Low_Level_Function «Servedby» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink3378" /></button>Details:
+							<div id="detailsDIVLink3378" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="EA208.htm">«FRAME_User_Need_Topic» 6.1.2 Information Handling</a><br />
 						FRAME_User_Need_Topic «belongsto» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -180,8 +229,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink3017" /></button>Details:
-							<div id="detailsDIVLink3017" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink3379" /></button>Details:
+							<div id="detailsDIVLink3379" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -189,7 +238,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../EA2/EA1/EA5/EA1378.htm">«FRAME_Low_Level_Function» F5.12.7 Communicate with In-vehicle Systems</a><br />
+						<a href="../EA2/EA1/EA6/EA1448.htm">«FRAME_Low_Level_Function» F6.6.1 Provide Traveller Information Interface</a><br />
 						FRAME_Low_Level_Function «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -203,8 +252,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink3018" /></button>Details:
-							<div id="detailsDIVLink3018" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink3380" /></button>Details:
+							<div id="detailsDIVLink3380" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -212,7 +261,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../EA2/EA1/EA5/EA1375.htm">«FRAME_Low_Level_Function» F5.14.17 Prepare and Amend Trip Plans</a><br />
+						<a href="../EA2/EA1/EA6/EA1430.htm">«FRAME_Low_Level_Function» F6.5.3.9 Plan Trip Details</a><br />
 						FRAME_Low_Level_Function «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -226,8 +275,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink3019" /></button>Details:
-							<div id="detailsDIVLink3019" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink3381" /></button>Details:
+							<div id="detailsDIVLink3381" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -245,7 +294,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						«FRAME_ITS_Service» driver shall be able to make a trip plan prior to journey and see rest areas along their route<br />
+						«FRAME_ITS_Service» the system has to be able to provide static information about the rest areas<br />
 						Class «defines» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -259,8 +308,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink3020" /></button>Details:
-							<div id="detailsDIVLink3020" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink3382" /></button>Details:
+							<div id="detailsDIVLink3382" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>

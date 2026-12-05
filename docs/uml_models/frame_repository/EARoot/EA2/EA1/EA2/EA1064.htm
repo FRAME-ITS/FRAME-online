@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -167,30 +193,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3868.htm">«FRAME_Low_Level_Data_Flow» td.evd-emergency_route_guidance </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink4150" /></button>Details:
-							<div id="detailsDIVLink4150" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3389.htm">«FRAME_Low_Level_Data_Flow» psef.mt_inter-urban_virtual_coned_area_request </a><br />
+						<a href="../../EA3/EA2/EA3385.htm">«FRAME_Low_Level_Data_Flow» psef.mt_emergency_local_priority_request </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -213,7 +216,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3869.htm">«FRAME_Low_Level_Data_Flow» td.evd-global_emergency </a><br />
+						<a href="../../EA3/EA2/EA3395.htm">«FRAME_Low_Level_Data_Flow» psef.pshvs_emergency_vehicle_approaching </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -236,7 +239,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3395.htm">«FRAME_Low_Level_Data_Flow» psef.pshvs_emergency_vehicle_approaching </a><br />
+						<a href="../../EA3/EA2/EA3426.htm">«FRAME_Low_Level_Data_Flow» psef_individual_emergency_progress_report </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -259,8 +262,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1055.htm">«FRAME_High_Level_Function» F2.1 Manage Emergencies</a><br />
-						FRAME_High_Level_Function «componentof» 
+						<a href="../../EA3/EA2/EA3869.htm">«FRAME_Low_Level_Data_Flow» td.evd-global_emergency </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -282,7 +285,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3385.htm">«FRAME_Low_Level_Data_Flow» psef.mt_emergency_local_priority_request </a><br />
+						<a href="../../EA3/EA2/EA3868.htm">«FRAME_Low_Level_Data_Flow» td.evd-emergency_route_guidance </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -328,7 +331,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3426.htm">«FRAME_Low_Level_Data_Flow» psef_individual_emergency_progress_report </a><br />
+						<a href="../../EA3/EA2/EA3389.htm">«FRAME_Low_Level_Data_Flow» psef.mt_inter-urban_virtual_coned_area_request </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -349,20 +352,10 @@
 						</div>
 					</td>
 				</tr>
-
-			</table>
-		</div>
-		<div class="ItemBody" id="AssociationsFromTable">
-			<table class="Table ea_table">
-				<tr>
-					<td width="40%" class="TableHeading">Element</td>
-					<td width="30%" class="TableHeading">Source Role</td>
-					<td width="30%" class="TableHeading">Target Role</td>
-				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA624.htm">«FRAME_User_Need» 5.2.0.5</a><br />
-						FRAME_User_Need «Servedby» 
+						<a href="EA1055.htm">«FRAME_High_Level_Function» F2.1 Manage Emergencies</a><br />
+						FRAME_High_Level_Function «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -382,9 +375,19 @@
 						</div>
 					</td>
 				</tr>
+
+			</table>
+		</div>
+		<div class="ItemBody" id="AssociationsFromTable">
+			<table class="Table ea_table">
+				<tr>
+					<td width="40%" class="TableHeading">Element</td>
+					<td width="30%" class="TableHeading">Source Role</td>
+					<td width="30%" class="TableHeading">Target Role</td>
+				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2108.htm">«FRAME_Low_Level_Data_Flow» fesp.g-digital_map_data_for_emergency_vehicle </a><br />
+						<a href="../../EA3/EA2/EA2181.htm">«FRAME_Low_Level_Data_Flow» flds-emergency_vehicle_location</a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -407,8 +410,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA681.htm">«FRAME_User_Need» 7.4.6.4</a><br />
-						FRAME_User_Need «Servedby» 
+						<a href="../../EA3/EA2/EA2066.htm">«FRAME_Low_Level_Data_Flow» fd.evd-deploy_virtual_cones </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -430,8 +433,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2181.htm">«FRAME_Low_Level_Data_Flow» flds-emergency_vehicle_location</a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../../EA1/EA440.htm">«FRAME_User_Need» 7.4.8.4</a><br />
+						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -453,8 +456,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA273.htm">«FRAME_User_Need» 7.2.1.1</a><br />
-						FRAME_User_Need «Servedby» 
+						<a href="../../EA3/EA2/EA3434.htm">«FRAME_Low_Level_Data_Flow» psef_planned_emergency_route </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -499,7 +502,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA620.htm">«FRAME_User_Need» 5.2.0.1</a><br />
+						<a href="../../../EA1/EA439.htm">«FRAME_User_Need» 7.4.8.3</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -545,7 +548,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA539.htm">«FRAME_User_Need» 7.4.8.6</a><br />
+						<a href="../../../EA1/EA526.htm">«FRAME_User_Need» 5.2.0.4</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -568,7 +571,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA623.htm">«FRAME_User_Need» 5.2.0.4</a><br />
+						<a href="../../../EA1/EA527.htm">«FRAME_User_Need» 5.2.0.5</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -591,8 +594,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA536.htm">«FRAME_User_Need» 7.4.8.3</a><br />
-						FRAME_User_Need «Servedby» 
+						<a href="../../EA3/EA2/EA2108.htm">«FRAME_Low_Level_Data_Flow» fesp.g-digital_map_data_for_emergency_vehicle </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -614,7 +617,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA541.htm">«FRAME_User_Need» 7.4.8.8</a><br />
+						<a href="../../../EA1/EA523.htm">«FRAME_User_Need» 5.2.0.1</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -637,7 +640,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA537.htm">«FRAME_User_Need» 7.4.8.4</a><br />
+						<a href="../../../EA1/EA442.htm">«FRAME_User_Need» 7.4.8.6</a><br />
 						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -683,8 +686,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2066.htm">«FRAME_Low_Level_Data_Flow» fd.evd-deploy_virtual_cones </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../../EA1/EA444.htm">«FRAME_User_Need» 7.4.8.8</a><br />
+						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -706,8 +709,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3434.htm">«FRAME_Low_Level_Data_Flow» psef_planned_emergency_route </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../../EA1/EA607.htm">«FRAME_User_Need» 7.4.6.4</a><br />
+						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -722,6 +725,29 @@
 					<td class="TableRowBottomDashed"  colspan="3">
 						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink4173" /></button>Details:
 							<div id="detailsDIVLink4173" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../../EA1/EA192.htm">«FRAME_User_Need» 7.2.1.1</a><br />
+						FRAME_User_Need «Servedby» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink4174" /></button>Details:
+							<div id="detailsDIVLink4174" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -750,8 +776,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="6">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement4174" /></button>Details:
-							<div id="detailsDIVRequirement4174" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement4175" /></button>Details:
+							<div id="detailsDIVRequirement4175" class="DetailsDiv" >
 							<div class="ObjectDetailsNotes">(a) continuously monitor for receipt of any of the input data flows;&lt;br/&gt;(b) when the planned emergency route data flow is received in (a) implement the route that it contains;&lt;br/&gt;(c) use the data in the digital map data for emergency vehicle and location data flows to determine which part of the emergency route is to be implemented next and for which guidance will be needed;&lt;br/&gt;(d) using the results from (c), provide route guidance instructions to the emergency vehicle driver using the emergency route guidance data flow;&lt;br/&gt;(e) use the data in (c) to determine which are the next road segments and use this data in the emergency vehicle approaching data flow which shall be sent to the Mange Infrastructure to Vehicle Communications function in the Provide Support for Host Vehicle Systems functional area;&lt;br/&gt;(f) the activities in (d) and (e) shall stop when the data in (b) and (c) shows that the emergency vehicle has reached the end of the green wave route;&lt;br/&gt;(g) when the green wave request data flow is received in (a) from the emergency vehicle driver, use the data in the digital map data for emergency vehicle and location data flows to determine the location and identity of the next signalised junction in the direction of travel of the vehicle;&lt;br/&gt;(h) put the data obtained in (g) into the emergency local priority request data flow and send it to the Output Stop &amp; Go Commands function in the Manage Traffic functional area so that local priority can be provided;&lt;br/&gt;(i) repeat (g) and (h) until the green wave request data flow contains a null indicating that priority is no longer required;&lt;br/&gt;(j) when the deploy virtual cones data flow is received in (a) from the emergency vehicle driver, use the use the data in the digital map data for emergency vehicle and location data flows to determine where the virtual cones need to be deployed;&lt;br/&gt;(k) put the data obtained in (j) into whichever is appropriate of the inter-urban virtual coned area request and/or urban virtual coned area request data flows and send them the appropriate Implement Traffic Control function in the Manage Traffic functional area;&lt;br/&gt;(l) when the global emergency progress report data flow is received in (a) output its contents to the emergency vehicle driver in the global emergency data flow;&lt;br/&gt;(m) when the individual emergency progress report data flow is received in (a) from the emergency vehicle driver, use its contents to create the report and send it to the Process Emergency Progress Reports function in the individual emergency progress report data flow.&lt;br/&gt;</div>
 
 							</div>

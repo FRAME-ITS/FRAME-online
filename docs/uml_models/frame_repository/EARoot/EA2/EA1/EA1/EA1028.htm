@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -171,31 +197,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1857.htm">«FRAME_High_Level_Data_Flow» pepf_incorrect_payment_output </a><br />
-						FRAME_High_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink3779" /></button>Details:
-							<div id="detailsDIVLink3779" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1012.htm">«FRAME_Functional_Area» F1. Provide Electronic Payment Facilities</a><br />
-						FRAME_Functional_Area «componentof» 
+						<a href="../../EA3/EA2/EA3832.htm">«FRAME_Low_Level_Data_Flow» td-pepf_violation_detection </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -217,8 +220,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3832.htm">«FRAME_Low_Level_Data_Flow» td-pepf_violation_detection </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="EA1012.htm">«FRAME_Functional_Area» F1. Provide Electronic Payment Facilities</a><br />
+						FRAME_Functional_Area «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -240,8 +243,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3243.htm">«FRAME_Low_Level_Data_Flow» pepf.psle_access_violation_notification </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA1/EA1857.htm">«FRAME_High_Level_Data_Flow» pepf_incorrect_payment_output </a><br />
+						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -286,7 +289,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3831.htm">«FRAME_Low_Level_Data_Flow» td-pepf_stop_command </a><br />
+						<a href="../../EA3/EA2/EA3243.htm">«FRAME_Low_Level_Data_Flow» pepf.psle_access_violation_notification </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -332,7 +335,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3244.htm">«FRAME_Low_Level_Data_Flow» pepf.psle_incorrect_payment_notification </a><br />
+						<a href="../../EA3/EA2/EA3831.htm">«FRAME_Low_Level_Data_Flow» td-pepf_stop_command </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -353,20 +356,10 @@
 						</div>
 					</td>
 				</tr>
-
-			</table>
-		</div>
-		<div class="ItemBody" id="AssociationsFromTable">
-			<table class="Table ea_table">
-				<tr>
-					<td width="40%" class="TableHeading">Element</td>
-					<td width="30%" class="TableHeading">Source Role</td>
-					<td width="30%" class="TableHeading">Target Role</td>
-				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1020.htm">«FRAME_Low_Level_Function» F1.5.1 Check User's Rights</a><br />
-						FRAME_Low_Level_Function «componentof» 
+						<a href="../../EA3/EA2/EA3244.htm">«FRAME_Low_Level_Data_Flow» pepf.psle_incorrect_payment_notification </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -386,10 +379,20 @@
 						</div>
 					</td>
 				</tr>
+
+			</table>
+		</div>
+		<div class="ItemBody" id="AssociationsFromTable">
+			<table class="Table ea_table">
+				<tr>
+					<td width="40%" class="TableHeading">Element</td>
+					<td width="30%" class="TableHeading">Source Role</td>
+					<td width="30%" class="TableHeading">Target Role</td>
+				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1856.htm">«FRAME_High_Level_Data_Flow» pepf_incorrect_payment_input </a><br />
-						FRAME_High_Level_Data_Flow «OUT» 
+						<a href="../../EA3/EA2/EA3283.htm">«FRAME_Low_Level_Data_Flow» pepf_overdraft_notification</a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -411,8 +414,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1023.htm">«FRAME_Low_Level_Function» F1.5.5 Block Access to Service</a><br />
-						FRAME_Low_Level_Function «componentof» 
+						<a href="../../EA3/EA1/EA1858.htm">«FRAME_High_Level_Data_Flow» pepf_incorrect_transaction_input </a><br />
+						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -434,8 +437,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3246.htm">«FRAME_Low_Level_Data_Flow» pepf_access_criteria_read</a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../EA3/EA1/EA1783.htm">«FRAME_High_Level_Data_Flow» mt.pepf_traffic_conditions </a><br />
+						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -457,7 +460,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3283.htm">«FRAME_Low_Level_Data_Flow» pepf_overdraft_notification</a><br />
+						<a href="../../EA3/EA2/EA3246.htm">«FRAME_Low_Level_Data_Flow» pepf_access_criteria_read</a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -480,8 +483,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1783.htm">«FRAME_High_Level_Data_Flow» mt.pepf_traffic_conditions </a><br />
-						FRAME_High_Level_Data_Flow «OUT» 
+						<a href="EA1021.htm">«FRAME_Low_Level_Function» F1.5.2 Detect Incorrect Payments</a><br />
+						FRAME_Low_Level_Function «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -503,8 +506,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3295.htm">«FRAME_Low_Level_Data_Flow» pepf_supplied_account</a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="EA1022.htm">«FRAME_Low_Level_Function» F1.5.3 Detect Access Violations</a><br />
+						FRAME_Low_Level_Function «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -526,8 +529,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1021.htm">«FRAME_Low_Level_Function» F1.5.2 Detect Incorrect Payments</a><br />
-						FRAME_Low_Level_Function «componentof» 
+						<a href="../../EA3/EA1/EA1856.htm">«FRAME_High_Level_Data_Flow» pepf_incorrect_payment_input </a><br />
+						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -549,8 +552,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1858.htm">«FRAME_High_Level_Data_Flow» pepf_incorrect_transaction_input </a><br />
-						FRAME_High_Level_Data_Flow «OUT» 
+						<a href="EA1023.htm">«FRAME_Low_Level_Function» F1.5.5 Block Access to Service</a><br />
+						FRAME_Low_Level_Function «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -572,7 +575,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1022.htm">«FRAME_Low_Level_Function» F1.5.3 Detect Access Violations</a><br />
+						<a href="EA1020.htm">«FRAME_Low_Level_Function» F1.5.1 Check User's Rights</a><br />
 						FRAME_Low_Level_Function «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -588,6 +591,29 @@
 					<td class="TableRowBottomDashed"  colspan="3">
 						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink3796" /></button>Details:
 							<div id="detailsDIVLink3796" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA3/EA2/EA3295.htm">«FRAME_Low_Level_Data_Flow» pepf_supplied_account</a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink3797" /></button>Details:
+							<div id="detailsDIVLink3797" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>

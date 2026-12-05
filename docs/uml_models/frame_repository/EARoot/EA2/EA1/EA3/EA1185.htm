@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -181,8 +207,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink6109" /></button>Details:
-							<div id="detailsDIVLink6109" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink6110" /></button>Details:
+							<div id="detailsDIVLink6110" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -204,8 +230,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink6110" /></button>Details:
-							<div id="detailsDIVLink6110" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink6111" /></button>Details:
+							<div id="detailsDIVLink6111" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -223,30 +249,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3239.htm">«FRAME_Low_Level_Data_Flow» pepf.mt_infra_usage_info </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink6111" /></button>Details:
-							<div id="detailsDIVLink6111" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2214.htm">«FRAME_Low_Level_Data_Flow» fmms.mms-ferry_service_information </a><br />
+						<a href="../../EA3/EA2/EA2893.htm">«FRAME_Low_Level_Data_Flow» mt_carpark_occupancy_for_demand_management </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -269,7 +272,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2978.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_current_traffic_data_for_demand </a><br />
+						<a href="../../EA3/EA2/EA2582.htm">«FRAME_Low_Level_Data_Flow» mpto.mt_current_services </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -292,7 +295,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3143.htm">«FRAME_Low_Level_Data_Flow» mt_service_area_occupancies_for_demand_management </a><br />
+						<a href="../../EA3/EA2/EA2214.htm">«FRAME_Low_Level_Data_Flow» fmms.mms-ferry_service_information </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -315,7 +318,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3178.htm">«FRAME_Low_Level_Data_Flow» mt_urban_current_traffic_data_for_demand </a><br />
+						<a href="../../EA3/EA2/EA3219.htm">«FRAME_Low_Level_Data_Flow» mt_urban_traffic_data_for_demand </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -338,7 +341,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3023.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_traffic_data_for_demand </a><br />
+						<a href="../../EA3/EA2/EA2978.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_current_traffic_data_for_demand </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -361,7 +364,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2584.htm">«FRAME_Low_Level_Data_Flow» mpto.mt_PT_service_variations </a><br />
+						<a href="../../EA3/EA2/EA3239.htm">«FRAME_Low_Level_Data_Flow» pepf.mt_infra_usage_info </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -384,7 +387,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2217.htm">«FRAME_Low_Level_Data_Flow» fmms.mms-rail_service_information </a><br />
+						<a href="../../EA3/EA2/EA3143.htm">«FRAME_Low_Level_Data_Flow» mt_service_area_occupancies_for_demand_management </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -407,7 +410,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2582.htm">«FRAME_Low_Level_Data_Flow» mpto.mt_current_services </a><br />
+						<a href="../../EA3/EA2/EA2936.htm">«FRAME_Low_Level_Data_Flow» mt_demand_management_environmental_data</a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -430,8 +433,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2893.htm">«FRAME_Low_Level_Data_Flow» mt_carpark_occupancy_for_demand_management </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../../EA1/EA262.htm">«FRAME_User_Need» 7.3.0.2</a><br />
+						FRAME_User_Need «Servedby» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -453,7 +456,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2497.htm">«FRAME_Low_Level_Data_Flow» fws-weather_information </a><br />
+						<a href="../../EA3/EA2/EA2581.htm">«FRAME_Low_Level_Data_Flow» mpto.mt_current_fares </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -476,7 +479,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2581.htm">«FRAME_Low_Level_Data_Flow» mpto.mt_current_fares </a><br />
+						<a href="../../EA3/EA2/EA2584.htm">«FRAME_Low_Level_Data_Flow» mpto.mt_PT_service_variations </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -499,8 +502,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../../EA1/EA359.htm">«FRAME_User_Need» 7.3.0.2</a><br />
-						FRAME_User_Need «Servedby» 
+						<a href="../../EA3/EA2/EA2217.htm">«FRAME_Low_Level_Data_Flow» fmms.mms-rail_service_information </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -522,7 +525,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2936.htm">«FRAME_Low_Level_Data_Flow» mt_demand_management_environmental_data</a><br />
+						<a href="../../EA3/EA2/EA3178.htm">«FRAME_Low_Level_Data_Flow» mt_urban_current_traffic_data_for_demand </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -545,7 +548,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3219.htm">«FRAME_Low_Level_Data_Flow» mt_urban_traffic_data_for_demand </a><br />
+						<a href="../../EA3/EA2/EA3023.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_traffic_data_for_demand </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -561,6 +564,29 @@
 					<td class="TableRowBottomDashed"  colspan="3">
 						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink6125" /></button>Details:
 							<div id="detailsDIVLink6125" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA3/EA2/EA2497.htm">«FRAME_Low_Level_Data_Flow» fws-weather_information </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink6126" /></button>Details:
+							<div id="detailsDIVLink6126" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -589,8 +615,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="6">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement6126" /></button>Details:
-							<div id="detailsDIVRequirement6126" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement6127" /></button>Details:
+							<div id="detailsDIVRequirement6127" class="DetailsDiv" >
 							<div class="ObjectDetailsNotes">(a) when any of the trigger flows is received, the data shall be collected and checked for consistency;&lt;br/&gt;(b) the time and date stamps shall be added if found to be missing;&lt;br/&gt;(c) similarly the source identity shall be added if it is not found in the data, using the origin Function of the data flow;&lt;br/&gt;(d) if the location is not included in the data, it shall be marked as &quot;unknown&quot;;&lt;br/&gt;(e) when (b) through to (d) are complete the data shall be sent for storage using the trigger output data flow.&lt;br/&gt;</div>
 
 							</div>

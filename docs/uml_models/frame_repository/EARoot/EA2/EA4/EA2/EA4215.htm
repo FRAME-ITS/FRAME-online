@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -84,13 +110,13 @@
 					<td class="indexcell">
 						<div class="projectBrowserTitle">Project: </div>
 						<ul>
-<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4242.htm">Other Vehicle</a></li>
-<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4240.htm">Human Machine Interface</a></li>
-<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4243.htm">Public Transport Vehicle</a></li>
-<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4239.htm">Freight Vehicle</a></li>
-<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4241.htm">On-Demand Service Vehicle</a></li>
-<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4244.htm">Vehicle eCall Activation</a></li>
-<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4245.htm">Vehicle Systems</a></li>
+<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4263.htm">Other Vehicle</a></li>
+<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4261.htm">Human Machine Interface</a></li>
+<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4264.htm">Public Transport Vehicle</a></li>
+<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4260.htm">Freight Vehicle</a></li>
+<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4262.htm">On-Demand Service Vehicle</a></li>
+<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4265.htm">Vehicle eCall Activation</a></li>
+<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4266.htm">Vehicle Systems</a></li>
 </ul>
 
 					</td>
@@ -174,54 +200,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2431.htm">«FRAME_Low_Level_Data_Flow» fv-identity_for_inter-urban_zone_access </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink24264" /></button>Details:
-							<div id="detailsDIVLink24264" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2435.htm">«FRAME_Low_Level_Data_Flow» fv-psle_characteristics </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink24265" /></button>Details:
-							<div id="detailsDIVLink24265" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2436.htm">«FRAME_Low_Level_Data_Flow» fv-psle_vehicle_image </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA1/EA1732.htm">«FRAME_High_Level_Data_Flow» fv-mt_inputs </a><br />
+						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -243,7 +223,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1733.htm">«FRAME_High_Level_Data_Flow» fv-pepf_inputs </a><br />
+						<a href="../../EA3/EA1/EA1734.htm">«FRAME_High_Level_Data_Flow» fv-pscs_inputs </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -266,8 +246,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1734.htm">«FRAME_High_Level_Data_Flow» fv-pscs_inputs </a><br />
-						FRAME_High_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA2/EA2411.htm">«FRAME_Low_Level_Data_Flow» ftrfc-freight_vehicle_identity_for_rest_area </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -289,7 +269,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2434.htm">«FRAME_Low_Level_Data_Flow» fv-pepf_characteristics </a><br />
+						<a href="../../EA3/EA2/EA2436.htm">«FRAME_Low_Level_Data_Flow» fv-psle_vehicle_image </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -312,7 +292,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1732.htm">«FRAME_High_Level_Data_Flow» fv-mt_inputs </a><br />
+						<a href="../../EA3/EA1/EA1736.htm">«FRAME_High_Level_Data_Flow» fv-psle_inputs </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -335,8 +315,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1736.htm">«FRAME_High_Level_Data_Flow» fv-psle_inputs </a><br />
-						FRAME_High_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA2/EA2431.htm">«FRAME_Low_Level_Data_Flow» fv-identity_for_inter-urban_zone_access </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -358,7 +338,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1697.htm">«FRAME_High_Level_Data_Flow» From Vehicle </a><br />
+						<a href="../../EA3/EA1/EA1738.htm">«FRAME_High_Level_Data_Flow» fv.fv-mffo_inputs</a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -381,7 +361,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1735.htm">«FRAME_High_Level_Data_Flow» fv-pshvs_inputs </a><br />
+						<a href="../../EA3/EA1/EA1697.htm">«FRAME_High_Level_Data_Flow» From Vehicle </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -404,7 +384,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2432.htm">«FRAME_Low_Level_Data_Flow» fv-identity_for_urban_zone_access </a><br />
+						<a href="../../EA3/EA2/EA2437.htm">«FRAME_Low_Level_Data_Flow» fv-vehicle_image_for_bus_lane </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -427,7 +407,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1738.htm">«FRAME_High_Level_Data_Flow» fv.fv-mffo_inputs</a><br />
+						<a href="../../EA3/EA1/EA1735.htm">«FRAME_High_Level_Data_Flow» fv-pshvs_inputs </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -450,8 +430,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2437.htm">«FRAME_Low_Level_Data_Flow» fv-vehicle_image_for_bus_lane </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA1/EA1731.htm">«FRAME_High_Level_Data_Flow» fv-mpto_inputs </a><br />
+						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -473,7 +453,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2411.htm">«FRAME_Low_Level_Data_Flow» ftrfc-freight_vehicle_identity_for_rest_area </a><br />
+						<a href="../../EA3/EA2/EA2432.htm">«FRAME_Low_Level_Data_Flow» fv-identity_for_urban_zone_access </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -496,7 +476,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1731.htm">«FRAME_High_Level_Data_Flow» fv-mpto_inputs </a><br />
+						<a href="../../EA3/EA1/EA1733.htm">«FRAME_High_Level_Data_Flow» fv-pepf_inputs </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -519,7 +499,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2433.htm">«FRAME_Low_Level_Data_Flow» fv-incident_notification </a><br />
+						<a href="../../EA3/EA2/EA2434.htm">«FRAME_Low_Level_Data_Flow» fv-pepf_characteristics </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -540,20 +520,10 @@
 						</div>
 					</td>
 				</tr>
-
-			</table>
-		</div>
-		<div class="ItemBody" id="AssociationsFromTable">
-			<table class="Table ea_table">
-				<tr>
-					<td width="40%" class="TableHeading">Element</td>
-					<td width="30%" class="TableHeading">Source Role</td>
-					<td width="30%" class="TableHeading">Target Role</td>
-				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA4245.htm">«FRAME_Terminator» Vehicle Systems</a><br />
-						FRAME_Terminator «component of» 
+						<a href="../../EA3/EA2/EA2433.htm">«FRAME_Low_Level_Data_Flow» fv-incident_notification </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -575,8 +545,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA2040.htm">«FRAME_High_Level_Data_Flow» tv-pshvs_outputs </a><br />
-						FRAME_High_Level_Data_Flow «OUT» 
+						<a href="../../EA3/EA2/EA2435.htm">«FRAME_Low_Level_Data_Flow» fv-psle_characteristics </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -596,9 +566,19 @@
 						</div>
 					</td>
 				</tr>
+
+			</table>
+		</div>
+		<div class="ItemBody" id="AssociationsFromTable">
+			<table class="Table ea_table">
+				<tr>
+					<td width="40%" class="TableHeading">Element</td>
+					<td width="30%" class="TableHeading">Source Role</td>
+					<td width="30%" class="TableHeading">Target Role</td>
+				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA4239.htm">«FRAME_Terminator» Freight Vehicle</a><br />
+						<a href="EA4260.htm">«FRAME_Terminator» Freight Vehicle</a><br />
 						FRAME_Terminator «component of» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -621,8 +601,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA4243.htm">«FRAME_Terminator» Public Transport Vehicle</a><br />
-						FRAME_Terminator «component of» 
+						<a href="../../EA3/EA1/EA1981.htm">«FRAME_High_Level_Data_Flow» To Vehicle </a><br />
+						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -644,7 +624,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA4244.htm">«FRAME_Terminator» Vehicle eCall Activation</a><br />
+						<a href="EA4265.htm">«FRAME_Terminator» Vehicle eCall Activation</a><br />
 						FRAME_Terminator «component of» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -667,29 +647,6 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA4240.htm">«FRAME_Terminator» Human Machine Interface</a><br />
-						FRAME_Terminator «component of» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink24285" /></button>Details:
-							<div id="detailsDIVLink24285" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
 						«Terminator» Automatically triggerd eCall<br />
 						Actor &nbsp;
 					</td>
@@ -704,8 +661,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink24286" /></button>Details:
-							<div id="detailsDIVLink24286" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink24285" /></button>Details:
+							<div id="detailsDIVLink24285" class="DetailsDiv" >
 							<div class="ObjectDetailsNotes">is subterminator of terminator&lt;br/&gt;</div>
 
 							</div>
@@ -714,8 +671,31 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1981.htm">«FRAME_High_Level_Data_Flow» To Vehicle </a><br />
-						FRAME_High_Level_Data_Flow «OUT» 
+						<a href="EA4261.htm">«FRAME_Terminator» Human Machine Interface</a><br />
+						FRAME_Terminator «component of» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink24286" /></button>Details:
+							<div id="detailsDIVLink24286" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="EA4266.htm">«FRAME_Terminator» Vehicle Systems</a><br />
+						FRAME_Terminator «component of» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -737,7 +717,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA4241.htm">«FRAME_Terminator» On-Demand Service Vehicle</a><br />
+						<a href="EA4263.htm">«FRAME_Terminator» Other Vehicle</a><br />
 						FRAME_Terminator «component of» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -760,8 +740,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA2039.htm">«FRAME_High_Level_Data_Flow» tv-mpto_outputs </a><br />
-						FRAME_High_Level_Data_Flow «OUT» 
+						<a href="EA4262.htm">«FRAME_Terminator» On-Demand Service Vehicle</a><br />
+						FRAME_Terminator «component of» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -783,7 +763,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA4242.htm">«FRAME_Terminator» Other Vehicle</a><br />
+						<a href="EA4264.htm">«FRAME_Terminator» Public Transport Vehicle</a><br />
 						FRAME_Terminator «component of» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -799,6 +779,52 @@
 					<td class="TableRowBottomDashed"  colspan="3">
 						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink24290" /></button>Details:
 							<div id="detailsDIVLink24290" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA3/EA1/EA2040.htm">«FRAME_High_Level_Data_Flow» tv-pshvs_outputs </a><br />
+						FRAME_High_Level_Data_Flow «OUT» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink24291" /></button>Details:
+							<div id="detailsDIVLink24291" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA3/EA1/EA2039.htm">«FRAME_High_Level_Data_Flow» tv-mpto_outputs </a><br />
+						FRAME_High_Level_Data_Flow «OUT» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink24292" /></button>Details:
+							<div id="detailsDIVLink24292" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>

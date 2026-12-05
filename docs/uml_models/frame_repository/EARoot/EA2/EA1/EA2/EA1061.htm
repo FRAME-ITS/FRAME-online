@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -168,31 +194,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3430.htm">«FRAME_Low_Level_Data_Flow» psef_load_PSAP_data</a><br />
+						<a href="../../EA3/EA2/EA3443.htm">«FRAME_Low_Level_Data_Flow» psef_requested_PSAP_data</a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink4117" /></button>Details:
-							<div id="detailsDIVLink4117" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3428.htm">«FRAME_Low_Level_Data_Flow» psef_load_eCall_data</a><br />
-						FRAME_Low_Level_Data_Flow «instants of» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -214,7 +217,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3444.htm">«FRAME_Low_Level_Data_Flow» psef_requested_PSAP_data_for_eCall</a><br />
+						<a href="../../EA3/EA2/EA3430.htm">«FRAME_Low_Level_Data_Flow» psef_load_PSAP_data</a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -237,8 +240,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3443.htm">«FRAME_Low_Level_Data_Flow» psef_requested_PSAP_data</a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA2/EA3428.htm">«FRAME_Low_Level_Data_Flow» psef_load_eCall_data</a><br />
+						FRAME_Low_Level_Data_Flow «instants of» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -260,8 +263,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1068.htm">«FRAME_High_Level_Function» F2.1.11 Manage eCall Messages</a><br />
-						FRAME_High_Level_Function «componentof» 
+						<a href="../../EA3/EA2/EA3444.htm">«FRAME_Low_Level_Data_Flow» psef_requested_PSAP_data_for_eCall</a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -281,20 +284,10 @@
 						</div>
 					</td>
 				</tr>
-
-			</table>
-		</div>
-		<div class="ItemBody" id="AssociationsFromTable">
-			<table class="Table ea_table">
-				<tr>
-					<td width="40%" class="TableHeading">Element</td>
-					<td width="30%" class="TableHeading">Source Role</td>
-					<td width="30%" class="TableHeading">Target Role</td>
-				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3411.htm">«FRAME_Low_Level_Data_Flow» psef_eCall_message_status</a><br />
-						FRAME_Low_Level_Data_Flow «owned by» 
+						<a href="EA1068.htm">«FRAME_High_Level_Function» F2.1.11 Manage eCall Messages</a><br />
+						FRAME_High_Level_Function «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -314,10 +307,20 @@
 						</div>
 					</td>
 				</tr>
+
+			</table>
+		</div>
+		<div class="ItemBody" id="AssociationsFromTable">
+			<table class="Table ea_table">
+				<tr>
+					<td width="40%" class="TableHeading">Element</td>
+					<td width="30%" class="TableHeading">Source Role</td>
+					<td width="30%" class="TableHeading">Target Role</td>
+				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3433.htm">«FRAME_Low_Level_Data_Flow» psef_new_PSAP_data</a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../EA3/EA2/EA3399.htm">«FRAME_Low_Level_Data_Flow» psef_available_PSAP_list</a><br />
+						FRAME_Low_Level_Data_Flow «owned by» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -339,7 +342,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3442.htm">«FRAME_Low_Level_Data_Flow» psef_request_PSAP_data_for_eCall</a><br />
+						<a href="../../EA3/EA2/EA3433.htm">«FRAME_Low_Level_Data_Flow» psef_new_PSAP_data</a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -362,8 +365,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3410.htm">«FRAME_Low_Level_Data_Flow» psef_eCall_data_from_store</a><br />
-						FRAME_Low_Level_Data_Flow «owned by» 
+						<a href="../../EA3/EA2/EA3439.htm">«FRAME_Low_Level_Data_Flow» psef_read_PSAP_data</a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -385,7 +388,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3399.htm">«FRAME_Low_Level_Data_Flow» psef_available_PSAP_list</a><br />
+						<a href="../../EA3/EA2/EA3410.htm">«FRAME_Low_Level_Data_Flow» psef_eCall_data_from_store</a><br />
 						FRAME_Low_Level_Data_Flow «owned by» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -408,8 +411,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3439.htm">«FRAME_Low_Level_Data_Flow» psef_read_PSAP_data</a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../EA3/EA2/EA3411.htm">«FRAME_Low_Level_Data_Flow» psef_eCall_message_status</a><br />
+						FRAME_Low_Level_Data_Flow «owned by» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -452,6 +455,29 @@
 						</div>
 					</td>
 				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../EA3/EA2/EA3442.htm">«FRAME_Low_Level_Data_Flow» psef_request_PSAP_data_for_eCall</a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink4129" /></button>Details:
+							<div id="detailsDIVLink4129" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
 
 			</table>
 		</div>
@@ -475,8 +501,8 @@
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="6">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement4129" /></button>Details:
-							<div id="detailsDIVRequirement4129" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageRequirement4130" /></button>Details:
+							<div id="detailsDIVRequirement4130" class="DetailsDiv" >
 							<div class="ObjectDetailsNotes">(a) continuously monitor for receipt of a data flows from the Manage eCall Message Detection function and the Provide PSAP Data Operator Interface function;&lt;br/&gt;(b) when the data flow requesting PSAP contact details is received from the Manage eCall Message Detection function in (a), extract the location from it and access the content of the store of PSAP Operational Data;&lt;br/&gt;(c) use the content of the store of PSAP Operational Data to determine the most appropriate PSAP to which the eCall message shall be sent based on its location compared with that of the Vehicle that sent it, its status that was provided in its last response and period since it was sent the last eCall message;&lt;br/&gt;(d) as a result of (c) get the communication information for the PSAP from the store of PSAP Operation Data and send it to the Manage eCall Message Detection function;&lt;br/&gt;(e) update the log of eCall messages that have been sent to each PSAP for which details are contained in the store of PSAP Operational Data;&lt;br/&gt;(f) when the data flow received in (a) is from the Provide PSAP Data Operator Interface function, check its contents;&lt;br/&gt;(g) if the check in (f) shows that the data flow includes data objects containing new and/or updated PSAP details, load these into the store of PSAP Operational Data, in the case of updated details, overwriting what the store already contains;&lt;br/&gt;(h) if the check in (f) shows that the data flow includes a request for details of some or all the PSAP&#39;s in the store of PSAP Operational Data, extract the required information objects from the store;&lt;br/&gt;(i) when (h) has been completed, send the extracted information objects to the Provide PSAP Data Operator Interface function;&lt;br/&gt;(j) when the data flow containing the eCall message status is received from the Manage eCall Message Detection function in (a), update the content of the store of PSAP eCall Sessions Data adding details of new eCall messages, updating the details for eCall messages being answered and deleting eCall messages for which the responses have been completed;&lt;br/&gt;(k) when the data flow requesting contact information for all PSAP&#39;s is received from the Manage eCall Message Detection function in (a), extract the requested information and return it to the function;&lt;br/&gt;(l) when the data flow containing a list of available PSAP&#39;s is received from the Manage eCall Message Detection function in (a), update the store of PSAP Operational Data to show which PSAP&#39;s are available to receive eCall messages.&lt;br/&gt;</div>
 
 							</div>

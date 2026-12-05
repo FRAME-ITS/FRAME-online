@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -175,30 +201,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3067.htm">«FRAME_Low_Level_Data_Flow» mt_operator_inter-urban_auxlane_check_response </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink5663" /></button>Details:
-							<div id="detailsDIVLink5663" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3172.htm">«FRAME_Low_Level_Data_Flow» mt_updated_inter-urban_speed_limits </a><br />
+						<a href="../../EA3/EA2/EA2818.htm">«FRAME_Low_Level_Data_Flow» mt.pshvs_inter-urban_ramp_metering_outputs </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -221,7 +224,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2994.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_lane_management_requests </a><br />
+						<a href="../../EA3/EA2/EA3140.htm">«FRAME_Low_Level_Data_Flow» mt_selected_inter-urban_strategy_details </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -244,7 +247,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2815.htm">«FRAME_Low_Level_Data_Flow» mt.pshvs_inter-urban_legal_speed_limits </a><br />
+						<a href="../../EA3/EA2/EA3066.htm">«FRAME_Low_Level_Data_Flow» mt_operator_inter-urban_auxlane_check_request </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -290,8 +293,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1662.htm">«FRAME_High_Level_Data_Flow» fo.rno-inter-urban_traffic_commands </a><br />
-						FRAME_High_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA2/EA2815.htm">«FRAME_Low_Level_Data_Flow» mt.pshvs_inter-urban_legal_speed_limits </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -313,7 +316,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1911.htm">«FRAME_High_Level_Data_Flow» td-inter-urban_traffic_management_messages </a><br />
+						<a href="../../EA3/EA1/EA1662.htm">«FRAME_High_Level_Data_Flow» fo.rno-inter-urban_traffic_commands </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -336,8 +339,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1912.htm">«FRAME_High_Level_Data_Flow» td-inter-urban_traffic_zone_access_messages </a><br />
-						FRAME_High_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA2/EA2813.htm">«FRAME_Low_Level_Data_Flow» mt.pshvs_inter-urban_lane_commands </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -359,7 +362,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3814.htm">«FRAME_Low_Level_Data_Flow» td-enterring_inter-urban_zone </a><br />
+						<a href="../../EA3/EA2/EA4050.htm">«FRAME_Low_Level_Data_Flow» to.rno-inter-urban_traffic_responses </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -382,7 +385,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2972.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_bridge_inputs </a><br />
+						<a href="../../EA3/EA2/EA3823.htm">«FRAME_Low_Level_Data_Flow» td-inter-urban_ramp_metering_output </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -405,7 +408,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3140.htm">«FRAME_Low_Level_Data_Flow» mt_selected_inter-urban_strategy_details </a><br />
+						<a href="../../EA3/EA2/EA3027.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_traffic_data_for_ramp_metering </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -428,7 +431,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2866.htm">«FRAME_Low_Level_Data_Flow» mt.ptja_inter-urban_recommended_routes </a><br />
+						<a href="../../EA3/EA2/EA2427.htm">«FRAME_Low_Level_Data_Flow» ftrfc-vehicle_approaching_inter-urban_zone </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -451,7 +454,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA4050.htm">«FRAME_Low_Level_Data_Flow» to.rno-inter-urban_traffic_responses </a><br />
+						<a href="../../EA3/EA2/EA3814.htm">«FRAME_Low_Level_Data_Flow» td-enterring_inter-urban_zone </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -474,7 +477,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3027.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_traffic_data_for_ramp_metering </a><br />
+						<a href="../../EA3/EA2/EA3067.htm">«FRAME_Low_Level_Data_Flow» mt_operator_inter-urban_auxlane_check_response </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -497,7 +500,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA4049.htm">«FRAME_Low_Level_Data_Flow» to.rno-inter-urban_static_road_data </a><br />
+						<a href="../../EA3/EA2/EA3801.htm">«FRAME_Low_Level_Data_Flow» td-approaching_inter-urban_zone </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -520,7 +523,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2427.htm">«FRAME_Low_Level_Data_Flow» ftrfc-vehicle_approaching_inter-urban_zone </a><br />
+						<a href="../../EA3/EA2/EA3972.htm">«FRAME_Low_Level_Data_Flow» tmms.mmc-inter-urban_crossing_inhibit </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -566,7 +569,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3972.htm">«FRAME_Low_Level_Data_Flow» tmms.mmc-inter-urban_crossing_inhibit </a><br />
+						<a href="../../EA3/EA2/EA2995.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_lane_status </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -589,7 +592,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3037.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_zone_access_vehicle_list </a><br />
+						<a href="../../EA3/EA2/EA2992.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_lane_instructions </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -612,8 +615,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3009.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_speed_limit_changes </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA1/EA1823.htm">«FRAME_High_Level_Data_Flow» mt_inter-urban_data_for_ramp_metering </a><br />
+						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -635,7 +638,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2992.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_lane_instructions </a><br />
+						<a href="../../EA3/EA2/EA3017.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_strategies_in_use </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -658,7 +661,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3020.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_strategy_details_for_ramp_metering </a><br />
+						<a href="../../EA3/EA2/EA2814.htm">«FRAME_Low_Level_Data_Flow» mt.pshvs_inter-urban_lane_use_information </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -681,8 +684,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1149.htm">«FRAME_High_Level_Function» F3.1.2 Provide Inter-urban Traffic Management</a><br />
-						FRAME_High_Level_Function «componentof» 
+						<a href="../../EA3/EA2/EA3038.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_zone_vehicle_identity </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -704,8 +707,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2429.htm">«FRAME_Low_Level_Data_Flow» ftrfc-vehicle_entering_inter-urban_zone </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="EA1149.htm">«FRAME_High_Level_Function» F3.1.2 Provide Inter-urban Traffic Management</a><br />
+						FRAME_High_Level_Function «componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -727,8 +730,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3021.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_to_urban_traffic_commands </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA1/EA1796.htm">«FRAME_High_Level_Data_Flow» mt.pshvs_inter-urban_commands_&_information </a><br />
+						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -750,8 +753,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1823.htm">«FRAME_High_Level_Data_Flow» mt_inter-urban_data_for_ramp_metering </a><br />
-						FRAME_High_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA2/EA3009.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_speed_limit_changes </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -773,7 +776,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2814.htm">«FRAME_Low_Level_Data_Flow» mt.pshvs_inter-urban_lane_use_information </a><br />
+						<a href="../../EA3/EA2/EA3172.htm">«FRAME_Low_Level_Data_Flow» mt_updated_inter-urban_speed_limits </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -796,7 +799,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2818.htm">«FRAME_Low_Level_Data_Flow» mt.pshvs_inter-urban_ramp_metering_outputs </a><br />
+						<a href="../../EA3/EA2/EA2993.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_lane_l&s_commands </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -819,8 +822,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1797.htm">«FRAME_High_Level_Data_Flow» mt.pshvs_inter-urban_speed_data </a><br />
-						FRAME_High_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA2/EA2866.htm">«FRAME_Low_Level_Data_Flow» mt.ptja_inter-urban_recommended_routes </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -842,7 +845,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3801.htm">«FRAME_Low_Level_Data_Flow» td-approaching_inter-urban_zone </a><br />
+						<a href="../../EA3/EA2/EA2856.htm">«FRAME_Low_Level_Data_Flow» mt.psle_vehicle_entering_inter-urban_zone </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -865,7 +868,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2993.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_lane_l&s_commands </a><br />
+						<a href="../../EA3/EA2/EA2998.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_operator_lane_override </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -888,8 +891,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2856.htm">«FRAME_Low_Level_Data_Flow» mt.psle_vehicle_entering_inter-urban_zone </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA1/EA1911.htm">«FRAME_High_Level_Data_Flow» td-inter-urban_traffic_management_messages </a><br />
+						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -911,7 +914,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3066.htm">«FRAME_Low_Level_Data_Flow» mt_operator_inter-urban_auxlane_check_request </a><br />
+						<a href="../../EA3/EA2/EA3035.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_tunnel_inputs </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -934,7 +937,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3012.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_static_data_changes </a><br />
+						<a href="../../EA3/EA2/EA2994.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_lane_management_requests </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -957,7 +960,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2995.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_lane_status </a><br />
+						<a href="../../EA3/EA2/EA3021.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_to_urban_traffic_commands </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -980,7 +983,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2813.htm">«FRAME_Low_Level_Data_Flow» mt.pshvs_inter-urban_lane_commands </a><br />
+						<a href="../../EA3/EA2/EA3070.htm">«FRAME_Low_Level_Data_Flow» mt_operator_inter-urban_road_static_data_request </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -1003,7 +1006,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2998.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_operator_lane_override </a><br />
+						<a href="../../EA3/EA2/EA3037.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_zone_access_vehicle_list </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -1026,7 +1029,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3070.htm">«FRAME_Low_Level_Data_Flow» mt_operator_inter-urban_road_static_data_request </a><br />
+						<a href="../../EA3/EA2/EA2797.htm">«FRAME_Low_Level_Data_Flow» mt.pscs_vehicle_nearing_inter-urban_sensitive_area </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -1049,8 +1052,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3823.htm">«FRAME_Low_Level_Data_Flow» td-inter-urban_ramp_metering_output </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA1/EA1912.htm">«FRAME_High_Level_Data_Flow» td-inter-urban_traffic_zone_access_messages </a><br />
+						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1072,7 +1075,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3035.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_tunnel_inputs </a><br />
+						<a href="../../EA3/EA2/EA2429.htm">«FRAME_Low_Level_Data_Flow» ftrfc-vehicle_entering_inter-urban_zone </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -1095,7 +1098,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA4076.htm">«FRAME_Low_Level_Data_Flow» tors.iutms-inter-urban_traffic_management_strategy </a><br />
+						<a href="../../EA3/EA2/EA2972.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_bridge_inputs </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -1118,7 +1121,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2797.htm">«FRAME_Low_Level_Data_Flow» mt.pscs_vehicle_nearing_inter-urban_sensitive_area </a><br />
+						<a href="../../EA3/EA2/EA3012.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_static_data_changes </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -1141,7 +1144,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3017.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_strategies_in_use </a><br />
+						<a href="../../EA3/EA2/EA4049.htm">«FRAME_Low_Level_Data_Flow» to.rno-inter-urban_static_road_data </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -1164,7 +1167,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3038.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_zone_vehicle_identity </a><br />
+						<a href="../../EA3/EA2/EA3020.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_strategy_details_for_ramp_metering </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -1187,8 +1190,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1796.htm">«FRAME_High_Level_Data_Flow» mt.pshvs_inter-urban_commands_&_information </a><br />
-						FRAME_High_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA2/EA4076.htm">«FRAME_Low_Level_Data_Flow» tors.iutms-inter-urban_traffic_management_strategy </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1208,20 +1211,10 @@
 						</div>
 					</td>
 				</tr>
-
-			</table>
-		</div>
-		<div class="ItemBody" id="AssociationsFromTable">
-			<table class="Table ea_table">
-				<tr>
-					<td width="40%" class="TableHeading">Element</td>
-					<td width="30%" class="TableHeading">Source Role</td>
-					<td width="30%" class="TableHeading">Target Role</td>
-				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1173.htm">«FRAME_Low_Level_Function» F3.1.2.13.3 Restrict Access to Inter-urban Zones</a><br />
-						FRAME_Low_Level_Function «Componentof» 
+						<a href="../../EA3/EA1/EA1797.htm">«FRAME_High_Level_Data_Flow» mt.pshvs_inter-urban_speed_data </a><br />
+						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1241,10 +1234,20 @@
 						</div>
 					</td>
 				</tr>
+
+			</table>
+		</div>
+		<div class="ItemBody" id="AssociationsFromTable">
+			<table class="Table ea_table">
+				<tr>
+					<td width="40%" class="TableHeading">Element</td>
+					<td width="30%" class="TableHeading">Source Role</td>
+					<td width="30%" class="TableHeading">Target Role</td>
+				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3314.htm">«FRAME_Low_Level_Data_Flow» pscs.mt_inter-urban_sensitive_area_access_refused </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="EA1176.htm">«FRAME_Low_Level_Function» F3.1.2.13.6 Manage Lanes in the Inter-urban Road Network</a><br />
+						FRAME_Low_Level_Function «Componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1266,7 +1269,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3166.htm">«FRAME_Low_Level_Data_Flow» mt_tunnel_inter-urban_inputs </a><br />
+						<a href="../../EA3/EA2/EA2887.htm">«FRAME_Low_Level_Data_Flow» mt_bridge_inter-urban_inputs </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -1289,7 +1292,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1171.htm">«FRAME_Low_Level_Function» F3.1.2.13.1 Provide Inter-urban Road Operator Mgt Interface</a><br />
+						<a href="EA1178.htm">«FRAME_Low_Level_Function» F3.1.2.13.8 Provide Inter-urban Ramp Metering</a><br />
 						FRAME_Low_Level_Function «Componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -1312,8 +1315,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1178.htm">«FRAME_Low_Level_Function» F3.1.2.13.8 Provide Inter-urban Ramp Metering</a><br />
-						FRAME_Low_Level_Function «Componentof» 
+						<a href="../../EA3/EA2/EA2299.htm">«FRAME_Low_Level_Data_Flow» fo.rno-inter-urban_road_static_network_data </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1335,8 +1338,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2431.htm">«FRAME_Low_Level_Data_Flow» fv-identity_for_inter-urban_zone_access </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA2/EA2996.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_network_long-term_prediction_data </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1358,8 +1361,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1175.htm">«FRAME_Low_Level_Function» F3.1.2.13.5 Manage Inter-urban Traffic Commands & Messages</a><br />
-						FRAME_Low_Level_Function «Componentof» 
+						<a href="../../EA3/EA2/EA3001.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_road_legal_speeds </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1381,7 +1384,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3011.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_static_data </a><br />
+						<a href="../../EA3/EA2/EA3314.htm">«FRAME_Low_Level_Data_Flow» pscs.mt_inter-urban_sensitive_area_access_refused </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -1404,8 +1407,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2982.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_environmental_inputs </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../EA3/EA1/EA1723.htm">«FRAME_High_Level_Data_Flow» ftrfc-inter-urban_traffic_vehicle_identities </a><br />
+						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1427,8 +1430,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2334.htm">«FRAME_Low_Level_Data_Flow» fors.iutms-inter-urban_traffic_management_strategy </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="EA1177.htm">«FRAME_Low_Level_Function» F3.1.2.13.7 Manage Planned Inter-urban Traffic Strategy Change</a><br />
+						FRAME_Low_Level_Function «Componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1450,7 +1453,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2996.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_network_long-term_prediction_data </a><br />
+						<a href="../../EA3/EA2/EA2334.htm">«FRAME_Low_Level_Data_Flow» fors.iutms-inter-urban_traffic_management_strategy </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -1473,8 +1476,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2300.htm">«FRAME_Low_Level_Data_Flow» fo.rno-inter-urban_traffic_management_commands </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="EA1172.htm">«FRAME_Low_Level_Function» F3.1.2.13.2 Check Access to Inter-urban Zones</a><br />
+						FRAME_Low_Level_Function «Componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1496,7 +1499,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3071.htm">«FRAME_Low_Level_Data_Flow» mt_operator_inter-urban_road_static_data_response </a><br />
+						<a href="../../EA3/EA2/EA2982.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_environmental_inputs </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -1519,8 +1522,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1827.htm">«FRAME_High_Level_Data_Flow» mt_inter-urban_inputs_from_demand_management </a><br />
-						FRAME_High_Level_Data_Flow «OUT» 
+						<a href="EA1174.htm">«FRAME_Low_Level_Function» F3.1.2.13.4 Manage Inter-urban Road Network Speeds & Headways</a><br />
+						FRAME_Low_Level_Function «Componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1542,7 +1545,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3016.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_strategies_for_long-term </a><br />
+						<a href="../../EA3/EA2/EA3028.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_traffic_flow_management_data </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -1565,8 +1568,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2414.htm">«FRAME_Low_Level_Data_Flow» ftrfc-inter-urban_local_data_for_ramp_metering </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA2/EA3166.htm">«FRAME_Low_Level_Data_Flow» mt_tunnel_inter-urban_inputs </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1588,7 +1591,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1174.htm">«FRAME_Low_Level_Function» F3.1.2.13.4 Manage Inter-urban Road Network Speeds & Headways</a><br />
+						<a href="EA1175.htm">«FRAME_Low_Level_Function» F3.1.2.13.5 Manage Inter-urban Traffic Commands & Messages</a><br />
 						FRAME_Low_Level_Function «Componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -1611,8 +1614,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1172.htm">«FRAME_Low_Level_Function» F3.1.2.13.2 Check Access to Inter-urban Zones</a><br />
-						FRAME_Low_Level_Function «Componentof» 
+						<a href="../../EA3/EA2/EA2300.htm">«FRAME_Low_Level_Data_Flow» fo.rno-inter-urban_traffic_management_commands </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1634,8 +1637,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3028.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_traffic_flow_management_data </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../EA3/EA1/EA1827.htm">«FRAME_High_Level_Data_Flow» mt_inter-urban_inputs_from_demand_management </a><br />
+						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1657,7 +1660,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2887.htm">«FRAME_Low_Level_Data_Flow» mt_bridge_inter-urban_inputs </a><br />
+						<a href="../../EA3/EA2/EA3071.htm">«FRAME_Low_Level_Data_Flow» mt_operator_inter-urban_road_static_data_response </a><br />
 						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -1680,8 +1683,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3019.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_strategy_command_response_failure </a><br />
-						FRAME_Low_Level_Data_Flow «IN» 
+						<a href="../../EA3/EA2/EA3011.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_static_data </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1703,7 +1706,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA2299.htm">«FRAME_Low_Level_Data_Flow» fo.rno-inter-urban_road_static_network_data </a><br />
+						<a href="../../EA3/EA2/EA3019.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_strategy_command_response_failure </a><br />
 						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -1726,8 +1729,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1723.htm">«FRAME_High_Level_Data_Flow» ftrfc-inter-urban_traffic_vehicle_identities </a><br />
-						FRAME_High_Level_Data_Flow «OUT» 
+						<a href="../../EA3/EA2/EA3016.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_strategies_for_long-term </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1749,8 +1752,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3217.htm">«FRAME_Low_Level_Data_Flow» mt_urban_to_inter-urban_traffic_commands </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../EA3/EA2/EA2431.htm">«FRAME_Low_Level_Data_Flow» fv-identity_for_inter-urban_zone_access </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1772,8 +1775,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA2/EA3001.htm">«FRAME_Low_Level_Data_Flow» mt_inter-urban_road_legal_speeds </a><br />
-						FRAME_Low_Level_Data_Flow «OUT» 
+						<a href="../../EA3/EA2/EA2414.htm">«FRAME_Low_Level_Data_Flow» ftrfc-inter-urban_local_data_for_ramp_metering </a><br />
+						FRAME_Low_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1795,8 +1798,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1176.htm">«FRAME_Low_Level_Function» F3.1.2.13.6 Manage Lanes in the Inter-urban Road Network</a><br />
-						FRAME_Low_Level_Function «Componentof» 
+						<a href="../../EA3/EA2/EA3217.htm">«FRAME_Low_Level_Data_Flow» mt_urban_to_inter-urban_traffic_commands </a><br />
+						FRAME_Low_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -1818,7 +1821,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA1177.htm">«FRAME_Low_Level_Function» F3.1.2.13.7 Manage Planned Inter-urban Traffic Strategy Change</a><br />
+						<a href="EA1171.htm">«FRAME_Low_Level_Function» F3.1.2.13.1 Provide Inter-urban Road Operator Mgt Interface</a><br />
 						FRAME_Low_Level_Function «Componentof» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -1834,6 +1837,29 @@
 					<td class="TableRowBottomDashed"  colspan="3">
 						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink5734" /></button>Details:
 							<div id="detailsDIVLink5734" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="EA1173.htm">«FRAME_Low_Level_Function» F3.1.2.13.3 Restrict Access to Inter-urban Zones</a><br />
+						FRAME_Low_Level_Function «Componentof» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink5735" /></button>Details:
+							<div id="detailsDIVLink5735" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>

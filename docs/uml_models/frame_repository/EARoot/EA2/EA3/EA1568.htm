@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -273,10 +299,10 @@
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA2229.htm">fmo.rmo-infrastructure_diagnostics </a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA2230.htm">fmo.rmo-long_term_maintenance_activity_update </a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA2231.htm">fmo.rmo-short_term_maintenance_activity_update </a></li>
-<li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA2232.htm">fnap.cc-search_request</a></li>
+<li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA2232.htm">fnap.cc-metadata_search_request</a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA2233.htm">fnap.cc-support_request</a></li>
-<li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA2234.htm">fnap.cp-meta-data_&_authorisation_credentials</a></li>
-<li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA2235.htm">fnap.cp-registrationt_request</a></li>
+<li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA2234.htm">fnap.cp-metadata_&_authorisation_credentials</a></li>
+<li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA2235.htm">fnap.cp-registration_request</a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA2236.htm">fnap.cp-support_request</a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA2237.htm">fo.bo-bridge_action_definitions </a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA2238.htm">fo.bo-weather_condition_action_request_response </a></li>
@@ -946,8 +972,8 @@
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA2902.htm">mt_carpark_status_change </a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA2903.htm">mt_carpark_status_for_output </a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA2904.htm">mt_carpark_status_for_store </a></li>
-<li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA2905.htm">mt_check_authorisation_credentials</a></li>
-<li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA2906.htm">mt_checking_result</a></li>
+<li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA2905.htm">mt_NAP_metadata_mod_authorisation_request</a></li>
+<li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA2906.htm">mt_NAP_metadata_mod_authorisation_result</a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA2907.htm">mt_collected_inter-urban_traffic_data </a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA2908.htm">mt_collected_inter-urban_vehicle_data </a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA2909.htm">mt_collected_urban_traffic_data </a></li>
@@ -1088,8 +1114,8 @@
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3044.htm">mt_load_incident_strategies</a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3045.htm">mt_load_inter-urban_traffic_data </a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3046.htm">mt_load_maintenance_data </a></li>
-<li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3047.htm">mt_load_NAP_meta-data</a></li>
-<li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3048.htm">mt_load_NAP_provider_data</a></li>
+<li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3047.htm">mt_load_NAP_metadata</a></li>
+<li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3048.htm">mt_load_NAP_user_data</a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3049.htm">mt_load_prediction_data </a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3050.htm">mt_load_service_area_data </a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3051.htm">mt_load_service_area_static_data </a></li>
@@ -1097,9 +1123,9 @@
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3053.htm">mt_long_term_maintenance_confirmed </a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3054.htm">mt_maintenance_data_updates </a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3055.htm">mt_maintenance_updates_response </a></li>
-<li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3056.htm">mt_meta-data_search_result</a></li>
-<li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3057.htm">mt_NAP_meta-data</a></li>
-<li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3058.htm">mt_NAP_search_request</a></li>
+<li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3056.htm">mt_NAP_metadata_search_result</a></li>
+<li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3057.htm">mt_NAP_metadata_mod_request</a></li>
+<li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3058.htm">mt_NAP_metadata_search_request</a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3059.htm">mt_network_use_data_for_simulation</a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3060.htm">mt_new_demand_managemen_strategy_needed</a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3061.htm">mt_new_demand_strategy_for_simulation</a></li>
@@ -1140,7 +1166,7 @@
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3096.htm">mt_read_incident_strategies</a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3097.htm">mt_read_inter-urban_traffic_data </a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3098.htm">mt_read_maintenance_data </a></li>
-<li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3099.htm">mt_read_NAP_meta-data </a></li>
+<li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3099.htm">mt_read_NAP_metadata </a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3100.htm">mt_read_prediction_data </a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3101.htm">mt_read_service_area_data </a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3102.htm">mt_read_service_area_static_data </a></li>
@@ -1169,7 +1195,7 @@
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3125.htm">mt_requested_demand_data_for_analysis</a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3126.htm">mt_requested_demand_management_strategy</a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3127.htm">mt_requested_incident_data</a></li>
-<li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3128.htm">mt_requested_NAP_provider_data </a></li>
+<li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3128.htm">mt_read_NAP_user_data</a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3129.htm">mt_requested_road_nework_data </a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3130.htm">mt_requested_traffic_prediction_results </a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3131.htm">mt_response_to_demand_strategy_request</a></li>
@@ -1198,7 +1224,7 @@
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3154.htm">mt_short_&_medium_predicted_urban_traffic </a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3155.htm">mt_short_term_maintenance_confirmed </a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3156.htm">mt_strategy_effectiveness_results</a></li>
-<li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3157.htm">mt_success_report</a></li>
+<li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3157.htm">mt_NAP_metadata_mod_result</a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3158.htm">mt_suggest_environmental_actions</a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3159.htm">mt_traffic_prediction_results </a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3160.htm">mt_traffic_prediction_results_for_processing </a></li>
@@ -2031,10 +2057,10 @@
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3987.htm">tmo.rmo-equipment_tasks </a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3988.htm">tmo.rmo-long_term_activities </a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3989.htm">tmo.rmo-short_term_activities </a></li>
-<li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3990.htm">tnap.cc-meta-data_search_result</a></li>
+<li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3990.htm">tnap.cc-metadata_search_result</a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3991.htm">tnap.cc-support_response</a></li>
-<li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3992.htm">tnap.cp-authorisation_credentials</a></li>
-<li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3993.htm">tnap.cp-success_report</a></li>
+<li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3992.htm">tnap.cp-registration_response</a></li>
+<li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3993.htm">tnap.cp-metadata_&_success_report</a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3994.htm">tnap.cp-support_response</a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3995.htm">to.bo-dangerous_weather_conditions_action_taken </a></li>
 <li><img src="../../../images/8.png" alt="Interface"/> <a href="./EA2/EA3996.htm">to.bo-dangerous_weather_conditions_actions_request </a></li>

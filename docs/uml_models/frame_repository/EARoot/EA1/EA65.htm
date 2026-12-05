@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -91,12 +117,12 @@
 <li><img src="../../images/188.png" alt="Diagram"/> <a href="EA52.htm">User Need Group 7 Traffic Management - 7.4 C-ITS Traffic Safety</a></li>
 <li><img src="../../images/188.png" alt="Diagram"/> <a href="EA54.htm">User Need Group 7 Traffic Management - 7.5 C-ITS Traffic Efficiency</a></li>
 <li><img src="../../images/188.png" alt="Diagram"/> <a href="EA56.htm">User Need Group 7 Traffic Management - 7.6 C-ITS Vehicle Added and Other Services</a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA598.htm">7.1 Traffic Control</a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA599.htm">7.2 Incident Management</a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA600.htm">7.3 Demand Management</a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA601.htm">7.4 Cooperative Systems - Traffic Safety  </a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA602.htm">7.5 Cooperative Systems - Traffic Efficiency  </a></li>
-<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA603.htm">7.6 Cooperative Systems - Value-Added & Other Services  </a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA501.htm">7.1 Traffic Control</a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA502.htm">7.2 Incident Management</a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA503.htm">7.3 Demand Management</a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA504.htm">7.4 Cooperative Systems - Traffic Safety  </a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA505.htm">7.5 Cooperative Systems - Traffic Efficiency  </a></li>
+<li><img src="../../images/19.png" alt="Requirement"/> <a href="EA506.htm">7.6 Cooperative Systems - Value-Added & Other Services  </a></li>
 </ul>
 
 					</td>
@@ -179,7 +205,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA602.htm">«FRAME_User_Need_Service» 7.5 Cooperative Systems - Traffic Efficiency  </a><br />
+						<a href="EA505.htm">«FRAME_User_Need_Service» 7.5 Cooperative Systems - Traffic Efficiency  </a><br />
 						FRAME_User_Need_Service «belongsto» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -202,7 +228,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA599.htm">«FRAME_User_Need_Service» 7.2 Incident Management</a><br />
+						<a href="EA501.htm">«FRAME_User_Need_Service» 7.1 Traffic Control</a><br />
 						FRAME_User_Need_Service «belongsto» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -225,7 +251,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA601.htm">«FRAME_User_Need_Service» 7.4 Cooperative Systems - Traffic Safety  </a><br />
+						<a href="EA502.htm">«FRAME_User_Need_Service» 7.2 Incident Management</a><br />
 						FRAME_User_Need_Service «belongsto» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -248,7 +274,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA600.htm">«FRAME_User_Need_Service» 7.3 Demand Management</a><br />
+						<a href="EA504.htm">«FRAME_User_Need_Service» 7.4 Cooperative Systems - Traffic Safety  </a><br />
 						FRAME_User_Need_Service «belongsto» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -271,7 +297,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA598.htm">«FRAME_User_Need_Service» 7.1 Traffic Control</a><br />
+						<a href="EA503.htm">«FRAME_User_Need_Service» 7.3 Demand Management</a><br />
 						FRAME_User_Need_Service «belongsto» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -318,7 +344,7 @@
 					<td width="40%" class="TableHeading">Notes</td>
 				</tr>
 				<tr>
-					<td width="30%" class="TableRow" valign="top"><a href="EA603.htm">«FRAME_User_Need_Service» 7.6 Cooperative Systems - Value-Added & Other Services  </a></td>
+					<td width="30%" class="TableRow" valign="top"><a href="EA506.htm">«FRAME_User_Need_Service» 7.6 Cooperative Systems - Value-Added & Other Services  </a></td>
 					<td width="10%" class="TableRow" valign="top">FRAME_User_Need_Service</td>
 					<td width="10%" class="TableRow" valign="top">Abstraction</td>
 					<td width="10%" class="TableRow" valign="top">From</td>

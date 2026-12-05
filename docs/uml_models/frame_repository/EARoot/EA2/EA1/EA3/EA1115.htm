@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -99,24 +125,24 @@
 					</td>
 					<td class="contentcell"><div class="PageBody">
 	<div class="diagram_image"> 
-<img src="EA1116.png" usemap="#EA1116" border="0" />
+<img src="EA1116.png" usemap="#EA1116" width="674" height="445" border="0" />
 
 <MAP NAME="EA1116">
-<area shape="rect" coords="426,15,558,89" href="EA1073.htm" target="_self">
-<area shape="rect" coords="863,185,996,270" href="EA1241.htm" target="_self">
-<area shape="rect" coords="689,185,822,270" href="EA1240.htm" target="_self">
-<area shape="rect" coords="15,185,150,279" href="EA1236.htm" target="_self">
-<area shape="rect" coords="182,185,317,270" href="EA1237.htm" target="_self">
-<area shape="rect" coords="347,185,483,270" href="EA1238.htm" target="_self">
-<area shape="rect" coords="23,387,158,471" href="EA1195.htm" target="_self">
-<area shape="rect" coords="141,546,276,630" href="EA1196.htm" target="_self">
-<area shape="rect" coords="257,387,392,473" href="EA1197.htm" target="_self">
-<area shape="rect" coords="603,545,738,653" href="EA1200.htm" target="_self">
-<area shape="rect" coords="371,546,506,651" href="EA1198.htm" target="_self">
-<area shape="rect" coords="521,185,656,290" href="EA1239.htm" target="_self">
-<area shape="rect" coords="483,387,618,507" href="EA1199.htm" target="_self">
-<area shape="rect" coords="729,387,866,497" href="EA1202.htm" target="_self">
-<area shape="rect" coords="857,545,992,650" href="EA1201.htm" target="_self">
+<area shape="rect" coords="852,30,1116,177" href="EA1073.htm" target="_self">
+<area shape="rect" coords="1725,369,1992,540" href="EA1241.htm" target="_self">
+<area shape="rect" coords="1377,369,1644,540" href="EA1240.htm" target="_self">
+<area shape="rect" coords="30,369,300,558" href="EA1236.htm" target="_self">
+<area shape="rect" coords="363,369,633,540" href="EA1237.htm" target="_self">
+<area shape="rect" coords="693,369,966,540" href="EA1238.htm" target="_self">
+<area shape="rect" coords="45,774,315,942" href="EA1195.htm" target="_self">
+<area shape="rect" coords="282,1092,552,1260" href="EA1196.htm" target="_self">
+<area shape="rect" coords="513,774,783,945" href="EA1197.htm" target="_self">
+<area shape="rect" coords="1206,1089,1476,1305" href="EA1200.htm" target="_self">
+<area shape="rect" coords="741,1092,1011,1302" href="EA1198.htm" target="_self">
+<area shape="rect" coords="1041,369,1311,579" href="EA1239.htm" target="_self">
+<area shape="rect" coords="966,774,1236,1014" href="EA1199.htm" target="_self">
+<area shape="rect" coords="1458,774,1731,993" href="EA1202.htm" target="_self">
+<area shape="rect" coords="1713,1089,1983,1299" href="EA1201.htm" target="_self">
 </MAP>
  </div>
 	<div class="ObjectTitle">Functional Tree of F3.4 Provide Environmental Information : Logical diagram</div>

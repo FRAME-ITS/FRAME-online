@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -101,16 +127,16 @@
 					</td>
 					<td class="contentcell"><div class="PageBody">
 	<div class="diagram_image"> 
-<img src="EA4173.png" usemap="#EA4173" border="0" />
+<img src="EA4173.png" usemap="#EA4173" width="495" height="362" border="0" />
 
 <MAP NAME="EA4173">
-<area shape="rect" coords="564,329,659,411" href="../EA2/EA4272.htm" target="_self">
-<area shape="rect" coords="464,204,564,285" href="../EA2/EA4270.htm" target="_self">
-<area shape="rect" coords="365,327,464,410" href="../EA2/EA4267.htm" target="_self">
-<area shape="rect" coords="269,206,365,287" href="../EA2/EA4271.htm" target="_self">
-<area shape="rect" coords="167,330,270,413" href="../EA2/EA4268.htm" target="_self">
-<area shape="rect" coords="68,206,167,287" href="../EA2/EA4269.htm" target="_self">
-<area shape="rect" coords="335,15,470,78" href="EA4172.htm" target="_self">
+<area shape="rect" coords="1128,657,1317,822" href="../EA2/EA4226.htm" target="_self">
+<area shape="rect" coords="927,408,1128,570" href="../EA2/EA4224.htm" target="_self">
+<area shape="rect" coords="729,654,927,819" href="../EA2/EA4221.htm" target="_self">
+<area shape="rect" coords="537,411,729,573" href="../EA2/EA4225.htm" target="_self">
+<area shape="rect" coords="333,660,540,825" href="../EA2/EA4222.htm" target="_self">
+<area shape="rect" coords="135,411,333,573" href="../EA2/EA4223.htm" target="_self">
+<area shape="rect" coords="669,30,939,156" href="EA4172.htm" target="_self">
 </MAP>
  </div>
 	<div class="ObjectTitle">Driver :  diagram</div>

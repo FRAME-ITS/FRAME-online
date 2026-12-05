@@ -55,6 +55,32 @@
             }
 
         }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
 </script>
 <style>
 
@@ -84,9 +110,9 @@
 					<td class="indexcell">
 						<div class="projectBrowserTitle">Project: </div>
 						<ul>
-<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4229.htm">Freight Transport User</a></li>
-<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4227.htm">Freight Terminal Area</a></li>
-<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4228.htm">Freight Transport Operations Manager</a></li>
+<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4250.htm">Freight Transport User</a></li>
+<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4248.htm">Freight Terminal Area</a></li>
+<li><img src="../../../../images/6.png" alt="Actor"/> <a href="EA4249.htm">Freight Transport Operations Manager</a></li>
 </ul>
 
 					</td>
@@ -169,29 +195,6 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1618.htm">«FRAME_High_Level_Data_Flow» fft-pscs_inputs</a><br />
-						FRAME_High_Level_Data_Flow «IN» 
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;
-					</td>
-					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> &nbsp;<br />
-						&nbsp;	
-					</td>
-				</tr>
-				<tr>
-					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink23788" /></button>Details:
-							<div id="detailsDIVLink23788" class="DetailsDiv" >
-							&nbsp;
-							</div>
-						</div>
-					</td>
-				</tr>
-				<tr>
-					<td width="40%" class="TableRow" valign="top">
 						<a href="../../EA3/EA1/EA1619.htm">«FRAME_High_Level_Data_Flow» fft-pshvs_inputs </a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
@@ -215,7 +218,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1617.htm">«FRAME_High_Level_Data_Flow» fft-mffo_inputs</a><br />
+						<a href="../../EA3/EA1/EA1618.htm">«FRAME_High_Level_Data_Flow» fft-pscs_inputs</a><br />
 						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -236,20 +239,10 @@
 						</div>
 					</td>
 				</tr>
-
-			</table>
-		</div>
-		<div class="ItemBody" id="AssociationsFromTable">
-			<table class="Table ea_table">
-				<tr>
-					<td width="40%" class="TableHeading">Element</td>
-					<td width="30%" class="TableHeading">Source Role</td>
-					<td width="30%" class="TableHeading">Target Role</td>
-				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1956.htm">«FRAME_High_Level_Data_Flow» tft-pshvs_outputs</a><br />
-						FRAME_High_Level_Data_Flow «OUT» 
+						<a href="../../EA3/EA1/EA1617.htm">«FRAME_High_Level_Data_Flow» fft-mffo_inputs</a><br />
+						FRAME_High_Level_Data_Flow «IN» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -269,9 +262,19 @@
 						</div>
 					</td>
 				</tr>
+
+			</table>
+		</div>
+		<div class="ItemBody" id="AssociationsFromTable">
+			<table class="Table ea_table">
+				<tr>
+					<td width="40%" class="TableHeading">Element</td>
+					<td width="30%" class="TableHeading">Source Role</td>
+					<td width="30%" class="TableHeading">Target Role</td>
+				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA4228.htm">«FRAME_Terminator» Freight Transport Operations Manager</a><br />
+						<a href="EA4250.htm">«FRAME_Terminator» Freight Transport User</a><br />
 						FRAME_Terminator «component of» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -294,7 +297,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA4229.htm">«FRAME_Terminator» Freight Transport User</a><br />
+						<a href="EA4248.htm">«FRAME_Terminator» Freight Terminal Area</a><br />
 						FRAME_Terminator «component of» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -317,7 +320,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1954.htm">«FRAME_High_Level_Data_Flow» tft-mffo_outputs</a><br />
+						<a href="../../EA3/EA1/EA1955.htm">«FRAME_High_Level_Data_Flow» tft-pscs_inputs</a><br />
 						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -340,7 +343,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="../../EA3/EA1/EA1955.htm">«FRAME_High_Level_Data_Flow» tft-pscs_inputs</a><br />
+						<a href="../../EA3/EA1/EA1956.htm">«FRAME_High_Level_Data_Flow» tft-pshvs_outputs</a><br />
 						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -363,8 +366,8 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA4227.htm">«FRAME_Terminator» Freight Terminal Area</a><br />
-						FRAME_Terminator «component of» 
+						<a href="../../EA3/EA1/EA1954.htm">«FRAME_High_Level_Data_Flow» tft-mffo_outputs</a><br />
+						FRAME_High_Level_Data_Flow «OUT» 
 					</td>
 					<td width="30%" class="TableRow" valign="top">
 						<strong>Name:</strong> &nbsp;<br />
@@ -379,6 +382,29 @@
 					<td class="TableRowBottomDashed"  colspan="3">
 						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink23796" /></button>Details:
 							<div id="detailsDIVLink23796" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="EA4249.htm">«FRAME_Terminator» Freight Transport Operations Manager</a><br />
+						FRAME_Terminator «component of» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink23797" /></button>Details:
+							<div id="detailsDIVLink23797" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
