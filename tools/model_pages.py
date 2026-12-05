@@ -122,7 +122,8 @@ class Site:
     @staticmethod
     def table(head, rows):
         """Markdown table in a <div> that the CSS (frame.css, .frame-model) lays out over the full width."""
-        return ([f'<div class="frame-model c{len(head)}" markdown>', '', '| ' + ' | '.join(head) + ' |',
+        cls = f'c{len(head)}' + (' un' if head[0] == 'User Need' else '') + (' count' if head[-1] == 'User Needs' else '')
+        return ([f'<div class="frame-model {cls}" markdown>', '', '| ' + ' | '.join(head) + ' |',
                  '|' + '---|' * len(head)] + ['| ' + ' | '.join(r) + ' |' for r in rows] + ['', '</div>', ''])
     def num(self, i):
         o = self.m.obj[i]
