@@ -3,8 +3,19 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 permissions:
   contents: write
+env:
+  # Model from which the pages under docs/model/5.3 are generated (tools/model_pages.py).
+  # Prototype: pre-release 5.3-preview (model of PR #95), Functional Area F3 only.
+  # From release 5.3 on: the .qea of the release asset, all Functional Areas (FRAME_MODEL_AREAS empty).
+  FRAME_MODEL_URL: https://github.com/FRAME-ITS/FRAME/releases/download/5.3-preview/FRAME_5.3_preview.qea
+  FRAME_MODEL_VERSION: "5.3 (preview)"
+  FRAME_MODEL_AREAS: F3
+  # Zip of the diagram images (<diagram GUID>.png), made by tools/diagrams_from_ea_html.py.
+  # Empty: the pages list the diagram names only. From 5.3 on: the zip attached to the release.
+  FRAME_DIAGRAMS_URL: https://github.com/FRAME-ITS/FRAME/releases/download/5.3-preview/FRAME_5.3_diagrams.zip
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -17,6 +28,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: 3.x
+      - name: Generate the model pages from the FRAME model
+        run: |
+          curl -sSfL -o model.qea "$FRAME_MODEL_URL"
+          if [ -n "$FRAME_DIAGRAMS_URL" ]; then
+            curl -sSfL -o diagrams.zip "$FRAME_DIAGRAMS_URL"
+            mkdir -p docs/model/5.3/diagrams && unzip -q -o diagrams.zip -d docs/model/5.3/diagrams
+          fi
+          python tools/model_pages.py model.qea docs/model/5.3 --version "$FRAME_MODEL_VERSION" ${FRAME_MODEL_AREAS:+--areas $FRAME_MODEL_AREAS}
       - run: echo "cache_id=$(date --utc '+%V')" >> $GITHUB_ENV
       - uses: actions/cache@v4
         with:

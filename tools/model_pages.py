@@ -1,0 +1,302 @@
+"""Generate Markdown pages of the FRAME model for FRAME Online, directly from the Enterprise Architect model file.
+
+The .qea file of a FRAME release is an SQLite database, so no Enterprise Architect is needed. Every element gets
+a page with a stable address based on its FRAME number or name, e.g. functions/f3-1-1-14/; the pages are found
+by the website search and link to each other. Diagrams need Enterprise Architect: export them once per release
+as PNG into <out>/diagrams/<diagram GUID>.png and the pages show them
+(tools/diagrams_from_ea_html.py makes these files from an EA Standard HTML Report).
+
+usage: python tools/model_pages.py MODEL.qea OUT_DIR --version 5.3 [--areas F3 F6] [--title "..."]
+       (without --areas all Functional Areas are generated)
+"""
+import argparse, collections, html, os, re, shutil, sqlite3
+
+STEREO = {'FRAME_Low_Level_Function': 'Low-Level Function', 'FRAME_High_Level_Function': 'High-Level Function',
+          'FRAME_Low_Level_Data_Flow': 'Data Flow', 'FRAME_High_Level_Data_Flow': 'High-Level Data Flow',
+          'FRAME_Terminator': 'Terminator', 'FRAME_Actor': 'Terminator (Actor)', 'FRAME_Datastore': 'Data Store',
+          'FRAME_User_Need': 'User Need', 'FRAME_Functional_Area': 'Functional Area',
+          'FRAME_User_Need_Topic': 'User Need topic', 'FRAME_User_Need_Group': 'User Need group'}
+
+def clean(note):
+    """EA notes: HTML entities, a few tags, CRLF -> Markdown text."""
+    if not note:
+        return ''
+    t = html.unescape(note).replace('\r\n', '\n').replace('\r', '\n')
+    t = re.sub(r'<br\s*/?>', '\n', t, flags=re.I)
+    t = re.sub(r'</?(b|strong)>', '**', t, flags=re.I)
+    t = re.sub(r'</?(i|em)>', '*', t, flags=re.I)
+    t = re.sub(r'<[^>]+>', '', t)
+    t = re.sub(r'[ \t]+\n', '\n', t)
+    t = re.sub(r'\n{3,}', '\n\n', t).strip()
+    # numbered points "(1) ..." on their own line, so that Markdown keeps them apart
+    t = re.sub(r'\n(\(\d+\))', r'\n\n\1', t)
+    return t.replace('|', '\\|')
+
+def first_sentence(t, n=140):
+    t = re.sub(r'\s+', ' ', t.replace('**', '')).strip()
+    m = re.match(r'(.+?(?<!e\.g)(?<!i\.e)(?<!etc)[.;])(\s|$)', t)
+    s = m.group(1) if m else t
+    return s if len(s) <= n else s[:n - 1].rstrip() + '…'
+
+def slug(s):
+    s = s.strip().lower().replace('&', 'and')
+    s = re.sub(r'[^a-z0-9._-]+', '-', s).replace('.', '-')
+    return re.sub(r'-{2,}', '-', s).strip('-') or 'x'
+
+class Model:
+    def __init__(self, path):
+        self.c = sqlite3.connect(path)
+        self.c.row_factory = sqlite3.Row
+        q = self.q
+        # FRAME Repository subtree only (not the reference architectures or the meta-model)
+        root = q("select Package_ID from t_package where Name='Frame Repository'")[0]['Package_ID']
+        kids = collections.defaultdict(list)
+        for r in q('select Package_ID, Parent_ID from t_package'):
+            kids[r['Parent_ID']].append(r['Package_ID'])
+        pk, stack = set(), [root]
+        while stack:
+            p = stack.pop(); pk.add(p); stack += kids[p]
+        self.obj = {r['Object_ID']: r for r in q('select Object_ID, Name, Alias, Stereotype, Note, ea_guid, Package_ID from t_object')
+                    if r['Package_ID'] in pk and r['Stereotype'] in STEREO}
+        self.out = collections.defaultdict(list)   # Start_Object_ID -> [(stereotype, End_Object_ID)]
+        self.inn = collections.defaultdict(list)   # End_Object_ID -> [(stereotype, Start_Object_ID)]
+        for r in q('select Stereotype, Start_Object_ID s, End_Object_ID e from t_connector'):
+            if r['s'] in self.obj and r['e'] in self.obj:
+                self.out[r['s']].append((r['Stereotype'], r['e'])); self.inn[r['e']].append((r['Stereotype'], r['s']))
+        self.diagrams = collections.defaultdict(list)   # object -> diagrams that show it
+        dg = {r['Diagram_ID']: r for r in q('select Diagram_ID, Name, ea_guid from t_diagram')}
+        for r in q('select Diagram_ID, Object_ID from t_diagramobjects'):
+            if r['Object_ID'] in self.obj and r['Diagram_ID'] in dg:
+                self.diagrams[r['Object_ID']].append(dg[r['Diagram_ID']])
+        self.child_diagram = {r['Object_ID']: dg.get(int(r['PDATA1'])) for r in q("select Object_ID, PDATA1 from t_object where NType=8 and PDATA1 glob '[0-9]*'")
+                              if r['Object_ID'] in self.obj}
+    def q(self, s, *a):
+        return self.c.execute(s, a).fetchall()
+    def st(self, i):
+        return self.obj[i]['Stereotype']
+    def rel(self, i, stereo, direction):
+        lst = self.out[i] if direction == 'out' else self.inn[i]
+        return [o for s, o in lst if s == stereo]
+
+class Site:
+    def __init__(self, m, out, version, areas):
+        self.m, self.out, self.version = m, out, version
+        self.path = {}           # object id -> relative path of its page (without .md)
+        self.used = set()
+        self.selected = set()
+        self.areas = areas
+    def numkey(self, name):
+        n = self.fnum(name) or ''
+        return ([int(x) for x in re.findall(r'\d+', n)], name)
+    def fnum(self, name):
+        m = re.match(r'(F\d+(?:\.\d+)*)\b', name)
+        return m.group(1) if m else None
+    def page_of(self, i):
+        if i in self.path:
+            return self.path[i]
+        o, st = self.m.obj[i], self.m.st(i)
+        if st in ('FRAME_Low_Level_Function', 'FRAME_High_Level_Function'):
+            p = 'functions/' + slug(self.fnum(o['Name']) or o['Name'])
+        elif st == 'FRAME_Functional_Area':
+            p = 'functions/' + slug(re.search(r'F\d+', o['Name']).group(0))
+        elif st in ('FRAME_Low_Level_Data_Flow', 'FRAME_High_Level_Data_Flow'):
+            p = 'data-flows/' + slug(o['Name'])
+        elif st in ('FRAME_Terminator', 'FRAME_Actor'):
+            p = 'terminators/' + slug(o['Alias'] or o['Name'])
+        elif st == 'FRAME_Datastore':
+            p = 'data-stores/' + slug(o['Name'])
+        else:
+            p = 'user-needs/' + slug(o['Name'])
+        base, n = p, 2
+        while p in self.used:
+            p, n = f'{base}-{n}', n + 1
+        self.used.add(p); self.path[i] = p
+        return p
+    def link(self, i, frm):
+        """Markdown link from page frm to the page of object i (pages are folders: x/y.md -> x/y/)."""
+        o = self.m.obj[i]
+        label = o['Name'].strip()
+        if self.m.st(i) in ('FRAME_Terminator', 'FRAME_Actor') and o['Alias']:
+            label += f' ({o["Alias"].strip()})'
+        if i not in self.selected:
+            return label
+        rel = os.path.relpath(self.page_of(i) + '.md', os.path.dirname(frm))
+        return f'[{label}]({rel.replace(os.sep, "/")})'
+    # ---------------------------------------------------------------- selection
+    def select(self):
+        m = self.m
+        fa = [i for i in m.obj if m.st(i) == 'FRAME_Functional_Area' and re.search(r'F\d+', m.obj[i]['Name'])]
+        if self.areas:
+            fa = [i for i in fa if re.search(r'F\d+', m.obj[i]['Name']).group(0) in self.areas]
+        funcs = set()
+        for a in fa:   # HL/LL functions below the area (by number prefix)
+            num = re.search(r'F\d+', m.obj[a]['Name']).group(0)
+            funcs |= {i for i in m.obj if m.st(i) in ('FRAME_Low_Level_Function', 'FRAME_High_Level_Function')
+                      and (self.fnum(m.obj[i]['Name']) or '').split('.')[0] == num}
+        self.fa, self.funcs = sorted(fa, key=lambda i: m.obj[i]['Name']), funcs
+        flows = set()
+        for f in funcs:
+            for s, o in m.out[f] + m.inn[f]:
+                if s in ('IN', 'OUT') and m.st(o) == 'FRAME_Low_Level_Data_Flow':
+                    flows.add(o)
+        ends = set()
+        for fl in flows:
+            ends |= set(m.rel(fl, 'IN', 'in')) | set(m.rel(fl, 'OUT', 'out'))
+        uns = {u for f in funcs for u in m.rel(f, 'served by', 'in') if m.st(u) == 'FRAME_User_Need'}
+        self.flows = flows
+        self.selected = set(fa) | funcs | flows | {e for e in ends if m.st(e) in ('FRAME_Terminator', 'FRAME_Actor', 'FRAME_Datastore')} | uns
+        for i in sorted(self.selected, key=lambda i: (m.st(i), m.obj[i]['Name'])):
+            self.page_of(i)
+    # ---------------------------------------------------------------- writing
+    def write(self, rel, text):
+        p = os.path.join(self.out, rel + '.md')
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, 'w', encoding='utf-8') as f:
+            f.write(text.rstrip() + '\n')
+    def head(self, i, rel):
+        o, st = self.m.obj[i], self.m.st(i)
+        name = o['Name'].strip()
+        lines = ['---', f'title: "{name}"', '---', '', f'# {name}', '',
+                 f'<small>FRAME {self.version} · {STEREO[st]}' + (f' · mnemonic **{o["Alias"].strip()}**' if o['Alias'] and st in ('FRAME_Terminator', 'FRAME_Actor') else '') + '</small>', '']
+        return lines
+    def diagrams_block(self, i, rel):
+        L = []
+        d = self.m.child_diagram.get(i)
+        ds = ([d] if d else []) + [x for x in self.m.diagrams[i] if not d or x['Diagram_ID'] != d['Diagram_ID']]
+        if not ds:
+            return L
+        L += ['## Diagrams', '']
+        for x in ds[:8]:
+            img = os.path.join(self.out, 'diagrams', x['ea_guid'].strip('{}') + '.png')
+            if os.path.exists(img):
+                r = os.path.relpath(img, os.path.join(self.out, os.path.dirname(rel))).replace(os.sep, '/')
+                L += [f'**{x["Name"]}**', '', f'[![{x["Name"]}]({r})]({r} "Open the full-size diagram")', '']
+            else:
+                L += [f'- {x["Name"]}']
+        L.append('')
+        return L
+    def flows_table(self, i, rel, stereo, direction, title, other_label):
+        m = self.m
+        fl = [f for f in m.rel(i, stereo, direction) if m.st(f) == 'FRAME_Low_Level_Data_Flow']
+        if not fl:
+            return []
+        L = [f'## {title} ({len(fl)})', '', f'| Data flow | {other_label} | Content |', '|---|---|---|']
+        for f in sorted(fl, key=lambda f: m.obj[f]['Name']):
+            others = [x for x in (m.rel(f, 'IN', 'in') if direction == 'in' else m.rel(f, 'OUT', 'out')) if x != i]
+            others = self.ends(others)
+            L.append(f'| {self.link(f, rel)} | {"<br>".join(self.link(x, rel) for x in others) or "–"} | {first_sentence(clean(m.obj[f]["Note"]))} |')
+        return L + ['']
+    def function_page(self, i):
+        m, rel = self.m, self.page_of(i)
+        o = m.obj[i]
+        L = self.head(i, rel)
+        chain, p = [], i
+        while True:
+            up = [x for x in m.rel(p, 'component of', 'out') if m.st(x) in ('FRAME_High_Level_Function', 'FRAME_Functional_Area')]
+            if not up: break
+            p = up[0]; chain.insert(0, p)
+        if chain:
+            L += ['Part of: ' + ' › '.join(self.link(x, rel) for x in chain), '']
+        if clean(o['Note']):
+            L += ['## Description', '', clean(o['Note']), '']
+        kids = [x for x in m.rel(i, 'component of', 'in') if m.st(x) in ('FRAME_Low_Level_Function', 'FRAME_High_Level_Function')]
+        if kids:
+            L += ['## Functions', '']
+            for k in sorted(kids, key=lambda k: self.numkey(m.obj[k]['Name'])):
+                L.append(f'- {self.link(k, rel)} – {first_sentence(clean(m.obj[k]["Note"]), 110)}')
+            L.append('')
+        # data flows: producer --IN--> flow, flow --OUT--> consumer
+        L += self.flows_table(i, rel, 'OUT', 'in', 'Input data flows', 'From')
+        L += self.flows_table(i, rel, 'IN', 'out', 'Output data flows', 'To')
+        uns = sorted(m.rel(i, 'served by', 'in'), key=lambda u: [int(n) for n in re.findall(r'\d+', m.obj[u]['Name'])])
+        if uns:
+            L += [f'## User Needs served ({len(uns)})', '', '| User Need | Text |', '|---|---|']
+            L += [f'| {self.link(u, rel)} | {first_sentence(clean(m.obj[u]["Note"]), 200)} |' for u in uns] + ['']
+        L += self.diagrams_block(i, rel)
+        self.write(rel, '\n'.join(L))
+    def ends(self, lst):
+        """Producers/consumers of a low-level flow: the high-level functions it is also drawn to (on the DFD of the
+        parent) are left out when a low-level function, terminator or data store is there."""
+        low = [x for x in lst if self.m.st(x) != 'FRAME_High_Level_Function']
+        return low or lst
+    def flow_page(self, i):
+        m, rel = self.m, self.page_of(i)
+        L = self.head(i, rel)
+        frm, to = self.ends(m.rel(i, 'IN', 'in')), self.ends(m.rel(i, 'OUT', 'out'))
+        L += ['| From | → | To |', '|---|---|---|',
+              f'| {"<br>".join(self.link(x, rel) for x in frm) or "–"} | → | {"<br>".join(self.link(x, rel) for x in to) or "–"} |', '']
+        if clean(m.obj[i]['Note']):
+            L += ['## Content', '', clean(m.obj[i]['Note']), '']
+        hl = [x for x in m.rel(i, 'component of', 'out') if m.st(x) == 'FRAME_High_Level_Data_Flow']
+        if hl:
+            L += ['Part of the high-level data flow: ' + ', '.join(m.obj[x]['Name'].strip() for x in hl), '']
+        L += self.diagrams_block(i, rel)
+        self.write(rel, '\n'.join(L))
+    def end_page(self, i):
+        m, rel = self.m, self.page_of(i)
+        L = self.head(i, rel)
+        if clean(m.obj[i]['Note']):
+            L += ['## Description', '', clean(m.obj[i]['Note']), '']
+        scope = 'of the generated Functional Areas' if self.areas else ''
+        L += [f'Data flows {scope}:'.replace('  ', ' '), '']
+        L += self.flows_table(i, rel, 'OUT', 'in', 'Data received', 'From')
+        L += self.flows_table(i, rel, 'IN', 'out', 'Data provided', 'To')
+        L += self.diagrams_block(i, rel)
+        self.write(rel, '\n'.join(L))
+    def un_page(self, i):
+        m, rel = self.m, self.page_of(i)
+        L = self.head(i, rel)
+        chain, p = [], i
+        while True:
+            up = [x for x in m.rel(p, 'belongs to', 'out') if m.st(x) in ('FRAME_User_Need_Topic', 'FRAME_User_Need_Group')]
+            if not up or up[0] in chain: break
+            p = up[0]; chain.insert(0, p)
+        if chain:
+            L += ['Topic: ' + ' › '.join(m.obj[x]['Name'].strip() for x in chain), '']
+        L += [clean(m.obj[i]['Note']) or '–', '']
+        fs = m.rel(i, 'served by', 'out')
+        if fs:
+            L += ['## Served by', ''] + [f'- {self.link(f, rel)}' for f in sorted(fs, key=lambda f: m.obj[f]['Name'])] + ['']
+        self.write(rel, '\n'.join(L))
+    def index(self):
+        m = self.m
+        L = ['---', f'title: "FRAME {self.version} – model"', '---', '', f'# FRAME {self.version} – browse the model', '',
+             f'Generated from the model file of FRAME {self.version}. Every page has a stable address, e.g. '
+             f'`functions/f3-1-1-14/`, and the website search finds the elements.', '']
+        if self.areas:
+            L += ['!!! note "Prototype"', '', f'    Only the Functional Area(s) {", ".join(self.areas)} are generated so far.', '']
+        L += ['## Functional Areas', '']
+        for a in self.fa:
+            L.append(f'- {self.link(a, "index.md")}')
+        cnt = collections.Counter(m.st(i) for i in self.selected)
+        L += ['', '## Contents', '', '| Element type | Pages |', '|---|---|']
+        L += [f'| {STEREO[k]} | {v} |' for k, v in sorted(cnt.items(), key=lambda kv: STEREO[kv[0]])]
+        L += ['', 'How to read the data flows: a function **receives** the flows listed under *Input data flows* (with the '
+              'producer in the column *From*) and **sends** the flows under *Output data flows* (with the consumer in *To*). '
+              'In the model, the producer is linked to the flow by «IN» and the flow to the consumer by «OUT».']
+        self.write('index', '\n'.join(L))
+    def run(self):
+        self.select()
+        for d in ('functions', 'data-flows', 'terminators', 'data-stores', 'user-needs'):
+            shutil.rmtree(os.path.join(self.out, d), ignore_errors=True)
+        for i in self.selected:
+            st = self.m.st(i)
+            if st in ('FRAME_Low_Level_Function', 'FRAME_High_Level_Function', 'FRAME_Functional_Area'):
+                self.function_page(i)
+            elif st == 'FRAME_Low_Level_Data_Flow':
+                self.flow_page(i)
+            elif st in ('FRAME_Terminator', 'FRAME_Actor', 'FRAME_Datastore'):
+                self.end_page(i)
+            elif st == 'FRAME_User_Need':
+                self.un_page(i)
+        self.index()
+        return collections.Counter(self.m.st(i) for i in self.selected)
+
+if __name__ == '__main__':
+    a = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    a.add_argument('model'); a.add_argument('out')
+    a.add_argument('--version', required=True)
+    a.add_argument('--areas', nargs='*', help='e.g. F3 F6; default: all')
+    x = a.parse_args()
+    s = Site(Model(x.model), x.out, x.version, x.areas)
+    print(dict(s.run()), '->', x.out)
