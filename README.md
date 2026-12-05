@@ -50,6 +50,8 @@ The site will automatically reload whenever you save changes.
 Deployment is fully automated.  
 Simply push changes to the repository — GitHub Actions will build and publish the site to GitHub Pages.
 
+The model pages (FRAME 5.3) are generated from the FRAME model in the CI. How to maintain them, update the model and the diagrams, and preview everything locally: see **[MAINTAINING.md](MAINTAINING.md)**.
+
 ## 🙏 Acknowledgement
 
 <img src="docs/assets/img/cofinanced-eu-logo.png" alt="Co-financed by European Union" width="50%" height="auto" align="right">
