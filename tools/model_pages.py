@@ -6,7 +6,7 @@ by the website search and link to each other. Diagrams need Enterprise Architect
 as PNG into <out>/diagrams/<diagram GUID>.png and the pages show them
 (tools/diagrams_from_ea_html.py makes these files from an EA Standard HTML Report).
 
-usage: python tools/model_pages.py MODEL.qea OUT_DIR --version 5.3 [--areas F3 F6] [--title "..."]
+usage: python tools/model_pages.py MODEL.qea OUT_DIR --version 5.3 [--areas F3 F6] [--nav mkdocs.yml]
        (without --areas all Functional Areas are generated)
 """
 import argparse, collections, html, os, re, shutil, sqlite3
@@ -95,10 +95,11 @@ class Site:
         if i in self.path:
             return self.path[i]
         o, st = self.m.obj[i], self.m.st(i)
-        if st in ('FRAME_Low_Level_Function', 'FRAME_High_Level_Function'):
-            p = 'functions/' + slug(self.fnum(o['Name']) or o['Name'])
-        elif st == 'FRAME_Functional_Area':
-            p = 'functions/' + slug(re.search(r'F\d+', o['Name']).group(0))
+        if st in ('FRAME_Low_Level_Function', 'FRAME_High_Level_Function', 'FRAME_Functional_Area'):
+            num = self.fnum(o['Name']) if st != 'FRAME_Functional_Area' else re.search(r'F\d+', o['Name']).group(0)
+            p = 'functions/' + slug(num or o['Name'])
+            if self.children(i):   # index page of its section in the left menu (same address functions/f3-1/)
+                p += '/index'
         elif st in ('FRAME_Low_Level_Data_Flow', 'FRAME_High_Level_Data_Flow'):
             p = 'data-flows/' + slug(o['Name'])
         elif st in ('FRAME_Terminator', 'FRAME_Actor'):
@@ -186,34 +187,102 @@ class Site:
             others = self.ends(others)
             L.append(f'| {self.link(f, rel)} | {"<br>".join(self.link(x, rel) for x in others) or "–"} | {first_sentence(clean(m.obj[f]["Note"]))} |')
         return L + ['']
+    def parent(self, i):
+        up = [x for x in self.m.rel(i, 'component of', 'out') if self.m.st(x) in ('FRAME_High_Level_Function', 'FRAME_Functional_Area')]
+        return up[0] if up else None
+    def children(self, i):
+        kids = [x for x in self.m.rel(i, 'component of', 'in')
+                if self.m.st(x) in ('FRAME_Low_Level_Function', 'FRAME_High_Level_Function') and x in self.selected]
+        return sorted(kids, key=lambda k: self.numkey(self.m.obj[k]['Name']))
+    def main_diagram(self, i):
+        """The one diagram of a function page: its own DFD (decomposition); for a low-level function the DFD of its
+        parent, in which it is drawn; otherwise the first diagram that shows it."""
+        m = self.m
+        d = m.child_diagram.get(i)
+        if d:
+            return d
+        dfd = [x for x in m.diagrams[i] if x['Name'].strip().upper().startswith('DFD')]
+        p = self.parent(i)
+        if p is not None and m.child_diagram.get(p) in dfd:
+            return m.child_diagram[p]
+        return (dfd or m.diagrams[i] or [None])[0]
+    def image(self, d, rel):
+        """Markdown of one diagram image (linked to the full-size file), or its name when there is no image."""
+        if not d:
+            return []
+        img = os.path.join(self.out, 'diagrams', d['ea_guid'].strip('{}') + '.png')
+        name = d['Name'].strip()
+        if not os.path.exists(img):
+            return [f'*Diagram: {name}*', '']
+        r = os.path.relpath(img, os.path.join(self.out, os.path.dirname(rel))).replace(os.sep, '/')
+        return [f'[![{name}]({r})]({r} "Open the full-size diagram")', f'<small>{name} – click to enlarge</small>', '']
     def function_page(self, i):
+        """Name, diagram, description, sub-functions (links to the next level), data flows, user needs."""
         m, rel = self.m, self.page_of(i)
         o = m.obj[i]
         L = self.head(i, rel)
-        chain, p = [], i
-        while True:
-            up = [x for x in m.rel(p, 'component of', 'out') if m.st(x) in ('FRAME_High_Level_Function', 'FRAME_Functional_Area')]
-            if not up: break
-            p = up[0]; chain.insert(0, p)
+        chain, p = [], self.parent(i)
+        while p is not None and p not in chain:
+            chain.insert(0, p); p = self.parent(p)
         if chain:
-            L += ['Part of: ' + ' › '.join(self.link(x, rel) for x in chain), '']
+            L[-2] = L[-2].replace('</small>', ' · part of ' + ' › '.join(self.link(x, rel) for x in chain) + '</small>')
+        L += self.image(self.main_diagram(i), rel)
         if clean(o['Note']):
-            L += ['## Description', '', clean(o['Note']), '']
-        kids = [x for x in m.rel(i, 'component of', 'in') if m.st(x) in ('FRAME_Low_Level_Function', 'FRAME_High_Level_Function')]
+            L += [clean(o['Note']), '']
+        kids = self.children(i)
         if kids:
-            L += ['## Functions', '']
-            for k in sorted(kids, key=lambda k: self.numkey(m.obj[k]['Name'])):
-                L.append(f'- {self.link(k, rel)} – {first_sentence(clean(m.obj[k]["Note"]), 110)}')
-            L.append('')
-        # data flows: producer --IN--> flow, flow --OUT--> consumer
-        L += self.flows_table(i, rel, 'OUT', 'in', 'Input data flows', 'From')
-        L += self.flows_table(i, rel, 'IN', 'out', 'Output data flows', 'To')
+            L += [f'## Functions ({len(kids)})', '', '| Function | Description |', '|---|---|']
+            L += [f'| {self.link(k, rel)} | {first_sentence(clean(m.obj[k]["Note"]), 220)} |' for k in kids] + ['']
+            low = [k for k in kids if m.st(k) == 'FRAME_Low_Level_Function']
+            if low:
+                L += self.dfd_flows(low, rel)
+        else:
+            # data flows: producer --IN--> flow, flow --OUT--> consumer
+            L += self.flows_table(i, rel, 'OUT', 'in', 'Input data flows', 'From')
+            L += self.flows_table(i, rel, 'IN', 'out', 'Output data flows', 'To')
         uns = sorted(m.rel(i, 'served by', 'in'), key=lambda u: [int(n) for n in re.findall(r'\d+', m.obj[u]['Name'])])
         if uns:
             L += [f'## User Needs served ({len(uns)})', '', '| User Need | Text |', '|---|---|']
             L += [f'| {self.link(u, rel)} | {first_sentence(clean(m.obj[u]["Note"]), 200)} |' for u in uns] + ['']
-        L += self.diagrams_block(i, rel)
         self.write(rel, '\n'.join(L))
+    def dfd_flows(self, funcs, rel):
+        """Data flows of the low-level functions of one DFD: From, To, Content."""
+        m, fs = self.m, set(funcs)
+        fl = {f for k in funcs for s, f in m.out[k] + m.inn[k] if s in ('IN', 'OUT') and m.st(f) == 'FRAME_Low_Level_Data_Flow'}
+        if not fl:
+            return []
+        L = [f'## Data flows ({len(fl)})', '', '| Data flow | From | To | Content |', '|---|---|---|---|']
+        for f in sorted(fl, key=lambda f: m.obj[f]['Name']):
+            frm, to = self.ends(m.rel(f, 'IN', 'in')), self.ends(m.rel(f, 'OUT', 'out'))
+            L.append(f'| {self.link(f, rel)} | {"<br>".join(self.link(x, rel) for x in frm) or "–"} | '
+                     f'{"<br>".join(self.link(x, rel) for x in to) or "–"} | {first_sentence(clean(m.obj[f]["Note"]))} |')
+        return L + ['']
+    # ---------------------------------------------------------------- navigation
+    def nav(self, mkdocs, docs='docs'):
+        """Replace the nav entry of <out>/index.md in mkdocs.yml by the tree of functions (the left menu)."""
+        base = os.path.relpath(self.out, docs).replace(os.sep, '/')
+        lines = open(mkdocs, encoding='utf-8').read().split('\n')
+        pat = re.compile(r'^(\s*)- ("[^"]*"|[^:]+): ' + re.escape(base) + r'/index\.md\s*$')
+        hit = [n for n, l in enumerate(lines) if pat.match(l)]
+        if not hit:
+            print(f'nav: no entry for {base}/index.md in {mkdocs}'); return
+        ind, title = pat.match(lines[hit[0]]).groups()
+        q = lambda t: '"' + t.replace('\\', '').replace('"', "'") + '"'
+        out = [f'{ind}- {title}:', f'{ind}    - {base}/index.md']
+        def add(i, d):
+            pad, page = ind + '    ' * d, f'{base}/{self.page_of(i)}.md'
+            kids = self.children(i)
+            if kids:
+                out.append(f'{pad}- {q(self.m.obj[i]["Name"].strip())}:')
+                out.append(f'{pad}    - {page}')
+                for k in kids:
+                    add(k, d + 1)
+            else:
+                out.append(f'{pad}- {q(self.m.obj[i]["Name"].strip())}: {page}')
+        for a in self.fa:
+            add(a, 1)
+        lines[hit[0]:hit[0] + 1] = out
+        open(mkdocs, 'w', encoding='utf-8', newline='\n').write('\n'.join(lines))
     def ends(self, lst):
         """Producers/consumers of a low-level flow: the high-level functions it is also drawn to (on the DFD of the
         parent) are left out when a low-level function, terminator or data store is there."""
@@ -297,6 +366,10 @@ if __name__ == '__main__':
     a.add_argument('model'); a.add_argument('out')
     a.add_argument('--version', required=True)
     a.add_argument('--areas', nargs='*', help='e.g. F3 F6; default: all')
+    a.add_argument('--nav', metavar='MKDOCS_YML', help='put the tree of functions into the nav of this mkdocs.yml '
+                   '(in place of the entry of OUT/index.md; done in CI, not committed)')
     x = a.parse_args()
     s = Site(Model(x.model), x.out, x.version, x.areas)
     print(dict(s.run()), '->', x.out)
+    if x.nav:
+        s.nav(x.nav)
