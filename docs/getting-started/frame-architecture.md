@@ -18,8 +18,8 @@ The FRAME Architecture is intended to be used within a top down approach to the 
 
 The overall concept and the system structure should be described in a technology independent way so that, as technology evolves, all the higher level requirements remain unchanged.  The information contained within the system structure enables the ITS industry to produce the equipment and systems that will provide the services wanted by the stakeholders, each with their own distinctive features, but conforming to the purposes expressed in the overall concept and system structure.  Thus integrated and/or inter-operable ITS services can be provided across the EU.
 
-![image](../assets/img/Architecture-Layers-Stds-n-800x486-1.png)
-![image](../assets/img/Example-Physical-Viewpoint-n-800x491-1.png)
+![Layers of an ITS architecture and the standards related to them](../assets/img/Architecture-Layers-Stds-n-800x486-1.png)
+![Example of a physical view: sub-systems and modules with the physical data flows between them](../assets/img/Example-Physical-Viewpoint-n-800x491-1.png)
 
 An ITS architecture created with FRAME (version 5) describes the service in the following views. Each view builds on the previous ones; the FRAME Meta-model defines their building blocks and the relationships between them.
 
@@ -52,7 +52,7 @@ The FRAME Architecture models road based ITS applications and services, and is d
  - Provide Safety and Emergency Facilities – includes both in-vehicle and roadside “eCall” plus the management of the Emergency Services responses
  - Manage Traffic – includes urban and inter-urban traffic management, plus parking, incident and demand management
  - Manage Public Transport Operations – includes both regular and on-demand services, plus fare cards and vehicle sharing
- - Provide Advanced Driving Assistance Systems – includes support for in-vehicle services some of which are part of cooperative systems
+ - Provide Support for Host Vehicle Systems – includes support for in-vehicle services (driver assistance), some of which are part of cooperative systems
  - Provide Traveller Journey Assistance – includes both pre- and on-trip planning, plus traveller information
  - Provide Support for Law Enforcement
  - Manage Freight and Fleet Operations
@@ -65,4 +65,4 @@ Links to other modes of transport are made through the Terminator “Multi-Modal
 ![Use of FRAME in Europe](../assets/img/Rys.-12-01-1024x625-1.png)
 ![FRAME Use World Wide](../assets/img/mapa-world-new-1024x605-1.png)
 
-The maps show the use of FRAME up to the end of the FRAME-NEXT project.
+The maps show the use of FRAME up to the end of the FRAME-NEXT project (2021).

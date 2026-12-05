@@ -20,7 +20,7 @@ The FRAME Maintainers classify each issue by its impact:
 
 ## Propose a change yourself
 
-Changes to the model are prepared as pull requests in FRAME-ITS/FRAME; each pull request shows the changes of the model per view. Changes to this website are pull requests in FRAME-ITS/FRAME-online – each page has an edit link at the top.
+Changes to the model are prepared as pull requests in FRAME-ITS/FRAME (see its [CONTRIBUTING.md](https://github.com/FRAME-ITS/FRAME/blob/master/CONTRIBUTING.md)); each pull request shows the changes of the model per view. Changes to this website are pull requests in FRAME-ITS/FRAME-online – each page has an edit link at the top.
 
 ## Reference architectures
 

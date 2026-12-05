@@ -2,7 +2,11 @@
 
 ## Guides for the FRAME Architecture Tool
 
-The Installation Guide and the User Guide are published with each [release of the FRAME Architecture Tool](https://github.com/FRAME-ITS/FRAME/releases) from release 5.3 on.
+!!! tip "Start here"
+
+    New to ITS architectures? Begin with [What is an ITS architecture](../getting-started/in-a-nutshell.md) and the *ITS Planning Guide* (Issue 2, 2004) below – it is still a readable introduction.
+
+The Installation Guide (V3.0) and the User Guide (5.3) are being updated and will be attached to [release 5.3 of the FRAME Architecture Tool](https://github.com/FRAME-ITS/FRAME/releases) and to every later release.
 
 ## Planning guides and brochures
 
