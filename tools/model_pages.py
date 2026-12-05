@@ -65,9 +65,11 @@ class Model:
                 self.out[r['s']].append((r['Stereotype'], r['e'])); self.inn[r['e']].append((r['Stereotype'], r['s']))
         self.diagrams = collections.defaultdict(list)   # object -> diagrams that show it
         dg = {r['Diagram_ID']: r for r in q('select Diagram_ID, Name, ea_guid from t_diagram')}
+        self.on_diagram = collections.defaultdict(list)   # Diagram_ID -> objects drawn on it
         for r in q('select Diagram_ID, Object_ID from t_diagramobjects'):
             if r['Object_ID'] in self.obj and r['Diagram_ID'] in dg:
                 self.diagrams[r['Object_ID']].append(dg[r['Diagram_ID']])
+                self.on_diagram[r['Diagram_ID']].append(r['Object_ID'])
         self.child_diagram = {r['Object_ID']: dg.get(int(r['PDATA1'])) for r in q("select Object_ID, PDATA1 from t_object where NType=8 and PDATA1 glob '[0-9]*'")
                               if r['Object_ID'] in self.obj}
     def q(self, s, *a):
@@ -88,6 +90,16 @@ class Site:
     def numkey(self, name):
         n = self.fnum(name) or ''
         return ([int(x) for x in re.findall(r'\d+', n)], name)
+    @staticmethod
+    def table(head, rows):
+        """Markdown table in a <div> that the CSS (frame.css, .frame-model) lays out over the full width."""
+        return ([f'<div class="frame-model c{len(head)}" markdown>', '', '| ' + ' | '.join(head) + ' |',
+                 '|' + '---|' * len(head)] + ['| ' + ' | '.join(r) + ' |' for r in rows] + ['', '</div>', ''])
+    def num(self, i):
+        o = self.m.obj[i]
+        if self.m.st(i) == 'FRAME_Functional_Area':
+            return re.search(r'F\d+', o['Name']).group(0)
+        return self.fnum(o['Name']) or ''
     def fnum(self, name):
         m = re.match(r'(F\d+(?:\.\d+)*)\b', name)
         return m.group(1) if m else None
@@ -96,8 +108,7 @@ class Site:
             return self.path[i]
         o, st = self.m.obj[i], self.m.st(i)
         if st in ('FRAME_Low_Level_Function', 'FRAME_High_Level_Function', 'FRAME_Functional_Area'):
-            num = self.fnum(o['Name']) if st != 'FRAME_Functional_Area' else re.search(r'F\d+', o['Name']).group(0)
-            p = 'functions/' + slug(num or o['Name'])
+            p = 'functions/' + slug(self.num(i) or o['Name'])
             if self.children(i):   # index page of its section in the left menu (same address functions/f3-1/)
                 p += '/index'
         elif st in ('FRAME_Low_Level_Data_Flow', 'FRAME_High_Level_Data_Flow'):
@@ -145,6 +156,10 @@ class Site:
             ends |= set(m.rel(fl, 'IN', 'in')) | set(m.rel(fl, 'OUT', 'out'))
         uns = {u for f in funcs for u in m.rel(f, 'served by', 'in') if m.st(u) == 'FRAME_User_Need'}
         self.flows = flows
+        nums = {re.search(r'F(\d+)', m.obj[a]['Name']).group(1) for a in fa}
+        self.stores = {i for i in m.obj if m.st(i) == 'FRAME_Datastore'
+                       and (re.match(r'D(\d+)\.', m.obj[i]['Name']) or [None, None])[1] in nums}
+        ends |= self.stores
         self.selected = set(fa) | funcs | flows | {e for e in ends if m.st(e) in ('FRAME_Terminator', 'FRAME_Actor', 'FRAME_Datastore')} | uns
         for i in sorted(self.selected, key=lambda i: (m.st(i), m.obj[i]['Name'])):
             self.page_of(i)
@@ -181,19 +196,30 @@ class Site:
         fl = [f for f in m.rel(i, stereo, direction) if m.st(f) == 'FRAME_Low_Level_Data_Flow']
         if not fl:
             return []
-        L = [f'## {title} ({len(fl)})', '', f'| Data flow | {other_label} | Content |', '|---|---|---|']
+        rows = []
         for f in sorted(fl, key=lambda f: m.obj[f]['Name']):
-            others = [x for x in (m.rel(f, 'IN', 'in') if direction == 'in' else m.rel(f, 'OUT', 'out')) if x != i]
-            others = self.ends(others)
-            L.append(f'| {self.link(f, rel)} | {"<br>".join(self.link(x, rel) for x in others) or "–"} | {first_sentence(clean(m.obj[f]["Note"]))} |')
-        return L + ['']
+            others = self.ends([x for x in (m.rel(f, 'IN', 'in') if direction == 'in' else m.rel(f, 'OUT', 'out')) if x != i])
+            rows.append([self.link(f, rel), '<br>'.join(self.link(x, rel) for x in others) or '–', first_sentence(clean(m.obj[f]['Note']))])
+        return [f'## {title} ({len(fl)})', ''] + self.table(['Data flow', other_label, 'Content'], rows)
     def parent(self, i):
+        """The direct parent: of the functions i is a «component of» (a function can be linked to several levels,
+        e.g. F3.1.1 to F3.1 and to F3), the one with the longest number that is a prefix of the number of i."""
         up = [x for x in self.m.rel(i, 'component of', 'out') if self.m.st(x) in ('FRAME_High_Level_Function', 'FRAME_Functional_Area')]
-        return up[0] if up else None
+        n = self.num(i)
+        pre = [x for x in up if n.startswith(self.num(x) + '.')]
+        return max(pre, key=lambda x: len(self.num(x))) if pre else (up[0] if up else None)
     def children(self, i):
-        kids = [x for x in self.m.rel(i, 'component of', 'in')
-                if self.m.st(x) in ('FRAME_Low_Level_Function', 'FRAME_High_Level_Function') and x in self.selected]
+        kids = {x for x in self.m.rel(i, 'component of', 'in')
+                if self.m.st(x) in ('FRAME_Low_Level_Function', 'FRAME_High_Level_Function') and x in self.selected
+                and self.parent(x) == i}
         return sorted(kids, key=lambda k: self.numkey(self.m.obj[k]['Name']))
+    def stores_of(self, i):
+        """Data stores drawn on the DFD of function i."""
+        d = self.m.child_diagram.get(i)
+        if not d:
+            return []
+        return sorted({x for x in self.m.on_diagram[d['Diagram_ID']] if self.m.st(x) == 'FRAME_Datastore'},
+                      key=lambda x: self.numkey(self.m.obj[x]['Name'].replace('D', 'F', 1)))
     def main_diagram(self, i):
         """The one diagram of a function page: the DFD of a function that is decomposed (Functional Area,
         High-Level Function). Low-level functions have no diagram of their own and show none."""
@@ -223,9 +249,13 @@ class Site:
             L += [clean(o['Note']), '']
         kids = self.children(i)
         if kids:
-            L += [f'## Functions ({len(kids)})', '', '| Function | Description |', '|---|---|']
-            L += [f'| {self.link(k, rel)} | {first_sentence(clean(m.obj[k]["Note"]), 220)} |' for k in kids] + ['']
+            L += [f'## Functions ({len(kids)})', '']
+            L += self.table(['Function', 'Description'], [[self.link(k, rel), first_sentence(clean(m.obj[k]['Note']), 220)] for k in kids])
             low = [k for k in kids if m.st(k) == 'FRAME_Low_Level_Function']
+            st = self.stores_of(i)
+            if st:
+                L += [f'## Data stores ({len(st)})', '']
+                L += self.table(['Data store', 'Description'], [[self.link(x, rel), first_sentence(clean(m.obj[x]['Note']), 220)] for x in st])
             if low:
                 L += self.dfd_flows(low, rel)
         else:
@@ -234,8 +264,8 @@ class Site:
             L += self.flows_table(i, rel, 'IN', 'out', 'Output data flows', 'To')
         uns = sorted(m.rel(i, 'served by', 'in'), key=lambda u: [int(n) for n in re.findall(r'\d+', m.obj[u]['Name'])])
         if uns:
-            L += [f'## User Needs served ({len(uns)})', '', '| User Need | Text |', '|---|---|']
-            L += [f'| {self.link(u, rel)} | {first_sentence(clean(m.obj[u]["Note"]), 200)} |' for u in uns] + ['']
+            L += [f'## User Needs served ({len(uns)})', '']
+            L += self.table(['User Need', 'Text'], [[self.link(u, rel), first_sentence(clean(m.obj[u]['Note']), 200)] for u in uns])
         self.write(rel, '\n'.join(L))
     def dfd_flows(self, funcs, rel):
         """Data flows of the low-level functions of one DFD: From, To, Content."""
@@ -243,12 +273,12 @@ class Site:
         fl = {f for k in funcs for s, f in m.out[k] + m.inn[k] if s in ('IN', 'OUT') and m.st(f) == 'FRAME_Low_Level_Data_Flow'}
         if not fl:
             return []
-        L = [f'## Data flows ({len(fl)})', '', '| Data flow | From | To | Content |', '|---|---|---|---|']
+        rows = []
         for f in sorted(fl, key=lambda f: m.obj[f]['Name']):
             frm, to = self.ends(m.rel(f, 'IN', 'in')), self.ends(m.rel(f, 'OUT', 'out'))
-            L.append(f'| {self.link(f, rel)} | {"<br>".join(self.link(x, rel) for x in frm) or "–"} | '
-                     f'{"<br>".join(self.link(x, rel) for x in to) or "–"} | {first_sentence(clean(m.obj[f]["Note"]))} |')
-        return L + ['']
+            rows.append([self.link(f, rel), '<br>'.join(self.link(x, rel) for x in frm) or '–',
+                         '<br>'.join(self.link(x, rel) for x in to) or '–', first_sentence(clean(m.obj[f]['Note']))])
+        return [f'## Data flows ({len(fl)})', ''] + self.table(['Data flow', 'From', 'To', 'Content'], rows)
     # ---------------------------------------------------------------- navigation
     def nav(self, mkdocs, docs='docs'):
         """Replace the nav entry of <out>/index.md in mkdocs.yml by the tree of functions (the left menu)."""
@@ -273,6 +303,12 @@ class Site:
                 out.append(f'{pad}- {q(self.m.obj[i]["Name"].strip())}: {page}')
         for a in self.fa:
             add(a, 1)
+            st = [x for x in self.stores if re.match(r'D' + self.num(a)[1:] + r'\.', self.m.obj[x]['Name'])]
+            if st:
+                pad = ind + '        '
+                out.append(f'{pad}- "Data stores {self.num(a)}":')
+                for x in sorted(st, key=lambda x: self.numkey(self.m.obj[x]['Name'].replace('D', 'F', 1))):
+                    out.append(f'{pad}    - {q(self.m.obj[x]["Name"].strip())}: {base}/{self.page_of(x)}.md')
         lines[hit[0]:hit[0] + 1] = out
         open(mkdocs, 'w', encoding='utf-8', newline='\n').write('\n'.join(lines))
     def ends(self, lst):
