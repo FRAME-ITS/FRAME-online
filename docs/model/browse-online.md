@@ -4,7 +4,7 @@ You can look at the FRAME model in your web browser, without installing Enterpri
 
 !!! example "New: FRAME 5.3 model pages (preview)"
 
-    [Functional Area F3 Manage Traffic](5.3/functions/f3/index.md) of release 5.3 is available as website pages generated directly from the model: every function, data flow, data store, terminator and User Need has its own page with a stable address, the data flows are listed with their source and destination, and the website search finds them. The other Functional Areas will follow with release 5.3.
+    [The FRAME 5.3 model](5.3/index.md) (all Functional Areas F1 to F9, preview of release 5.3) is available as website pages generated directly from the model: every function, data flow, data store, terminator and User Need has its own page with a stable address, the functions and User Needs can be browsed in the left menu like in the Enterprise Architect browser, the data flows are listed with their source and destination, and the website search finds them.
 
 <div class="grid cards" markdown>
 
