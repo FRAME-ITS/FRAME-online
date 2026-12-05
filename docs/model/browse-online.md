@@ -2,6 +2,10 @@
 
 You can look at the FRAME model in your web browser, without installing Enterprise Architect.
 
+!!! example "New: FRAME 5.3 model pages (preview)"
+
+    [Functional Area F3 Manage Traffic](5.3/functions/f3.md) of release 5.3 is available as website pages generated directly from the model: every function, data flow, data store, terminator and User Need has its own page with a stable address, the data flows are listed with their source and destination, and the website search finds them. The other Functional Areas will follow with release 5.3.
+
 <div class="grid cards" markdown>
 
 -   :material-file-tree:{ .lg .middle } __FRAME Repository__
