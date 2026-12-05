@@ -166,6 +166,8 @@ class Site:
         label = o['Name'].strip()
         if self.m.st(i) in ('FRAME_Terminator', 'FRAME_Actor') and o['Alias']:
             label += f' ({o["Alias"].strip()})'
+        if self.m.st(i) in ('FRAME_Low_Level_Data_Flow', 'FRAME_High_Level_Data_Flow'):
+            label = label.replace('_', '_<wbr>')   # long flow names wrap at the underscores
         if i not in self.selected:
             return label
         rel = os.path.relpath(self.page_of(i) + '.md', os.path.dirname(frm))
