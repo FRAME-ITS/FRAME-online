@@ -8,6 +8,7 @@ The FRAME Architecture is maintained and developed by the **FRAME Maintainers**,
  - this website: [github.com/FRAME-ITS/FRAME-online](https://github.com/FRAME-ITS/FRAME-online)
  - questions, problems and suggestions: see [Contribute](contribute.md), or write to contact@frame-online.eu
  - releases: [Release history](releases.md)
+ - how to contribute and how changes are decided: [Contribute](contribute.md) and [CONTRIBUTING.md](https://github.com/FRAME-ITS/FRAME/blob/master/CONTRIBUTING.md)
 
 ## History
 

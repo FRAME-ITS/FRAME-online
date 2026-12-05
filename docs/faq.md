@@ -1,5 +1,18 @@
 # FAQ
 
+## Getting started
+
+**Is FRAME free?** Yes. The FRAME Architecture, the model and all documents on this website can be used free of charge. To open and edit the model file you need Enterprise Architect, a commercial product of Sparx Systems.
+
+**Can I see FRAME without installing anything?** Yes – [browse the model online](model/browse-online.md).
+
+**Where do I start?** Read [What is an ITS architecture](getting-started/in-a-nutshell.md) (5 minutes), then look at a [reference architecture](model/reference-architectures.md) close to your service. Unknown terms are explained in the [Glossary](getting-started/glossary.md).
+
+**Who maintains FRAME?** The FRAME Maintainers, a group of organisations that continued the work after the FRAME-NEXT project; see [About](about.md) and [Contribute](contribute.md).
+
+**Which file do I download, and do I have to import the toolbox?** See the table on [FRAME Architecture v5](model/frame-architecture-5.md): for the current release 5.2 download the `.qea` file; the toolbox is stored in the model.
+
+
 ## Planning a modern Transport System
 The major European goal in the area of mobility is the creation of the Single European Transport Area, which shall be efficient and safe and which is supportive of the goals for climate change. Once the hard infrastructures are in place of new corridors as well as of existing networks and cities, services are required to optimize their performance and integrate their use. Services, using and providing information, which optimize local performance, provide cross-border continuity and seamlessness and provide the basis for multimodality. A modern road-based transport system will be dependent on a number of Intelligent Transport Systems and Services (ITS), based on telematics, components, automated systems for traffic control and management, fleet management (public transport and goods vehicles) and road pricing. The vehicles using the network are increasingly being equipped with automated support systems and services to enhance driving safety and efficiency. The maximum benefit to end users and other stakeholders will be created from these systems when they are fully integrated or harmonized so that they can share data and operate together in a coordinated manner. Effective cooperation is also needed if stakeholders want to offer advanced services such as cross-modal traveller information and cross-organisational and cross-border traffic management. These services are only feasible by seamless collaboration of ITS actors in ITS value chains and networks, as these require information sharing, particularly if multi-modal journeys or transport are to be promoted.
 
@@ -17,11 +30,9 @@ Yes. The multi-modal traveller information and trip planning services are exampl
 For some FRAME may appear to have a lot of emphasis on the management of the transport network, but that is because it is complex and is a vital part of ITS if travel services are to be successfully provided.  For example, trip planning either pre-trip or on-trip needs to know about incidents that can affect the choice of route and/or transport mode.  These incidents can take a wide variety of forms and need to be detected, recognized and their impacts mitigated to minimize the disruption to travel and the movement of goods.
 
 ## Does FRAME provide template architectures for its services?
-No. Since the FRAME Architecture is intended to be used within the European Union it conforms to the principle of subsidiarity[1], and thus does not mandate any physical or organisational structure on a Member State. It comprises only a set of User Needs which describe what ITS can provide, and a Functional View showing how it can be done.
+Yes, for some services. The FRAME Architecture Tool contains [reference architectures](model/reference-architectures.md) for National Access Points, National Bodies, eCall, Safe and Secure Truck Parking and C-ITS, and a *User Architecture Template* from which you start your own architecture.
 
-In FRAME Next we have created four architecture subsets for the Priority Actions of the European ITS Directive. They are examples of architecture subsets to be produced from FRAME and they demonstrate the extended scope of FRAME towards a complete business (enterprise) architecture with its additional architecture views. Beyond the Priority Actions, FRAME does not provide suggestions for physical or organizational implementations for any of its services.
-
-In future projects FRAME may provide a selection of user needs / functional view for commonly demanded services as templates but these templates would be covering only the core aspects of any service and the rest has to be built according to the requirements of each project.
+Beyond these, FRAME does not prescribe a physical or organisational structure: since it is intended to be used within the European Union, it conforms to the principle of subsidiarity[1] and does not mandate any structure on a Member State. Its core is a set of User Needs, which describe what ITS can provide, and a Functional View showing how it can be done. The reference architectures are examples of how to build the other views; adapt them to the requirements of your project.
 
 ## Is it possible to link international standards / guidelines to architecture subsets in FRAME?
 Yes. An architecture subset may refer to standards with provisions in various levels. There are two ways that standards may be referenced in architecture subsets of FRAME. A set of standards may describe a high level structure or recommendations for the service that is being built. In this case the standard may be referenced as a “Requirement” for the service.
@@ -33,10 +44,10 @@ It is also very easy to generate documentation by filtering only the “specific
 ## Is it possible to model interfaces to existing systems?
 Yes. It is highly anticipated that some other ITS services will already be in operation while developing an architecture subset for a particular service. These services are outside the boundary of an architecture subset and therefore they are “Terminators” for the service in the architecture subset. It is possible to model these external services using a “Terminator” stereotype, identify their interfaces to the service in the architecture subset, and model their interaction in between.
 
-## Will I need to purchase the new FRAME Tool?
-The new FRAME tool and its repository is being modelled in Enterprise Architect. There is no additional cost to access FRAME materials but you will need to have Enterprise Architect installed. A view-only version of Enterprise Architect could be downloaded from the website of the developer for free. To use all features of Enterprise Architect, and to create architecture subsets of FRAME for your project, a licensed version is necessary.
+## Will I need to purchase the FRAME Tool?
+No. The FRAME Architecture Tool is published as an Enterprise Architect model (`.qea`) and is free. To open it you need Enterprise Architect 16 or later; to create your own architecture subset you need a licensed edition from Professional up. Sparx Systems offers a fully functional [30-day trial edition](https://sparxsystems.com/products/ea/trial/request.html), which is enough to explore FRAME or to create a small architecture subset; check [sparxsystems.com](https://sparxsystems.com) for the current editions.
 
-It is also possible to download a 30-day trial edition of Enterprise Architect from here. The trial edition is fully operational, and can be used to explore the use of FRAME or to create an architecture subset, depending on the complexity of the ITS Service to be modelled.
+Without Enterprise Architect you can [browse the model online](model/browse-online.md).
 
 ## What are FRAME User Needs
 The FRAME User Needs have three principal uses, as follows.
@@ -97,7 +108,7 @@ Security abuse commonly includes, but is not limited to, unauthorised disclosure
 A study of an ITS Architecture will identify where security issues need to be considered. It should also be noted that ETSI TC ITS WG5 is addressing the need for security in ITS communications.
 
 ### Privacy
-Through their frequent use of vehicle identities, Cooperative Systems need to include the requirements for privacy right from the start of the initial designs. Care will have to be taken to ensure that the requirements of the European Privacy Directive are considered at every stage of the design process. A particular issue is that just making the identity of a vehicle “anonymous” is not always sufficient to ensure privacy in all situations.
+Through their frequent use of vehicle identities, Cooperative Systems need to include the requirements for privacy right from the start of the initial designs. Care will have to be taken to ensure that the requirements of the General Data Protection Regulation (GDPR) are considered at every stage of the design process. A particular issue is that just making the identity of a vehicle “anonymous” is not always sufficient to ensure privacy in all situations.
 
 A study of an ITS Architecture will identify where privacy issues need to be considered, in conjunction with CEN standard TR16742.
 
