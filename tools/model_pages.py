@@ -195,17 +195,9 @@ class Site:
                 if self.m.st(x) in ('FRAME_Low_Level_Function', 'FRAME_High_Level_Function') and x in self.selected]
         return sorted(kids, key=lambda k: self.numkey(self.m.obj[k]['Name']))
     def main_diagram(self, i):
-        """The one diagram of a function page: its own DFD (decomposition); for a low-level function the DFD of its
-        parent, in which it is drawn; otherwise the first diagram that shows it."""
-        m = self.m
-        d = m.child_diagram.get(i)
-        if d:
-            return d
-        dfd = [x for x in m.diagrams[i] if x['Name'].strip().upper().startswith('DFD')]
-        p = self.parent(i)
-        if p is not None and m.child_diagram.get(p) in dfd:
-            return m.child_diagram[p]
-        return (dfd or m.diagrams[i] or [None])[0]
+        """The one diagram of a function page: the DFD of a function that is decomposed (Functional Area,
+        High-Level Function). Low-level functions have no diagram of their own and show none."""
+        return self.m.child_diagram.get(i)
     def image(self, d, rel):
         """Markdown of one diagram image (linked to the full-size file), or its name when there is no image."""
         if not d:
