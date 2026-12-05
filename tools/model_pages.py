@@ -3,7 +3,8 @@
 The .qea file of a FRAME release is an SQLite database, so no Enterprise Architect is needed. Every element gets
 a page with a stable address based on its FRAME number or name, e.g. functions/f3-1-1-14/; the pages are found
 by the website search and link to each other. Diagrams need Enterprise Architect: export them once per release
-as PNG (batch image export) into <out>/diagrams/<diagram GUID>.png and the pages show them.
+as PNG into <out>/diagrams/<diagram GUID>.png and the pages show them
+(tools/diagrams_from_ea_html.py makes these files from an EA Standard HTML Report).
 
 usage: python tools/model_pages.py MODEL.qea OUT_DIR --version 5.3 [--areas F3 F6] [--title "..."]
        (without --areas all Functional Areas are generated)
@@ -169,7 +170,7 @@ class Site:
             img = os.path.join(self.out, 'diagrams', x['ea_guid'].strip('{}') + '.png')
             if os.path.exists(img):
                 r = os.path.relpath(img, os.path.join(self.out, os.path.dirname(rel))).replace(os.sep, '/')
-                L += [f'**{x["Name"]}**', '', f'![{x["Name"]}]({r})', '']
+                L += [f'**{x["Name"]}**', '', f'[![{x["Name"]}]({r})]({r} "Open the full-size diagram")', '']
             else:
                 L += [f'- {x["Name"]}']
         L.append('')

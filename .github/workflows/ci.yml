@@ -13,6 +13,9 @@ env:
   FRAME_MODEL_URL: https://media.githubusercontent.com/media/FRAME-ITS/FRAME/fix/model-conventions/model/FRAME.qea
   FRAME_MODEL_VERSION: "5.3 (preview)"
   FRAME_MODEL_AREAS: F3
+  # Zip of the diagram images (<diagram GUID>.png), made by tools/diagrams_from_ea_html.py.
+  # Empty: the pages list the diagram names only. From 5.3 on: the zip attached to the release.
+  FRAME_DIAGRAMS_URL: ""
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -28,6 +31,10 @@ jobs:
       - name: Generate the model pages from the FRAME model
         run: |
           curl -sSfL -o model.qea "$FRAME_MODEL_URL"
+          if [ -n "$FRAME_DIAGRAMS_URL" ]; then
+            curl -sSfL -o diagrams.zip "$FRAME_DIAGRAMS_URL"
+            mkdir -p docs/model/5.3/diagrams && unzip -q -o diagrams.zip -d docs/model/5.3/diagrams
+          fi
           python tools/model_pages.py model.qea docs/model/5.3 --version "$FRAME_MODEL_VERSION" ${FRAME_MODEL_AREAS:+--areas $FRAME_MODEL_AREAS}
       - run: echo "cache_id=$(date --utc '+%V')" >> $GITHUB_ENV
       - uses: actions/cache@v4
