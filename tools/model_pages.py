@@ -495,7 +495,7 @@ class Site:
              f'`functions/f3/1/1/14/` for F3.1.1.14, and the website search finds the elements.', '']
         dfd0 = next((d for d in self.m.dg.values() if '(DFD0)' in d['Name']), None)
         if dfd0:
-            L += ['## Data flows between the Functional Areas (DFD0)', ''] + self.image(dfd0, 'index')
+            L += self.image(dfd0, 'index')
         if self.areas:
             L += ['!!! note "Prototype"', '', f'    Only the Functional Area(s) {", ".join(self.areas)} are generated so far.', '']
         L += ['## Functional Areas', '']
