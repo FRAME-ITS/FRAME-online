@@ -111,4 +111,4 @@ If you find a bug, inconsistency, or missing content:
 
 ## 📜 License
 
-By contributing, you agree that your contributions will be licensed under the repository’s license (MIT unless changed).
+By contributing, you agree that your contributions are licensed under CC BY 4.0 (content, see `LICENSE`) or the MIT licence (scripts, workflows and configuration, see `LICENSE-CODE`).

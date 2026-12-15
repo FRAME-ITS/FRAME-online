@@ -17,6 +17,15 @@ The Installation Guide (V3.0) and the User Guide (5.3) are being updated and wil
 
 ## Deliverables of the FRAME projects
 
+**FRAME-NEXT** (FRAME in Enterprise Architect, version 5, 2018–2021)
+
+ - The FRAME Architecture – A (Short) Overview, Version 1, December 2020: [PDF](../assets/docs/deliverables/FRAME-NEXT/FRAME-Short-Overview-V1-2020.pdf)
+ - A (Short) User's Guide, Part 2 – Quick Tour of the New Tool, Version 1, February 2021: [PDF](../assets/docs/deliverables/FRAME-NEXT/FRAME-Short-User-Guide-Part-2-Quick-Tour-V1-2021.pdf)
+ - A (Short) User's Guide, Part 3 – Creating an Architecture Subset (urban car park management example), Version 1, March 2021: [PDF](../assets/docs/deliverables/FRAME-NEXT/FRAME-Short-User-Guide-Part-3-Architecture-Subset-V1-2021.pdf)
+ - D4.5 FRAME Architecture – Theory of Operations (2021), descriptions of the Functional Areas and User Needs, Parts [1 Introduction and Terminology](../assets/docs/deliverables/FRAME-NEXT/D4.5-Theory-of-Operations-Part-01-2021.pdf) · [2 Overview of the FRAME Functionality](../assets/docs/deliverables/FRAME-NEXT/D4.5-Theory-of-Operations-Part-02-2021.pdf) · [3 Functional Area F1](../assets/docs/deliverables/FRAME-NEXT/D4.5-Theory-of-Operations-Part-03-2021.pdf) · [4 Functional Area F2](../assets/docs/deliverables/FRAME-NEXT/D4.5-Theory-of-Operations-Part-04-2021.pdf) · [5 Functional Area F3](../assets/docs/deliverables/FRAME-NEXT/D4.5-Theory-of-Operations-Part-05-2021.pdf) · [6 Functional Area F4](../assets/docs/deliverables/FRAME-NEXT/D4.5-Theory-of-Operations-Part-06-2021.pdf) · [7 Functional Area F5](../assets/docs/deliverables/FRAME-NEXT/D4.5-Theory-of-Operations-Part-07-2021.pdf) · [8 Functional Area F6](../assets/docs/deliverables/FRAME-NEXT/D4.5-Theory-of-Operations-Part-08-2021.pdf) · [9 Functional Area F7](../assets/docs/deliverables/FRAME-NEXT/D4.5-Theory-of-Operations-Part-09-2021.pdf) · [10 Functional Area F8](../assets/docs/deliverables/FRAME-NEXT/D4.5-Theory-of-Operations-Part-10-2021.pdf) · [11 Functional Area F9](../assets/docs/deliverables/FRAME-NEXT/D4.5-Theory-of-Operations-Part-11-2021.pdf) · [12 FRAME User Needs](../assets/docs/deliverables/FRAME-NEXT/D4.5-Theory-of-Operations-Part-12-2021.pdf) · [13 FRAME Architecture Maintenance](../assets/docs/deliverables/FRAME-NEXT/D4.5-Theory-of-Operations-Part-13-2021.pdf)
+
+These guides describe release 5.0; the User Guide and Installation Guide for release 5.3 replace them.
+
 **KAREN** (first version of the European ITS Framework Architecture, 2000)
 
  - [D2.2 List of European User Needs](../assets/docs/deliverables/KAREN/D2.2%20-%20List%20of%20European%20User%20Needs.pdf) ([Appendix F](../assets/docs/deliverables/KAREN/D2.2%20-%20List%20of%20European%20User%20Needs%20-%20App%20F.pdf))

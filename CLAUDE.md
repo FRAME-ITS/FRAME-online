@@ -40,8 +40,9 @@ Read this first, then `MAINTAINING.md` (how the site and the model pages are bui
    `docs/index.md` (front matter `version:` = latest release, shown by `{{ page.meta.version }}`),
    `docs/model/frame-architecture-5.md`, `docs/getting-started/tool.md` and `docs/faq.md` must not contradict it.
    Dates are written DD.MM.YYYY in tables, "Month YYYY" in news.
-5. **Licence:** the licence of FRAME content is being decided centrally (decision request FRAME-D3, voting until
-   18.12.2026). Do not change `LICENSE` or licence statements until the decision is published.
+5. **Licence** (decision FRAME-D3, December 2026): content CC BY 4.0 (`LICENSE`), code MIT (`LICENSE-CODE`),
+   © AustriaTech on behalf of the FRAME Forum and contributors, releases 5.0 and later. Keep `about.md`, `credit.md`,
+   the footer (`copyright:` in `mkdocs.yml`) and README consistent with it.
 6. **Names of organisations / people** on the website only with their consent (open item: About page).
 7. Do not reintroduce removed things without asking (e.g. the old WordPress pages, removed in December 2026;
    they are in the git history).
