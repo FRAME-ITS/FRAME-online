@@ -6,7 +6,9 @@ FRAME is maintained openly: the model, its history and this website are on GitHu
 
 Open an issue in [FRAME-ITS/FRAME](https://github.com/FRAME-ITS/FRAME/issues) – for errors in the model, missing User Needs or functions, problems with the tool or the guides. Please name the element or diagram and the release you use. Problems with this website: [FRAME-ITS/FRAME-online](https://github.com/FRAME-ITS/FRAME-online/issues).
 
-Without a GitHub account, write to contact@frame-online.eu.
+The quickest way: **select the text** on any page of this website and click **Report an issue**. It opens a new issue with the page and the selected text filled in – in FRAME-ITS/FRAME for the model pages, in FRAME-ITS/FRAME-online for the other pages. Add what is wrong or what you suggest and submit it.
+
+Without a GitHub account, click **e-mail** in the same box, or write to contact@frame-online.eu.
 
 ## How changes are decided
 
