@@ -2,7 +2,7 @@
 
 [![Build Status](https://github.com/FRAME-ITS/FRAME-online/actions/workflows/ci.yml/badge.svg)](https://github.com/FRAME-ITS/FRAME-online/actions/workflows/ci.yml)
 [![GitHub Pages](https://img.shields.io/badge/Pages-deployed-brightgreen)](https://frame-its.github.io/FRAME-online/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Content: CC BY 4.0](https://img.shields.io/badge/Content-CC%20BY%204.0-lightgrey.svg)](LICENSE) [![Code: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](LICENSE-CODE)
 
 This repository contains the source code for the **FRAME online website**, presenting the FRAME methodology (*FRamework Architecture Made for Europe*) and all resources.
 
@@ -51,6 +51,12 @@ Deployment is fully automated.
 Simply push changes to the repository — GitHub Actions will build and publish the site to GitHub Pages.
 
 The model pages (FRAME 5.3) are generated from the FRAME model in the CI. How to maintain them, update the model and the diagrams, and preview everything locally: see **[MAINTAINING.md](MAINTAINING.md)**.
+
+## 📜 Licence
+
+FRAME content – the FRAME model and its exports, reference architectures, guides and website texts – is licensed under the Creative Commons Attribution 4.0 International licence ([CC BY 4.0](LICENSE)). Scripts, GitHub workflows and website configuration are licensed under the [MIT licence](LICENSE-CODE). © AustriaTech on behalf of the FRAME Forum and contributors.
+
+How to credit FRAME when you reuse it: <https://frame-its.github.io/FRAME-online/credit/>.
 
 ## 🙏 Acknowledgement
 

@@ -2,6 +2,8 @@
 
 All releases of the FRAME Architecture Tool are published on [GitHub Releases](https://github.com/FRAME-ITS/FRAME/releases) with their files and release notes.
 
+Releases 5.0 and later are licensed under CC BY 4.0, © AustriaTech on behalf of the FRAME Forum and contributors – see [How to credit FRAME](credit.md).
+
 | Release | Date | Main content | Download |
 |---|---|---|---|
 | **5.3** | in preparation | relationships of the FRAME Repository corrected; FRAME technology (toolbox) V1.3 included in the model; updated User Guide and Installation Guide | planned – [work in progress](https://github.com/FRAME-ITS/FRAME/pull/95) |
