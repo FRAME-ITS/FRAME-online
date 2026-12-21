@@ -5,7 +5,7 @@ Read this first, then `MAINTAINING.md` (how the site and the model pages are bui
 
 ## What this is
 
-- **FRAME Online** (https://frame-its.github.io/FRAME-online/) is the website of FRAME, the European ITS Framework
+- **FRAME Online** (https://frame-online.eu/, published by GitHub Pages; the old address https://frame-its.github.io/FRAME-online/ redirects there; `docs/CNAME` keeps the domain on every deploy – do not delete it) is the website of FRAME, the European ITS Framework
   Architecture, maintained by the **FRAME Maintainers** (a group of organisations, decisions by the maintainers'
   processes – TCPs and decision requests, see the FRAME repository's CONTRIBUTING.md).
 - The model, the tool (Enterprise Architect project) and the releases live in **FRAME-ITS/FRAME**; this repository is
