@@ -21,7 +21,8 @@ can be started by hand (*Actions → ci → Run workflow*). It:
 1. downloads the FRAME model (`.qea`) and the zip of diagram images from the FRAME release named in `ci.yml`,
 2. generates the model pages into `docs/model/5.3/` and puts the model tree into the menu,
 3. builds the site with MkDocs and publishes it to the branch `gh-pages` (GitHub Pages):
-   https://frame-its.github.io/FRAME-online/
+   https://frame-online.eu/ (custom domain: the file `docs/CNAME` and the DNS records described in section "Domain"
+   below; the old address https://frame-its.github.io/FRAME-online/ redirects there)
 
 One run takes about 3–5 minutes. GitHub Actions on standard runners are free for public repositories,
 so the builds use no credits. The generated pages are **never committed** (`docs/model/5.3/` is in `.gitignore`).
@@ -120,7 +121,7 @@ Windows PowerShell, from the repository root:
 .\tools\preview_model_pages.ps1 -Areas F3    # one area only (much faster)
 ```
 
-Open http://127.0.0.1:8000/FRAME-online/ when the console shows *Serving on*. The first build of all areas
+Open http://127.0.0.1:8000/ when the console shows *Serving on*. The first build of all areas
 takes several minutes on Windows (about 3,400 model pages); the long list of pages "not included in the nav"
 before it is only information. Ctrl+C stops the server.
 
@@ -148,3 +149,18 @@ step in `ci.yml` with its own URLs and folder.
 | A function or terminator is missing in the menu | It is not linked in the model: functions by «component of» to their parent, terminators need a mnemonic (Alias). |
 | Old content after merging | CI still running or failed: see the *Actions* tab; the browser may also show a cached page. |
 | `preview_model_pages.ps1` stops with a Python error | Run `python -m pip install --user mkdocs-material mkdocs-macros-plugin` and try again. |
+
+## Domain frame-online.eu
+
+GitHub Pages serves the site under the domain because of `docs/CNAME` (MkDocs copies it into every deploy;
+without it `mkdocs gh-deploy --force` would drop the domain). DNS of frame-online.eu:
+
+| Name | Type | Value |
+|---|---|---|
+| frame-online.eu | A | 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 |
+| frame-online.eu | AAAA | 2606:50c0:8000::153, 2606:50c0:8001::153, 2606:50c0:8002::153, 2606:50c0:8003::153 |
+| www.frame-online.eu | CNAME | frame-its.github.io |
+| _github-pages-challenge-FRAME-ITS.frame-online.eu | TXT | code from the organisation settings (domain verification) |
+
+The MX records (mail for contact@frame-online.eu) are not touched. Repository Settings → Pages: custom domain
+`frame-online.eu`, *Enforce HTTPS*.
